@@ -221,10 +221,10 @@ a { color: var(--primary-dark); }
 .unit-name .u-sub { margin-top: 2px; color: var(--muted); font-size: 11.5px; line-height: 1.4; }
 .unit-side { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
 .star-btn {
-  border: 0; background: none; padding: 3px 4px; font-size: 17px; line-height: 1;
-  color: #CFC9BC; filter: grayscale(1); transition: transform .1s;
+  border: 0; background: none; padding: 3px 4px; font-size: 19px; line-height: 1;
+  color: #D8D1C4; transition: transform .1s, color .12s;
 }
-.star-btn.on { color: var(--star); filter: none; transform: scale(1.06); }
+.star-btn.on { color: var(--star); transform: scale(1.06); }
 .star-btn:active { transform: scale(.9); }
 .score-mini {
   font-size: 11.5px; font-weight: 750; padding: 2px 7px; border-radius: 999px;
@@ -248,10 +248,12 @@ a { color: var(--primary-dark); }
 .unit-meta { font-size: 11.5px; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; }
 .unit-open { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--primary-dark); }
 .flag-btn {
-  border: 1px solid var(--line-strong); background: var(--card); color: var(--ink-soft);
-  border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-weight: 700;
+  width: 24px; height: 26px; display: grid; place-items: center; padding: 0;
+  border: 0; background: none; color: #C6BEAE;
+  font-size: 15px; line-height: 1; transition: color .12s;
 }
-.flag-btn.on { background: var(--today); border-color: var(--today); color: #fff; }
+.flag-btn:hover { color: var(--today); }
+.flag-btn.on { color: var(--today); }
 .concept-peek {
   margin-top: 8px; color: var(--ink-soft); font-size: 12.5px; line-height: 1.5;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;

@@ -326,14 +326,15 @@
         '<div class="unit-name"><h3>' + esc(u.title) + '</h3>' +
           (u.subs.length ? '<div class="u-sub">' + u.subs.map(esc).join('\u00A0· ') + '</div>' : '') +
         '</div>' +
-        '<div class="unit-side">' + scoreHtml +
-          '<button type="button" class="star-btn' + (us.star ? ' on' : '') + '" data-star="' + u.id + '" aria-pressed="' + us.star + '" aria-label="약한 단원 별표">⭐</button>' +
+        '<div class="unit-side">' +
+          '<button type="button" class="flag-btn' + (us.status === 'today' ? ' on' : '') + '" data-flag="' + u.id + '" aria-pressed="' + (us.status === 'today') + '" aria-label="오늘 진도 표시" title="오늘 진도">⚑</button>' +
+          '<button type="button" class="star-btn' + (us.star ? ' on' : '') + '" data-star="' + u.id + '" aria-pressed="' + us.star + '" aria-label="약한 단원 별표" title="약한 단원 별표">★</button>' +
         '</div>' +
       '</div>' +
       '<p class="concept-peek">' + peekConcept(u) + '</p>' +
       '<div class="unit-foot">' +
         '<select class="' + selectClass(us.status) + '" data-status-for="' + u.id + '" aria-label="' + esc(u.title) + ' 상태">' + statusOptions(us.status) + '</select>' +
-        '<button type="button" class="flag-btn' + (us.status === 'today' ? ' on' : '') + '" data-flag="' + u.id + '">🚩 오늘</button>' +
+        scoreHtml +
         '<span class="unit-meta">' + meta.join('\u00A0· ') + ' ' + noteMark + '</span>' +
         '<span class="unit-open" aria-hidden="true">개념 보기 ›</span>' +
       '</div>' +
