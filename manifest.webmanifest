@@ -1,0 +1,18 @@
+{
+  "name": "초4 2학기 복습 교과서",
+  "short_name": "복습 교과서",
+  "description": "초등 4학년 2학기 복습용 교과서 — 단원표, 핵심 개념 빈칸 암기, 학습노트, 단원평가 기록과 시험지 사진.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F7F5F0",
+  "theme_color": "#F7F5F0",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
