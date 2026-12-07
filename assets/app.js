@@ -647,7 +647,7 @@
     var us = unitStateSafe(u.id);
     var blankMode = !!(state.prefs && state.prefs.blankMode);
 
-    els.sheetKicker.textContent = u.subjectName + ' · ' + u.publisher + (u.author ? ' · ' + u.author : '') + ' · ' + u.no + '단원';
+    els.sheetKicker.textContent = u.subjectName + ' · ' + u.publisher + (u.author ? ' · ' + u.author : '') + ' · ' + u.no + (/^[0-9]+$/.test(u.no) ? '단원' : '');
     els.sheetTitle.textContent = u.title;
 
     var score = latestScore(us);

@@ -285,14 +285,14 @@ window.CURRICULUM = {
           concepts: [
             '분모가 같으면 전체를 똑같이 나눈 {{조각의 크기}}가 같아요. 그래서 분자끼리 더하고 분모는 그대로 둬요. 예) 2/7 + 3/7 = (2+3)/7 = 5/7',
             '분모가 같다는 것을 확인하는 것이 첫 단계예요. 3/8과 2/8은 1/8이 3개, 2개이므로 합은 {{1/8이 5개}}, 곧 5/8이에요.',
-            '계산 결과가 가분수이면 대분수로 고쳐요. 예) 5/4 + 2/4 = 7/4 = 1과 3/4',
+            '계산 결과가 가분수이면 {{대분수}}로 고쳐요. 예) 5/4 + 2/4 = 7/4 = 1과 3/4',
             '분수의 합이 1이 되거나 1보다 크면 자연수로 {{받아올림}}해요. 예) 3/5 + 2/5 = 5/5 = 1',
             '대분수의 덧셈은 자연수는 자연수끼리, 분수는 분수끼리 더해요. 예) 2와 1/6 + 1과 3/6 = 3과 4/6',
             '분수 부분의 합이 1보다 크면 받아올림해요. 예) 1과 4/5 + 2와 3/5 = 3과 7/5 = 4와 2/5',
             '뺄셈도 분모가 같으면 {{분자}}끼리 빼요. 예) 7/9 - 4/9 = 3/9 (결과는 그대로 나타내요. 약분은 5학년에 배워요.)',
             '대분수끼리 뺄 때 분수 부분을 뺄 수 없으면 자연수 1을 분수로 바꾸어 {{받아내림}}해요. 예) 3과 1/4 - 1과 3/4 = 2와 5/4 - 1과 3/4 = 1과 2/4',
-            '자연수에서 진분수를 뺄 때도 1을 분모가 같은 분수로 바꿔요. 예) 1 - 3/7 = 7/7 - 3/7 = 4/7',
-            '계산한 뒤에는 어림해 확인해요. 2와 5/6은 3에 가까우므로 2와 5/6 + 1/6의 답이 2보다 작을 수는 없어요.',
+            '자연수에서 진분수를 뺄 때도 1을 분모가 같은 {{분수}}로 바꿔요. 예) 1 - 3/7 = 7/7 - 3/7 = 4/7',
+            '계산한 뒤에는 {{어림}}해 확인해요. 2와 5/6은 3에 가까우므로 2와 5/6 + 1/6의 답이 2보다 작을 수는 없어요.',
             '분수의 덧셈·뺄셈은 ‘한 조각의 크기가 같은가’가 핵심이에요. 분모가 다르면 조각 크기가 달라 바로 더할 수 없어요.'
           ],
           terms: [
@@ -347,7 +347,7 @@ window.CURRICULUM = {
           concepts: [
             '소수 두 자리 수에서 소수점 아래 첫째 자리는 0.1, 둘째 자리는 {{0.01}}을 나타내요. 예) 0.47은 0.1이 4개, 0.01이 7개예요.',
             '0.01이 10개면 0.1, 0.1이 10개면 {{1}}이에요. 자리마다 10개씩 모이면 윗자리로 올라가요.',
-            '소수 세 자리 수에서 셋째 자리는 0.001이고, 0.001이 10개면 0.01이에요. 예) 0.235 = 0.1×2 + 0.01×3 + 0.001×5',
+            '소수 세 자리 수에서 셋째 자리는 {{0.001}}이고, 0.001이 10개면 0.01이에요. 예) 0.235 = 0.1×2 + 0.01×3 + 0.001×5',
             '소수의 크기는 {{자연수 부분}}부터 자리별로 차례로 비교해요. 3.5와 3.45는 자연수 부분이 같으니 0.1 자리 5와 4를 비교해 3.5가 더 커요.',
             '자릿수가 다른 소수는 같은 자리까지 0을 붙여 비교해요. 2.6 = 2.60이므로 2.60 > 2.58이에요.',
             '소수의 덧셈·뺄셈은 {{소수점}}을 맞추어 세로로 쓰고, 같은 자리끼리 계산해요.',
@@ -355,7 +355,7 @@ window.CURRICULUM = {
             '소수점 아래 마지막에 있는 0은 값이 같으므로 {{생략}}할 수 있어요. 0.50 → 0.5, 3.00 → 3',
             '계산 결과가 어림한 값과 비슷한지 확인하면 소수점 위치 실수를 막을 수 있어요. 2.9 + 1.2는 약 3 + 1 = 4에 가까운 4.1이어야 해요.',
             '단위가 다르면 같은 단위로 바꾸어 계산해요. 예) 1m 30cm + 0.8m = 1.3m + 0.8m = 2.1m',
-            '소수는 분수로도 나타낼 수 있어요. 0.3 = 3/10, 0.25 = 25/100이에요. 자릿값이 분모가 돼요.'
+            '소수는 분수로도 나타낼 수 있어요. 0.3 = 3/10, 0.25 = 25/100이에요. {{자릿값}}이 분모가 돼요.'
           ],
           terms: [
             { t: '소수 두 자리 수', d: '소수점 아래 숫자가 두 개인 수 (예: 0.37)' },
@@ -727,9 +727,9 @@ window.CURRICULUM = {
             'What day is it? = {{무슨 요일}}이니? / It\'s Wednesday. = 수요일이야.',
             '요일을 답할 때는 요일 앞에 {{It\'s}}를 붙여요. It\'s Monday. (월요일이야.)',
             '요일 이름은 첫 글자를 {{대문자}}로 써요: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.',
-            'I have music class on Tuesday. = 나는 화요일에 음악 수업이 있어.처럼 요일 앞에는 on을 써요.',
+            'I have music class on Tuesday. = 나는 화요일에 음악 수업이 있어.처럼 요일 앞에는 {{on}}을 써요.',
             'What day do we have art class? = 우리 미술 수업은 무슨 요일이지?처럼 무엇을 하는지 함께 물을 수 있어요.',
-            '오늘 요일을 물을 때는 What day is it today?라고 해요. today를 붙이면 ‘오늘’이 돼요.',
+            '오늘 요일을 물을 때는 What day is it today?라고 해요. {{today}}를 붙이면 ‘오늘’이 돼요.',
             'It\'s Wednesday. / It\'s not Wednesday. / Is it Wednesday?처럼 긍정, 부정, 질문 모양을 함께 익혀요.',
             '주말은 Saturday와 Sunday, 평일은 월요일부터 금요일까지예요.',
             '요일을 말할 때 it을 쓰는 것은 날짜와 요일을 ‘그것’으로 받기 때문이에요. my day나 the day를 쓰지 않아요.'
@@ -753,12 +753,12 @@ window.CURRICULUM = {
           ],
           concepts: [
             'How much is it? = {{얼마}}예요? / It\'s 1,000 won. = 1,000원이에요.',
-            '여러 물건의 가격을 물을 때는 How much are they? = 그것들은 얼마예요?처럼 are를 써요.',
+            '여러 물건의 가격을 물을 때는 How much are they? = 그것들은 얼마예요?처럼 {{are}}를 써요.',
             '숫자는 hundred(100), thousand(1,000) 단위로 읽어요. 1,200 = one thousand two hundred',
             'I want this one, please. = 이걸로 주세요.처럼 please를 붙여 {{정중하게}} 말해요.',
             '가게 대화는 Here you are.(여기 있어요.) - Thank you.(고마워요.) - You\'re welcome.(천만에요.) 순서로 이어져요.',
             '값이 비싸면 That\'s too expensive.(너무 비싸요.)라고 하고, 살 때는 I\'ll take it.(이걸로 살게요.)라고 해요.',
-            '화폐 단위는 나라마다 달라요. 우리나라는 won, 미국은 dollar($)를 써요.',
+            '화폐 단위는 나라마다 달라요. 우리나라는 {{won}}, 미국은 dollar($)를 써요.',
             '가까운 물건은 this, 먼 물건은 that으로 가리켜요. How much is this? / How much is that?',
             '가격을 물을 때 How much is it? 외에 How much is this bag?처럼 물건 이름을 넣어도 돼요.'
           ],
@@ -784,9 +784,9 @@ window.CURRICULUM = {
             '대답이 ‘내 것’이면 Yes, it is.이고, ‘아니’면 No, it\'s not. My bag is over there.처럼 덧붙여요.',
             'your = {{너의}}, my = 나의, his = 그의, her = 그녀의. 주인에 따라 소유 표현을 골라요.',
             'Whose bag is this? = 이거 누구 가방이야?처럼 주인을 직접 물을 수도 있어요.',
-            'this는 가까운 것, that은 먼 것을 가리켜요. Is that your umbrella? = 저거 네 우산이야?',
+            '{{this}}는 가까운 것, that은 먼 것을 가리켜요. Is that your umbrella? = 저거 네 우산이야?',
             'Is this ~? 질문은 This is ~.의 주어와 be동사 순서를 바꾸어 {{Is}}를 앞에 둬요.',
-            '셀 수 있는 물건 하나 앞에는 a나 an을 붙여요. a pencil, an eraser',
+            '셀 수 있는 물건 하나 앞에는 {{a나 an}}을 붙여요. a pencil, an eraser',
             '물건을 주고받을 때 Excuse me.(실례합니다.) Thank you. Here you are.를 함께 익혀요.',
             '이름 뒤에 \'s를 붙이면 ‘~의’가 돼요. It\'s Minsu\'s bag. = 민수 가방이야.'
           ],
@@ -810,11 +810,11 @@ window.CURRICULUM = {
           concepts: [
             'What time is it? = {{몇 시}}니? / It\'s seven o\'clock. = 7시야.',
             '정각은 숫자 뒤에 {{o\'clock}}을 붙여요. 7:00 = seven o\'clock',
-            '30분은 half past seven(7시 30분), 15분은 a quarter past seven(7시 15분)처럼 말할 수 있어요.',
+            '30분은 {{half past}} seven(7시 30분), 15분은 a quarter past seven(7시 15분)처럼 말할 수 있어요.',
             'It\'s time for lunch. = 점심 먹을 시간이야. / It\'s time to go to school. = 학교 갈 시간이야.',
             '하루 일과: get up(일어나다), have breakfast(아침 먹다), go to school(학교 가다), do homework(숙제하다), go to bed(자다).',
             'I get up at seven. = 나는 7시에 일어나.처럼 시각 앞에는 {{at}}을 써요.',
-            'in the morning(아침에), in the afternoon(오후에), at night(밤에)처럼 때를 나타내는 말이 달라요.',
+            'in the morning(아침에), in the afternoon(오후에), {{at night}}(밤에)처럼 때를 나타내는 말이 달라요.',
             'a.m.은 오전, p.m.은 오후를 나타내요. 7 a.m. = 오전 7시, 8 p.m. = 오후 8시',
             'What time do you get up? = 몇 시에 일어나?처럼 무엇을 하는지 함께 물을 수 있어요.'
           ],
@@ -868,10 +868,10 @@ window.CURRICULUM = {
             'What do you do? = {{무슨 일}}을 하니? (직업을 묻는 말)',
             'I\'m a student. = 나는 학생이야. / He is a doctor. = 그는 의사야.처럼 직업 앞에 a나 an을 붙여요.',
             '모음 소리로 시작하는 직업 앞에는 {{an}}을 써요: an artist, an engineer, an actor',
-            'What does he do? = 그는 무슨 일을 하니?처럼 he, she에는 does를 써요.',
+            'What does he do? = 그는 무슨 일을 하니?처럼 he, she에는 {{does}}를 써요.',
             'I want to be a pilot. = 나는 조종사가 되고 싶어.처럼 꿈을 말해요.',
             '직업 이름: teacher, doctor, cook, singer, artist, scientist, police officer, soccer player',
-            'What is your job?도 What do you do?와 같은 뜻으로 쓸 수 있어요.',
+            '{{What is your job?}}도 What do you do?와 같은 뜻으로 쓸 수 있어요.',
             '꿈을 물을 때는 What do you want to be? = 너는 무엇이 되고 싶니?라고 해요.',
             'a와 an은 ‘하나의’라는 뜻으로 셀 수 있는 직업 하나 앞에 붙고, 복수일 때는 붙이지 않아요: They are teachers.'
           ],
