@@ -1212,6 +1212,11 @@
   setTab(ui.tab);
   $('#footVersion').textContent = APP_VERSION;
 
+  window.addEventListener('pagehide', function () { saveNow(); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') saveNow();
+  });
+
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('sw.js').catch(function () {});
