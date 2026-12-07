@@ -656,7 +656,7 @@
         (u.volume ? '<span class="sub-chip">' + esc(u.volume) + '</span>' : '') +
         (score != null ? '<span class="score-mini' + (score < 80 ? ' low' : '') + '">최근 ' + score + '점</span>' : '') +
       '</div>' +
-      (u.goals.length ? '<p class="uh-goal">🎯 ' + esc(u.goals.join(' ')) + '</p>' : '') +
+      (u.goals.length ? '<div class="uh-goal"><span class="ug-label">🎯 학습목표</span><ul class="ug-list">' + u.goals.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul></div>' : '') +
       (u.subs.length ? '<div class="uh-sub">' + u.subs.map(function (s) { return '<span class="sub-chip">' + esc(s) + '</span>'; }).join('') + '</div>' : '') +
       '<div class="uh-controls">' +
         '<select class="' + selectClass(us.status) + '" data-status-for="' + u.id + '" aria-label="단원 상태">' + statusOptions(us.status) + '</select>' +
