@@ -276,7 +276,7 @@
       var pct = st.total ? Math.round(st.done / st.total * 100) : 0;
       els.subjectInfo.innerHTML =
         '<div class="si-title"><span class="si-ico" aria-hidden="true">🗂️</span>전체 단원</div>' +
-        '<span class="pub-badge">2022 개정 · 8과목</span>' +
+        '<span class="pub-badge">2022 개정 · 9과목</span>' +
         '<div class="si-desc">국어, 수학, 사회, 과학, 영어는 기본, 도덕·음악·미술·체육은 보조로 담았어요.</div>' +
         '<div class="progress-wrap"><div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div><span class="progress-num">' + st.done + '/' + st.total + '</span></div>';
       return;
