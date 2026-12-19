@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>초4 2학기 복습 교과서</title>
-<meta name="description" content="2026학년도 초등 4학년 2학기 복습용 교과서. 단원표와 오늘 진도, 핵심 개념 빈칸 암기, 학습노트, 단원평가 기록과 시험지 사진, 약한 단원 모아보기. 기록은 이 브라우저에만 저장됩니다.">
+<title>초등 복습 교과서</title>
+<meta name="description" content="2026학년도 초등 4~5학년 국어·수학·사회·과학·영어 복습용 교과서. 학기별 단원표, 오늘 진도, 핵심 개념 빈칸 암기, 교과연계도서, 학습노트, 단원평가 기록과 시험지 사진, 약한 단원 모아보기. 기록은 이 브라우저에만 저장됩니다.">
 <meta name="theme-color" content="#FBF6EF">
 
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -29,8 +29,8 @@
     <div class="brand">
       <span class="brand-mark" aria-hidden="true">📚</span>
       <span class="brand-text">
-        <strong>초4 2학기 복습 교과서</strong>
-        <small>2022 개정 · 4학년 2학기</small>
+        <strong>초등 복습 교과서</strong>
+        <small id="brandSub">2022 개정 · 5학년 1학기</small>
       </span>
     </div>
     <div class="head-status" id="headStatus" aria-live="polite"></div>
@@ -59,11 +59,12 @@
     <div class="page-head">
       <div>
         <h1 id="unitsTitle">단원표</h1>
-        <p class="page-sub">과목을 고르고 단원 상태를 바꿔요.</p>
+        <p class="page-sub">학기와 과목을 고르고 단원 상태를 바꿔요.</p>
       </div>
       <button type="button" class="ghost-btn" id="btnGuide" aria-haspopup="dialog">사용법</button>
     </div>
 
+    <div class="semester-strip" id="semesterTabs" role="tablist" aria-label="학년·학기 선택"></div>
     <div class="subject-strip" id="subjectTabs" role="tablist" aria-label="과목"></div>
 
     <div class="toolbar">
@@ -122,21 +123,35 @@
       </div>
     </div>
 
+    <h2 class="sect-title">교과서 e북 보기 <span class="sect-sub">· 채택 출판사 공식 사이트</span></h2>
+    <div class="ebook-grid" id="ebookLinks"></div>
+    <p class="hint">학기에 맞는 과목별 교과서 e북으로 바로 이어져요. 천재교과서는 사이트 아래 '바로가기'에서 학년·과목을 고르세요.</p>
+
     <h2 class="sect-title">공부 바로가기</h2>
     <div class="link-grid">
-      <a class="link-card" href="https://webdt.edunet.net" target="_blank" rel="noopener">
+      <a class="link-card" href="https://webdt.edunet.net/" target="_blank" rel="noopener">
         <span class="lc-ico" aria-hidden="true">🏫</span>
-        <span class="lc-body"><strong>에듀넷·디지털교과서</strong><small>교과서 PDF·학습 자료</small></span>
+        <span class="lc-body"><strong>에듀넷 디지털교과서</strong><small>국어·도덕(국정) 교과서 보기</small></span>
+        <span class="lc-go" aria-hidden="true">↗</span>
+      </a>
+      <a class="link-card" href="https://text.tsherpa.co.kr/" target="_blank" rel="noopener">
+        <span class="lc-ico" aria-hidden="true">📗</span>
+        <span class="lc-body"><strong>천재교과서 e북</strong><small>수학·사회·과학·영어·실과 · 하단 바로가기에서 학년/과목 선택</small></span>
+        <span class="lc-go" aria-hidden="true">↗</span>
+      </a>
+      <a class="link-card" href="https://text.i-scream.co.kr/" target="_blank" rel="noopener">
+        <span class="lc-ico" aria-hidden="true">🎨</span>
+        <span class="lc-body"><strong>아이스크림 e북</strong><small>음악·미술·체육 교과서 보기</small></span>
+        <span class="lc-go" aria-hidden="true">↗</span>
+      </a>
+      <a class="link-card" href="https://promotion.douclass.com/" target="_blank" rel="noopener">
+        <span class="lc-ico" aria-hidden="true">🖼️</span>
+        <span class="lc-body"><strong>동아출판 e북</strong><small>미술(5~6학년) 교과서 보기</small></span>
         <span class="lc-go" aria-hidden="true">↗</span>
       </a>
       <a class="link-card" href="https://ai.ebs.co.kr/pri/" target="_blank" rel="noopener">
         <span class="lc-ico" aria-hidden="true">🤖</span>
         <span class="lc-body"><strong>EBS AI 단추+</strong><small>AI 문제·해설</small></span>
-        <span class="lc-go" aria-hidden="true">↗</span>
-      </a>
-      <a class="link-card" href="https://text.tsherpa.co.kr/" target="_blank" rel="noopener">
-        <span class="lc-ico" aria-hidden="true">📗</span>
-        <span class="lc-body"><strong>천재교과서 T셀파</strong><small>수학·사회·과학·영어 자료</small></span>
         <span class="lc-go" aria-hidden="true">↗</span>
       </a>
       <a class="link-card" href="https://jamsusim.github.io/math/" target="_blank" rel="noopener">
@@ -180,20 +195,9 @@
     </div>
 
     <h2 class="sect-title">교과서 안내</h2>
-    <div class="card info-card">
-      <p><b>2026학년도 4학년 2학기</b> · 2022 개정 교육과정</p>
-      <ul class="pub-list">
-        <li><span>국어</span> 국정 (가·나)</li>
-        <li><span>수학</span> 천재교과서 (박만구)</li>
-        <li><span>사회</span> 천재교과서 (김정인)</li>
-        <li><span>과학</span> 천재교과서 (이상원)</li>
-        <li><span>영어</span> 천재교과서 (함순애)</li>
-        <li><span>도덕</span> 국정 · 음악·미술·체육 아이스크림 (보조)</li>
-      </ul>
-      <p class="hint">단원명과 차시는 채택 교과서와 학교 진도에 따라 조금 다를 수 있어요. 개념은 2022 개정 교육과정 성취기준을 바탕으로 정리했습니다.</p>
-    </div>
+    <div class="card info-card" id="guideInfo"></div>
 
-    <p class="app-foot">초4 2학기 복습 교과서 · <span id="footVersion"></span></p>
+    <p class="app-foot">초등 복습 교과서 · <span id="footVersion"></span></p>
   </section>
 </main>
 
@@ -247,8 +251,10 @@
     </header>
     <div class="sheet-body">
       <ol class="guide-list">
-        <li><b>단원표</b>에서 과목을 고르고, 단원마다 <b>미완료 · 복습 중 · 오늘 진도 🚩 · 완료 ✅</b> 중 하나를 골라요.</li>
+        <li><b>단원표</b> 맨 위에서 <b>학년·학기</b>를 고르고(4-2 · 5-1 · 5-2), 과목 탭을 눌러요. 과목을 고르면 <b>교과서 e북</b> 바로가기가 나타나요.</li>
+        <li>단원마다 <b>미완료 · 복습 중 · 오늘 진도 🚩 · 완료 ✅</b> 중 하나를 골라요.</li>
         <li>단원을 누르면 <b>핵심 개념</b>이 열려요. <b>빈칸 가리기</b>를 켜고 가려진 단어를 하나씩 눌러 확인해 보세요.</li>
+        <li><b>교과연계도서</b>에서는 그 단원과 이어지는 책과 읽는 포인트를 볼 수 있어요.</li>
         <li><b>학습노트</b>에는 그 단원에서 헷갈린 것을 적어 두면 자동으로 저장돼요.</li>
         <li><b>단원평가 기록</b>에 점수·날짜·오답 메모를 남기고, 시험지나 출력물을 <b>사진으로 찍어 붙여</b> 두세요.</li>
         <li>80점 미만이거나 <b>⭐</b>를 누른 단원은 <b>약한 단원</b>에 모여 시험 전에 다시 보기 좋아요.</li>
@@ -262,6 +268,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/curriculum.js"></script>
+<script src="assets/curriculum-5-1.js"></script>
+<script src="assets/curriculum-5-2.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

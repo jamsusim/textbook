@@ -1,4 +1,4 @@
-/* 초4 2학기 복습 교과서 — 모눈 공책 느낌의 카드형 화면 */
+/* 초등 복습 교과서 — 모눈 공책 느낌의 카드형 화면 */
 :root {
   --bg: #F7F5F0;
   --bg-soft: #EFEBE2;
@@ -590,4 +590,76 @@ a { color: var(--primary-dark); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ── 학년·학기 선택 (5-1·5-2 확장) ───── */
+.semester-strip {
+  display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.semester-strip::-webkit-scrollbar { display: none; }
+.sem-btn {
+  flex: 1 1 0; min-width: 98px; display: flex; flex-direction: column; align-items: center; gap: 1px;
+  border: 1px solid var(--line-strong); background: var(--card); color: var(--ink-soft);
+  border-radius: 13px; padding: 7px 10px; line-height: 1.25;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .03);
+}
+.sem-btn .sem-short { font-size: 15px; font-weight: 800; letter-spacing: -.02em; }
+.sem-btn .sem-label { font-size: 10.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.sem-btn.is-on {
+  background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+  border-color: var(--primary-dark); color: #fff;
+}
+.sem-btn.is-on .sem-label { color: rgba(255, 255, 255, .86); }
+
+/* 교과서 e북 바로가기 버튼 */
+.ebook-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  text-decoration: none; white-space: nowrap;
+  font-size: 11.5px; font-weight: 750; letter-spacing: -.01em;
+  padding: 4px 9px; border-radius: 999px;
+  background: var(--done-soft); color: var(--done); border: 1px solid #C6DFCF;
+}
+.ebook-btn:hover { background: #DCEDE2; }
+.ebook-btn.sm { font-size: 10.5px; padding: 3px 8px; }
+
+.sect-sub { font-weight: 600; color: var(--muted); font-size: 11.5px; }
+.ebook-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.ebook-card {
+  display: flex; align-items: center; gap: 11px; text-decoration: none; color: inherit;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 11px 13px; box-shadow: var(--shadow);
+}
+.ebook-card:hover { border-color: var(--line-strong); }
+.ebook-card .ec-ico {
+  flex: 0 0 36px; width: 36px; height: 36px; display: grid; place-items: center;
+  border-radius: 10px; background: var(--primary-soft); font-size: 18px;
+}
+.ebook-card .ec-body { flex: 1; min-width: 0; }
+.ebook-card .ec-body strong { display: block; font-size: 14px; letter-spacing: -.02em; }
+.ebook-card .ec-body small { display: block; color: var(--muted); font-size: 11px; line-height: 1.4; }
+.ebook-card .ec-go { color: var(--muted); font-size: 15px; }
+
+/* 교과연계도서 블록 */
+.book-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.book-item {
+  border: 1px solid var(--line); border-radius: 11px; background: #FCFBF8;
+  padding: 9px 11px;
+}
+.book-top { display: flex; align-items: flex-start; gap: 6px; justify-content: space-between; }
+.book-top strong { font-size: 13.5px; letter-spacing: -.02em; color: var(--ink); line-height: 1.4; }
+.book-tag {
+  flex: 0 0 auto; font-size: 10px; font-weight: 750; padding: 2px 7px; border-radius: 999px;
+  background: var(--bg-soft); color: var(--ink-soft); white-space: nowrap;
+}
+.book-tag.in { background: var(--today-soft); color: var(--today); }
+.book-author { margin-top: 2px; color: var(--muted); font-size: 11.5px; font-weight: 600; }
+.book-why { margin-top: 4px; color: var(--ink-soft); font-size: 12.5px; line-height: 1.55; }
+
+@media (min-width: 760px) {
+  .ebook-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .semester-strip { justify-content: flex-start; }
+  .sem-btn { flex: 0 0 auto; flex-direction: row; gap: 7px; padding: 8px 15px; border-radius: 999px; }
+  .sem-btn .sem-short { font-size: 13.5px; }
+  .sem-btn .sem-label { font-size: 12px; }
 }

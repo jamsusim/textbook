@@ -1,11 +1,11 @@
-/* 초4 2학기 복습 교과서 — 화면과 저장 */
+/* 초등 복습 교과서 — 화면과 저장 (4-2 · 5-1 · 5-2 … 학기별 데이터) */
 (function () {
   'use strict';
 
   var DATA = window.CURRICULUM;
   var STORE_KEY = 'textbook42.state.v1';
-  var APP_TAG = 'textbook-4-2';
-  var APP_VERSION = 'v1 · ' + DATA.meta.updated;
+  var APP_TAG = 'textbook';
+  var APP_VERSION_BASE = 'v2';
 
   var STATUS = {
     todo:   { label: '미완료',      short: '미완료',      cls: 'st-todo',   icon: '○' },
@@ -46,27 +46,50 @@
   }
 
   /* ── 교과서 자료 펼치기 ───────────────── */
+  /* 출판사별 공식 교과서 e북 주소 (채택 출판사 기준) */
+  var EBOOK_BY_PUBLISHER = {
+    '국정': { label: '에듀넷 디지털교과서', url: 'https://webdt.edunet.net/' },
+    '천재교과서': { label: '천재교과서 e북', url: 'https://text.tsherpa.co.kr/' },
+    '천재교육': { label: '천재교과서 e북', url: 'https://text.tsherpa.co.kr/' },
+    '아이스크림': { label: '아이스크림 e북', url: 'https://text.i-scream.co.kr/' },
+    '동아출판': { label: '동아출판 e북', url: 'https://promotion.douclass.com/' }
+  };
+  function ebookFor(s) {
+    if (s.ebook && s.ebook.url) return s.ebook;
+    return EBOOK_BY_PUBLISHER[s.publisher] || null;
+  }
+
+  /* 학기 목록: 4-2(기존 데이터) + window.CURRICULUM_MORE에 push된 학기들(5-1, 5-2 …) */
+  var SEMESTERS = [{
+    id: '4-2', short: '4-2', grade: 4, term: 2, label: '4학년 2학기', note: '복습용',
+    updated: (DATA.meta && DATA.meta.updated) || '', subjects: DATA.subjects || []
+  }].concat(window.CURRICULUM_MORE || []);
+  var SEM_BY_ID = {};
+  SEMESTERS.forEach(function (sem) { SEM_BY_ID[sem.id] = sem; });
+
   var UNITS = [];
-  var SUBJECTS = DATA.subjects;
-  SUBJECTS.forEach(function (s) {
-    s.units.forEach(function (u) {
-      UNITS.push({
-        id: u.id, no: u.no, title: u.title, subs: u.subs || [], goals: u.goals || [],
-        concepts: u.concepts || [], terms: u.terms || [],
-        subjectId: s.id, subjectName: s.name, subjectIcon: s.icon,
-        publisher: s.publisher, author: s.author || '', volume: s.volume || '',
-        accent: s.accent || '#3F7391', helper: !!s.helper
+  SEMESTERS.forEach(function (sem) {
+    sem.subjects.forEach(function (s) {
+      s.semesterId = sem.id;
+      s.ebook = ebookFor(s);
+      s.units.forEach(function (u) {
+        UNITS.push({
+          id: u.id, no: u.no, title: u.title, subs: u.subs || [], goals: u.goals || [],
+          concepts: u.concepts || [], terms: u.terms || [], linkedBooks: u.linkedBooks || [],
+          subjectId: s.id, subjectName: s.name, subjectIcon: s.icon,
+          publisher: s.publisher, author: s.author || '', volume: s.volume || '',
+          accent: s.accent || '#3F7391', helper: !!s.helper, ebook: s.ebook,
+          semesterId: sem.id, semesterShort: sem.short || sem.id, semesterLabel: sem.label
+        });
       });
     });
   });
   var UNIT_BY_ID = {};
   UNITS.forEach(function (u) { UNIT_BY_ID[u.id] = u; });
-  var SUBJ_BY_ID = {};
-  SUBJECTS.forEach(function (s) { SUBJ_BY_ID[s.id] = s; });
 
   /* ── 저장 ─────────────────────────────── */
   function blankState() {
-    return { app: APP_TAG, version: 1, updatedAt: '', prefs: { blankMode: false }, units: {} };
+    return { app: APP_TAG, version: 1, updatedAt: '', prefs: { blankMode: false, semester: '' }, units: {} };
   }
   function loadState() {
     try {
@@ -84,6 +107,8 @@
     }
   }
   var state = loadState();
+  if (!state.prefs || typeof state.prefs !== 'object') state.prefs = { blankMode: false, semester: '' };
+  if (typeof state.prefs.semester !== 'string') state.prefs.semester = '';
 
   var saveTimer = 0;
   function saveNow() {
@@ -149,17 +174,31 @@
   }
   function allStats() {
     var done = 0, attempts = 0, photos = 0;
-    UNITS.forEach(function (u) {
+    semUnits().forEach(function (u) {
       var us = unitStateSafe(u.id);
       if (us.status === 'done') done++;
       attempts += us.attempts.length;
       photos += photoCount(us);
     });
-    return { done: done, total: UNITS.length, attempts: attempts, photos: photos };
+    return { done: done, total: semUnits().length, attempts: attempts, photos: photos };
   }
 
   /* ── 화면 상태 ───────────────────────── */
-  var ui = { tab: 'units', subject: 'all', status: 'all', q: '', weak: 'all' };
+  var ui = { semester: '', tab: 'units', subject: 'all', status: 'all', q: '', weak: 'all' };
+  if (SEM_BY_ID[state.prefs.semester]) ui.semester = state.prefs.semester;
+  else if (SEM_BY_ID['5-1']) ui.semester = '5-1';
+  else ui.semester = SEMESTERS[0].id;
+
+  function curSem() { return SEM_BY_ID[ui.semester] || SEMESTERS[0]; }
+  function semUnits() {
+    return UNITS.filter(function (u) { return u.semesterId === ui.semester; });
+  }
+  function semSubjects() { return curSem().subjects || []; }
+  function curSubject(id) {
+    var list = semSubjects();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
   var currentUnitId = null;
   var pendingPhotos = [];
   var lastFocus = null;
@@ -167,6 +206,8 @@
 
   var els = {
     headStatus: $('#headStatus'),
+    semesterTabs: $('#semesterTabs'),
+    brandSub: $('#brandSub'),
     subjectTabs: $('#subjectTabs'),
     subjectInfo: $('#subjectInfo'),
     unitList: $('#unitList'),
@@ -240,7 +281,7 @@
   function renderHead() {
     var st = allStats();
     var todayN = 0;
-    UNITS.forEach(function (u) { if (unitStateSafe(u.id).status === 'today') todayN++; });
+    semUnits().forEach(function (u) { if (unitStateSafe(u.id).status === 'today') todayN++; });
     els.headStatus.innerHTML =
       '<span class="hs-pill">🚩 <b>' + todayN + '</b></span>' +
       '<span class="hs-pill">✅ <b>' + st.done + '</b>/' + st.total + '</span>';
@@ -249,13 +290,42 @@
     var weakN = weakUnits('all').length;
     var wb = $('#weakCount');
     wb.textContent = weakN; wb.hidden = weakN === 0;
+    if (els.brandSub) els.brandSub.textContent = '2022 개정 · ' + curSem().label;
+    document.title = '초등 복습 교과서 · ' + curSem().label;
+  }
+
+  function renderSemesterTabs() {
+    if (!els.semesterTabs) return;
+    els.semesterTabs.innerHTML = SEMESTERS.map(function (sem) {
+      var on = sem.id === ui.semester;
+      return '<button type="button" class="sem-btn' + (on ? ' is-on' : '') + '" data-semester="' + esc(sem.id) + '" role="tab" aria-selected="' + on + '">' +
+        '<span class="sem-short">' + esc(sem.short || sem.id) + '</span>' +
+        '<span class="sem-label">' + esc(sem.label) + '</span></button>';
+    }).join('');
+  }
+
+  function setSemester(id) {
+    if (!SEM_BY_ID[id] || id === ui.semester) return;
+    ui.semester = id;
+    ui.subject = 'all';
+    state.prefs.semester = id;
+    saveSoon();
+    closeSheet();
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    toast(curSem().label + '으로 바꿨어요.');
+  }
+
+  function ebookLink(book, cls) {
+    if (!book || !book.url) return '';
+    return '<a class="ebook-btn' + (cls ? ' ' + cls : '') + '" href="' + esc(book.url) + '" target="_blank" rel="noopener">📘 ' + esc(book.label || '교과서 e북') + ' ↗</a>';
   }
 
   function renderSubjectTabs() {
     var st = allStats();
     var html = '<button type="button" class="subj-btn' + (ui.subject === 'all' ? ' is-on' : '') + '" data-subject="all" role="tab" aria-selected="' + (ui.subject === 'all') + '">' +
       '<span class="sb-ico" aria-hidden="true">🗂️</span>전체 <span class="sb-n">' + st.done + '/' + st.total + '</span></button>';
-    SUBJECTS.forEach(function (s) {
+    semSubjects().forEach(function (s) {
       var done = 0;
       s.units.forEach(function (u) { if (unitStateSafe(u.id).status === 'done') done++; });
       html += '<button type="button" class="subj-btn' + (ui.subject === s.id ? ' is-on' : '') + '" data-subject="' + s.id + '" role="tab" aria-selected="' + (ui.subject === s.id) + '">' +
@@ -272,16 +342,19 @@
 
   function renderSubjectInfo() {
     var st = allStats();
+    var subjects = semSubjects();
     if (ui.subject === 'all') {
       var pct = st.total ? Math.round(st.done / st.total * 100) : 0;
+      var helpers = subjects.filter(function (s) { return s.helper; }).length;
+      var desc = subjects.map(function (s) { return s.name; }).join(', ') + (helpers ? '를 보조 과목과 함께 담았어요.' : '를 담았어요.');
       els.subjectInfo.innerHTML =
         '<div class="si-title"><span class="si-ico" aria-hidden="true">🗂️</span>전체 단원</div>' +
-        '<span class="pub-badge">2022 개정 · 9과목</span>' +
-        '<div class="si-desc">국어, 수학, 사회, 과학, 영어는 기본, 도덕·음악·미술·체육은 보조로 담았어요.</div>' +
+        '<span class="pub-badge">2022 개정 · ' + subjects.length + '과목</span>' +
+        '<div class="si-desc">' + esc(desc) + '</div>' +
         '<div class="progress-wrap"><div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div><span class="progress-num">' + st.done + '/' + st.total + '</span></div>';
       return;
     }
-    var s = SUBJ_BY_ID[ui.subject];
+    var s = curSubject(ui.subject);
     if (!s) { els.subjectInfo.innerHTML = ''; return; }
     var done = 0;
     s.units.forEach(function (u) { if (unitStateSafe(u.id).status === 'done') done++; });
@@ -290,6 +363,7 @@
       '<div class="si-title"><span class="si-ico" aria-hidden="true">' + s.icon + '</span>' + esc(s.name) + '</div>' +
       pubBadge(s) +
       (s.volume ? '<span class="sub-chip">' + esc(s.volume) + '</span>' : '') +
+      ebookLink(s.ebook) +
       '<div class="si-desc">' + esc(s.desc) + '</div>' +
       '<div class="progress-wrap"><div class="progress-track"><div class="progress-fill" style="width:' + pct2 + '%"></div></div><span class="progress-num">' + done + '/' + s.units.length + '</span></div>';
   }
@@ -319,6 +393,7 @@
     meta.push(esc(u.publisher) + (u.author ? '\u00A0· ' + esc(u.author) : ''));
     var nAtt = us.attempts.length;
     if (nAtt) meta.push('평가 ' + nAtt + '회');
+    if (u.linkedBooks && u.linkedBooks.length) meta.push('📚 연계도서 ' + u.linkedBooks.length);
     var noteMark = us.note.trim() ? '📝' : '';
     return '<article class="unit-card s-' + us.status + '" data-unit="' + u.id + '" style="--uc-accent:' + u.accent + '" tabindex="0" role="button" aria-label="' + esc(u.title) + ' 단원 열기">' +
       '<div class="unit-top">' +
@@ -346,13 +421,14 @@
     var hay = [u.title, u.no, u.subjectName, u.publisher, (u.subs || []).join(' '), (u.goals || []).join(' ')]
       .concat((u.concepts || []).map(plainConcept))
       .concat((u.terms || []).map(function (t) { return t.t + ' ' + t.d; }))
+      .concat((u.linkedBooks || []).map(function (b) { return (b.t || '') + ' ' + (b.a || '') + ' ' + (b.why || ''); }))
       .join(' ').toLowerCase();
     return hay.indexOf(q) !== -1;
   }
 
   function filteredUnits() {
     var q = ui.q.trim().toLowerCase();
-    return UNITS.filter(function (u) {
+    return semUnits().filter(function (u) {
       if (ui.subject !== 'all' && u.subjectId !== ui.subject) return false;
       if (ui.status !== 'all' && unitStateSafe(u.id).status !== ui.status) return false;
       return matchesQuery(u, q);
@@ -385,7 +461,7 @@
 
   function groupBySubject(list) {
     var out = [];
-    SUBJECTS.forEach(function (s) {
+    semSubjects().forEach(function (s) {
       var mine = list.filter(function (u) { return u.subjectId === s.id; });
       if (mine.length) out.push({ subject: s, units: mine });
     });
@@ -394,8 +470,8 @@
 
   function renderToday() {
     els.todayDate.textContent = longToday();
-    var todays = UNITS.filter(function (u) { return unitStateSafe(u.id).status === 'today'; });
-    var reviews = UNITS.filter(function (u) { return unitStateSafe(u.id).status === 'review'; });
+    var todays = semUnits().filter(function (u) { return unitStateSafe(u.id).status === 'today'; });
+    var reviews = semUnits().filter(function (u) { return unitStateSafe(u.id).status === 'review'; });
     var html = '';
     html += '<div class="today-hero">' +
       '<div class="big">' + todays.length + '</div>' +
@@ -421,7 +497,7 @@
       html += '<p class="empty">복습 중으로 표시한 단원이 없어요.</p>';
     }
 
-    var doneToday = UNITS.filter(function (u) {
+    var doneToday = semUnits().filter(function (u) {
       var us = unitStateSafe(u.id);
       if (us.status !== 'done') return false;
       return (us.attempts || []).some(function (a) { return a.date === todayStr(); });
@@ -436,7 +512,7 @@
   /* ── 약한 단원 ───────────────────────── */
   function weakUnits(mode) {
     var out = [];
-    UNITS.forEach(function (u) {
+    semUnits().forEach(function (u) {
       var us = unitStateSafe(u.id);
       var sc = latestScore(us);
       var low = sc != null && sc < 80;
@@ -459,7 +535,7 @@
     var lowN = weakUnits('low').length;
     var starN = weakUnits('star').length;
     var allN = weakUnits('all').length;
-    var withScore = UNITS.filter(function (u) { return latestScore(unitStateSafe(u.id)) != null; });
+    var withScore = semUnits().filter(function (u) { return latestScore(unitStateSafe(u.id)) != null; });
     var avg = 0;
     if (withScore.length) {
       var sum = 0;
@@ -519,8 +595,36 @@
     var size = 0;
     try { size = new Blob([JSON.stringify(state)]).size; } catch (e) { size = JSON.stringify(state).length; }
     $('#statStorage').textContent = fmtBytes(size);
-    $('#footVersion').textContent = APP_VERSION;
+    var ver = curSem().updated || (DATA.meta && DATA.meta.updated) || '';
+    $('#footVersion').textContent = APP_VERSION_BASE + ' · ' + ver;
     try { $('#exportPhotos').checked = localStorage.getItem(STORE_KEY + '.photos') !== '0'; } catch (e) {}
+
+    /* 과목별 교과서 e북 바로가기 (채택 출판사 기준) */
+    var ebookBox = $('#ebookLinks');
+    if (ebookBox) {
+      var subs = semSubjects();
+      ebookBox.innerHTML = subs.map(function (s) {
+        var eb = s.ebook;
+        if (!eb || !eb.url) return '';
+        return '<a class="ebook-card" href="' + esc(eb.url) + '" target="_blank" rel="noopener">' +
+          '<span class="ec-ico" aria-hidden="true">' + s.icon + '</span>' +
+          '<span class="ec-body"><strong>' + esc(s.name) + ' 교과서 보기</strong>' +
+          '<small>' + esc(s.publisher + (s.author ? ' · ' + s.author : '')) + ' · ' + esc(eb.label) + '</small></span>' +
+          '<span class="ec-go" aria-hidden="true">↗</span></a>';
+      }).join('');
+    }
+
+    /* 교과서 안내 */
+    var guide = $('#guideInfo');
+    if (guide) {
+      var list = semSubjects().map(function (s) {
+        return '<li><span>' + esc(s.name) + '</span> ' + esc(s.publisher + (s.author ? ' (' + s.author + ')' : '') + (s.helper ? ' · 보조' : '')) + '</li>';
+      }).join('');
+      guide.innerHTML =
+        '<p><b>2026학년도 ' + esc(curSem().label) + '</b> · 2022 개정 교육과정</p>' +
+        '<ul class="pub-list">' + list + '</ul>' +
+        '<p class="hint">단원명과 차시는 채택 교과서와 학교 진도에 따라 조금 다를 수 있어요. 개념은 2022 개정 교육과정 성취기준을 바탕으로 정리했습니다.</p>';
+    }
   }
 
   $('#exportPhotos').addEventListener('change', function () {
@@ -647,7 +751,7 @@
     var us = unitStateSafe(u.id);
     var blankMode = !!(state.prefs && state.prefs.blankMode);
 
-    els.sheetKicker.textContent = u.subjectName + ' · ' + u.publisher + (u.author ? ' · ' + u.author : '') + ' · ' + u.no + (/^[0-9]+$/.test(u.no) ? '단원' : '');
+    els.sheetKicker.textContent = u.semesterShort + ' · ' + u.subjectName + ' · ' + u.publisher + (u.author ? ' · ' + u.author : '') + ' · ' + u.no + (/^[0-9]+$/.test(u.no) ? '단원' : '');
     els.sheetTitle.textContent = u.title;
 
     var score = latestScore(us);
@@ -655,6 +759,7 @@
       '<div class="uh-badges">' + pubBadge({ publisher: u.publisher, author: u.author, helper: u.helper }) +
         (u.volume ? '<span class="sub-chip">' + esc(u.volume) + '</span>' : '') +
         (score != null ? '<span class="score-mini' + (score < 80 ? ' low' : '') + '">최근 ' + score + '점</span>' : '') +
+        ebookLink(u.ebook, 'sm') +
       '</div>' +
       (u.goals.length ? '<div class="uh-goal"><span class="ug-label">🎯 학습목표</span><ul class="ug-list">' + u.goals.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul></div>' : '') +
       (u.subs.length ? '<div class="uh-sub">' + u.subs.map(function (s) { return '<span class="sub-chip">' + esc(s) + '</span>'; }).join('') + '</div>' : '') +
@@ -691,6 +796,23 @@
       '</ul></div>' +
     '</section>';
 
+    var linkedBlock = '';
+    if (u.linkedBooks.length) {
+      linkedBlock = '<section class="block" id="linkedBooks">' +
+        '<div class="block-head"><h3>📚 교과연계도서</h3><span class="bh-sub">' + u.linkedBooks.length + '권 · 읽고 생각 넓히기</span></div>' +
+        '<div class="block-body"><ul class="book-list">' +
+        u.linkedBooks.map(function (b) {
+          return '<li class="book-item">' +
+            '<div class="book-top"><strong>' + esc(b.t) + '</strong>' +
+              (b.tag ? '<span class="book-tag' + (b.tag === '교과서 수록' ? ' in' : '') + '">' + esc(b.tag) + '</span>' : '') +
+            '</div>' +
+            (b.a ? '<div class="book-author">' + esc(b.a) + '</div>' : '') +
+            (b.why ? '<p class="book-why">' + esc(b.why) + '</p>' : '') +
+          '</li>';
+        }).join('') +
+        '</ul></div></section>';
+    }
+
     var noteBlock = '<section class="block">' +
       '<div class="block-head"><h3>학습노트</h3><span class="bh-sub">이 기기에 자동 저장</span></div>' +
       '<div class="block-body">' +
@@ -707,7 +829,7 @@
       '</div>' +
     '</section>';
 
-    els.sheetBody.innerHTML = hero + conceptBlock + termsBlock + noteBlock + attemptsBlock + '<div class="sheet-foot-pad"></div>';
+    els.sheetBody.innerHTML = hero + conceptBlock + termsBlock + linkedBlock + noteBlock + attemptsBlock + '<div class="sheet-foot-pad"></div>';
     els.sheetBody.scrollTop = keepScroll;
     bindSheetEvents();
   }
@@ -866,8 +988,9 @@
         var ti = Number(term.getAttribute('data-term'));
         var u = currentUnitId ? UNIT_BY_ID[currentUnitId] : null;
         if (u && u.terms[ti]) {
-          term.parentNode.innerHTML = esc(u.terms[ti].d);
-          term.parentNode.classList.remove('masked-term');
+          var dd = term.parentNode;
+          dd.innerHTML = esc(u.terms[ti].d);
+          dd.classList.remove('masked-term');
         }
         return;
       }
@@ -1113,6 +1236,9 @@
     var go = t.closest && t.closest('[data-goto]');
     if (go) { setTab(go.getAttribute('data-goto')); return; }
 
+    var sem = t.closest && t.closest('[data-semester]');
+    if (sem) { setSemester(sem.getAttribute('data-semester')); return; }
+
     var subj = t.closest && t.closest('[data-subject]');
     if (subj) { ui.subject = subj.getAttribute('data-subject'); renderUnits(); return; }
 
@@ -1197,6 +1323,7 @@
 
   /* ── 시작 ───────────────────────────── */
   function renderAll() {
+    renderSemesterTabs();
     renderHead();
     renderUnits();
     renderToday();
@@ -1210,7 +1337,6 @@
   setTab(initial || 'units');
   renderAll();
   setTab(ui.tab);
-  $('#footVersion').textContent = APP_VERSION;
 
   window.addEventListener('pagehide', function () { saveNow(); });
   document.addEventListener('visibilitychange', function () {
