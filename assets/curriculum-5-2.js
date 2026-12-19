@@ -292,7 +292,7 @@
       author: '박만구',
       accent: '#4F7FB8',
       volume: '수학·수학익힘',
-      ebook: { label: '천재교과서 e북', url: 'https://text.tsherpa.co.kr/' },
+      ebook: { label: '수학 5-2 e북', url: 'https://text.tsherpa.co.kr/ele/book.html?bookcode=text-ele-math-pa-06' },
       desc: '수의 범위와 어림하기, 분수의 곱셈, 합동과 대칭, 소수의 곱셈, 직육면체, 평균과 가능성. 6개 단원이에요.',
       units: [
         {
@@ -486,7 +486,7 @@
       author: '김정인',
       accent: '#C0843C',
       volume: '사회·사회과부도',
-      ebook: { label: '천재교과서 e북', url: 'https://text.tsherpa.co.kr/' },
+      ebook: { label: '사회 5-2 e북', url: 'https://text.tsherpa.co.kr/ele/book.html?bookcode=text-ele-society-kj-06' },
       desc: '역사 영역. 유적과 유물로 본 옛 사람들의 생활, 조선과 근대의 변화, 일제 강점기와 광복·전쟁. 3개 단원이에요.',
       units: [
         {
@@ -613,7 +613,7 @@
       author: '정용재',
       accent: '#5E8C74',
       volume: '과학·실험관찰',
-      ebook: { label: '천재교과서 e북', url: 'https://text.tsherpa.co.kr/' },
+      ebook: { label: '과학 5-2 e북', url: 'https://text.tsherpa.co.kr/ele/book.html?bookcode=text-ele-science-jy-06' },
       desc: '혼합물의 분리, 날씨와 우리 생활, 열과 우리 생활, 자원과 에너지. 사례와 탐구가 많아요.',
       units: [
         {
@@ -771,7 +771,7 @@
       author: '김태은',
       accent: '#7A6BB5',
       volume: '영어',
-      ebook: { label: '천재교과서 e북', url: 'https://text.tsherpa.co.kr/' },
+      ebook: { label: '영어 5 e북', url: 'https://text.tsherpa.co.kr/ele/book.html?bookcode=text-ele-english-kt-03' },
       desc: 'Lesson 7~12. 과거에 한 일·좋아하는 과목·방 안 물건·길 묻기·장래 희망·미래 계획을 말해요.',
       units: [
         {

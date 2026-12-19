@@ -59,11 +59,14 @@
     return EBOOK_BY_PUBLISHER[s.publisher] || null;
   }
 
-  /* 학기 목록: 4-2(기존 데이터) + window.CURRICULUM_MORE에 push된 학기들(5-1, 5-2 …) */
+  /* 학기 목록: 4-2(기존 데이터) + window.CURRICULUM_MORE에 push된 학기들(4-1, 5-1, 5-2, 6-1, 6-2 …)
+     학년·학기 순(4-1 → 6-2)으로 정렬해 다음 학년(중학교)이 더해져도 순서가 유지됩니다. */
   var SEMESTERS = [{
     id: '4-2', short: '4-2', grade: 4, term: 2, label: '4학년 2학기', note: '복습용',
     updated: (DATA.meta && DATA.meta.updated) || '', subjects: DATA.subjects || []
-  }].concat(window.CURRICULUM_MORE || []);
+  }].concat(window.CURRICULUM_MORE || []).sort(function (a, b) {
+    return ((a.grade || 0) - (b.grade || 0)) || ((a.term || 0) - (b.term || 0));
+  });
   var SEM_BY_ID = {};
   SEMESTERS.forEach(function (sem) { SEM_BY_ID[sem.id] = sem; });
 

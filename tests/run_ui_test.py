@@ -64,12 +64,85 @@ def main():
         page.wait_for_selector(".unit-card")
 
         # ── 5-1 (기본 학기) ─────────────────────────────
-        ok("기본 학기 5-1 · 학기 선택 3개", page.locator("#semesterTabs .sem-btn").count() == 3 and "5-1" in page.inner_text("#semesterTabs .sem-btn.is-on"))
+        ok("기본 학기 5-1 · 학기 선택 6개", page.locator("#semesterTabs .sem-btn").count() == 6 and "5-1" in page.inner_text("#semesterTabs .sem-btn.is-on"))
         ok("5-1 단원 카드 27개", page.locator(".unit-card").count() == 27, f"count={page.locator('.unit-card').count()}")
         ok("5-1 과목 탭 6개(전체+5과목)", page.locator("#subjectTabs .subj-btn").count() == 6)
         ok("5-1 상단 진행 표시", "/27" in page.inner_text("#headStatus"))
         ok("학기 이름 표시", "5학년 1학기" in page.inner_text("#brandSub") and "5학년 1학기" in page.title())
         page.screenshot(path=os.path.join(SHOTS, "01_units_390.png"), full_page=True)
+
+        # 6개 학기 탭 배치(390px: 3열 × 2줄, 화면 밖으로 넘치지 않음)
+        tab_layout = page.evaluate("""() => {
+          const bs = [...document.querySelectorAll('#semesterTabs .sem-btn')];
+          const r = bs.map(b => b.getBoundingClientRect());
+          return { n: bs.length, rows: new Set(r.map(x => Math.round(x.top))).size,
+                   maxRight: Math.max(...r.map(x => x.right)), minLeft: Math.min(...r.map(x => x.left)),
+                   over: bs.every(b => b.scrollWidth <= b.clientWidth + 1) };
+        }""")
+        ok("학기 탭 6개 390px 2줄 그리드", tab_layout["n"] == 6 and tab_layout["rows"] == 2 and tab_layout["maxRight"] <= 390 and tab_layout["minLeft"] >= 0, str(tab_layout))
+        ok("학기 탭 라벨 넘침 없음", tab_layout["over"], str(tab_layout))
+        sem_order = page.evaluate("[...document.querySelectorAll('#semesterTabs .sem-btn')].map(b => b.getAttribute('data-semester'))")
+        ok("학기 순서 4-1→6-2", sem_order == ["4-1", "4-2", "5-1", "5-2", "6-1", "6-2"], str(sem_order))
+
+        # 데이터 점검(전 학기): 단원 수·빈칸·용어·연계도서·id 고유·개인정보 없음·e북 직통 링크
+        stats = page.evaluate("""() => {
+          const sems = [{ id: '4-2', label: '4학년 2학기', subjects: window.CURRICULUM.subjects }].concat(window.CURRICULUM_MORE || []);
+          return sems.map(sem => {
+            const subs = {}; const ids = [];
+            let blanks = 0, terms = 0, books = 0, linkedUnits = 0, badBook = 0, emptyField = 0;
+            sem.subjects.forEach(s => {
+              let u = 0, b = 0, l = 0;
+              s.units.forEach(x => {
+                ids.push(x.id); u++;
+                terms += (x.terms || []).length;
+                (x.concepts || []).forEach(c => { const m = c.match(/\\{\\{/g); b += m ? m.length : 0; });
+                if (!x.title || !x.subs || !x.subs.length || !x.goals || x.goals.length !== 2 || !x.concepts || !x.concepts.length || !x.terms || !x.terms.length) emptyField++;
+                (x.linkedBooks || []).forEach(k => { l++; if (!k.t || !k.tag || !k.why) badBook++; });
+              });
+              blanks += b; books += l;
+              linkedUnits += s.units.filter(x => (x.linkedBooks || []).length).length;
+              subs[s.id] = { units: u, blanks: b, books: l, ebook: s.ebook ? s.ebook.url : '' };
+            });
+            return { id: sem.id, label: sem.label, units: ids.length, ids, blanks, terms, books, linkedUnits, badBook, emptyField, subs };
+          });
+        }""")
+        by_id = {s["id"]: s for s in stats}
+        ok("데이터 학기 6개", sorted(by_id) == ["4-1", "4-2", "5-1", "5-2", "6-1", "6-2"], str(sorted(by_id)))
+        expect_units = {"4-1": 27, "4-2": 41, "5-1": 27, "5-2": 27, "6-1": 27, "6-2": 27}
+        ok("학기별 단원 수", all(by_id[k]["units"] == v for k, v in expect_units.items()), str({k: by_id[k]["units"] for k in by_id}))
+        all_ids = [i for s in stats for i in s["ids"]]
+        ok("단원 id 중복 없음", len(all_ids) == len(set(all_ids)), f"{len(all_ids)} vs {len(set(all_ids))}")
+        ok("4-1 id 접두어 41-", all(i.startswith("41-") for i in by_id["4-1"]["ids"]))
+        ok("6-1 id 접두어 61-", all(i.startswith("61-") for i in by_id["6-1"]["ids"]))
+        ok("6-2 id 접두어 62-", all(i.startswith("62-") for i in by_id["6-2"]["ids"]))
+        ok("신규 학기 과목별 단원 수(8/6/3/4/6)", all(
+            [by_id[k]["subs"][x]["units"] for x in ("korean", "math", "social", "science", "english")] == [8, 6, 3, 4, 6]
+            for k in ("4-1", "6-1", "6-2")))
+        ok("신규 학기 빈칸 충분", all(by_id[k]["blanks"] >= 120 for k in ("4-1", "6-1", "6-2")), str({k: by_id[k]["blanks"] for k in by_id}))
+        ok("전 학기 단원 필수 항목(목표 2개·용어·연계도서 형식)", all(s["emptyField"] == 0 and s["badBook"] == 0 for s in stats), str({s["id"]: (s["emptyField"], s["badBook"]) for s in stats}))
+        ok("4-1·6-1·6-2 국·사·과 연계도서", all(
+            by_id[k]["subs"][x]["books"] >= 1 for k in ("4-1", "6-1", "6-2") for x in ("korean", "social", "science")))
+        ok("4-2 연계도서 35권", by_id["4-2"]["books"] == 35, str(by_id["4-2"]["books"]))
+        ok("5-1·5-2 연계도서 유지", by_id["5-1"]["books"] == 33 and by_id["5-2"]["books"] == 27, f'{by_id["5-1"]["books"]}/{by_id["5-2"]["books"]}')
+        direct = {
+            "4-1": {"math": "math-pa-03", "social": "society-kj-03", "science": "science-le-03", "english": "english-ha-02"},
+            "4-2": {"math": "math-pa-04", "social": "society-kj-04", "science": "science-le-04", "english": "english-ha-02"},
+            "5-1": {"math": "math-pa-05", "social": "society-kj-05", "science": "science-jy-05", "english": "english-kt-03"},
+            "5-2": {"math": "math-pa-06", "social": "society-kj-06", "science": "science-jy-06", "english": "english-kt-03"},
+            "6-1": {"math": "math-pa-07", "social": "society-kj-07", "science": "science-jy-07", "english": "english-kt-04"},
+            "6-2": {"math": "math-pa-08", "social": "society-kj-08", "science": "science-jy-08", "english": "english-kt-04"},
+        }
+        bad_ebook = []
+        for sid, mp in direct.items():
+            for sub, code in mp.items():
+                url = by_id[sid]["subs"][sub]["ebook"]
+                if url != f"https://text.tsherpa.co.kr/ele/book.html?bookcode=text-ele-{code}":
+                    bad_ebook.append((sid, sub, url))
+        ok("과목별 e북 직통 링크(24과목)", not bad_ebook, str(bad_ebook[:3]))
+        ok("국어 6학기 e북은 에듀넷", all(by_id[k]["subs"]["korean"]["ebook"] == "https://webdt.edunet.net/" for k in ("4-1", "4-2", "5-1", "5-2", "6-1", "6-2")))
+        data_txt = page.evaluate("JSON.stringify([window.CURRICULUM, window.CURRICULUM_MORE])")
+        priv = ["".join(map(chr, x)) for x in ((0xC2DC, 0xC628), (0xD654, 0xC815, 0xCD08), (0xD654, 0xC815, 0xC911))]
+        ok("공개 데이터에 개인 식별 정보 없음", all(w not in data_txt for w in priv))
 
         # 과목 e-book 링크 (국어=국정→에듀넷, 수학=천재교과서→T셀파)
         page.click('[data-subject="korean"]')
@@ -78,7 +151,7 @@ def main():
         ok("국어 교과서 e북 링크(에듀넷)", page.locator("#subjectInfo .ebook-btn").get_attribute("href") == "https://webdt.edunet.net/")
         page.click('[data-subject="math"]')
         page.wait_for_timeout(150)
-        ok("수학 교과서 e북 링크(천재교과서)", page.locator("#subjectInfo .ebook-btn").get_attribute("href") == "https://text.tsherpa.co.kr/")
+        ok("5-1 수학 e북 직통 링크", page.locator("#subjectInfo .ebook-btn").get_attribute("href") == "https://text.tsherpa.co.kr/ele/book.html?bookcode=text-ele-math-pa-05")
         ok("수학 6단원", page.locator(".unit-card").count() == 6)
 
         # 5-1 상세: 연계도서 + 빈칸 가리기 + 용어 풀기
@@ -123,6 +196,7 @@ def main():
         page.wait_for_selector("#sheet:not([hidden])")
         page.wait_for_timeout(300)
         ok("5-2 영어 상세", "I Went to the Beach" in page.inner_text("#sheetTitle"))
+        ok("5-2 영어 상세 e북 직통", page.locator("#sheet .ebook-btn").get_attribute("href") == "https://text.tsherpa.co.kr/ele/book.html?bookcode=text-ele-english-kt-03")
         page.click("button[data-close-sheet]")
         page.wait_for_timeout(150)
         page.click('[data-tab="more"]')
@@ -143,6 +217,27 @@ def main():
         ok("4-2 상단 진행 표시", "41" in page.inner_text("#headStatus"))
         page.screenshot(path=os.path.join(SHOTS, "01c_units_42_390.png"), full_page=True)
 
+        # 4-2 보강: 연계도서·e북 직통
+        page.click('[data-subject="korean"]')
+        page.wait_for_timeout(150)
+        page.click('.unit-card[data-unit="korean-1"] .unit-name')
+        page.wait_for_selector("#sheet:not([hidden])")
+        page.wait_for_timeout(350)
+        lb42 = page.inner_text("#linkedBooks") if page.locator("#linkedBooks").count() else ""
+        ok("4-2 국어 연계도서 3권", page.locator("#linkedBooks .book-item").count() == 3 and "악플 숲을 탈출하라" in lb42)
+        ok("4-2 연계도서 태그(교과서 수록)", "교과서 수록" in lb42)
+        page.screenshot(path=os.path.join(SHOTS, "04d_detail_42_390.png"))
+        page.click("button[data-close-sheet]")
+        page.wait_for_timeout(180)
+        page.click('[data-subject="english"]')
+        page.wait_for_timeout(150)
+        ok("4-2 영어 e북 직통(영어 4)", page.locator("#subjectInfo .ebook-btn").get_attribute("href") == "https://text.tsherpa.co.kr/ele/book.html?bookcode=text-ele-english-ha-02")
+        page.click('[data-subject="science"]')
+        page.wait_for_timeout(150)
+        ok("4-2 과학 e북 직통", page.locator("#subjectInfo .ebook-btn").get_attribute("href") == "https://text.tsherpa.co.kr/ele/book.html?bookcode=text-ele-science-le-04")
+        page.click('[data-subject="math"]')
+        page.wait_for_timeout(150)
+
         # 과목 필터
         page.click('[data-subject="math"]')
         page.wait_for_timeout(200)
@@ -151,6 +246,61 @@ def main():
         badge = page.inner_text("#subjectInfo")
         ok("수학 출판사 배지", "천재교과서" in badge and "박만구" in badge, badge[:120])
         page.screenshot(path=os.path.join(SHOTS, "02_math_390.png"))
+
+        # 신규 학기(4-1·6-1·6-2) 화면·상세·e북 확인
+        new_sems = {
+            "4-1": ("math-pa-03", "society-kj-03", "science-le-03", "english-ha-02", "41-korean-1", "신통방통 홈 쇼핑"),
+            "6-1": ("math-pa-07", "society-kj-07", "science-jy-07", "english-kt-04", "61-korean-1", "의병장 윤희순"),
+            "6-2": ("math-pa-08", "society-kj-08", "science-jy-08", "english-kt-04", "62-korean-1", "대추 한 알"),
+        }
+        for sid, (mth, soc, sci, eng, uid, book_title) in new_sems.items():
+            page.click(f'[data-semester="{sid}"]')
+            page.wait_for_timeout(400)
+            ok(f"{sid} 단원 카드 27개", page.locator(".unit-card").count() == 27, f"count={page.locator('.unit-card').count()}")
+            ok(f"{sid} 상단 진행 표시", "/27" in page.inner_text("#headStatus"))
+            page.screenshot(path=os.path.join(SHOTS, f"01d_units_{sid}_390.png"), full_page=True)
+            page.click('[data-subject="korean"]')
+            page.wait_for_timeout(150)
+            ok(f"{sid} 국어 8단원", page.locator(".unit-card").count() == 8)
+            page.click(f'.unit-card[data-unit="{uid}"] .unit-name')
+            page.wait_for_selector("#sheet:not([hidden])")
+            page.wait_for_timeout(350)
+            sheet_txt = page.inner_text("#sheet")
+            ok(f"{sid} 국어 상세 연계도서", page.locator("#linkedBooks .book-item").count() >= 1 and book_title in sheet_txt)
+            ok(f"{sid} 국어 상세 e북(에듀넷)", page.locator("#sheet .ebook-btn").get_attribute("href") == "https://webdt.edunet.net/")
+            page.check("#blankMode")
+            page.wait_for_timeout(200)
+            ok(f"{sid} 빈칸 가리기", page.locator(".blank.masked").count() >= 5, f"masked={page.locator('.blank.masked').count()}")
+            if sid == "4-1":
+                page.screenshot(path=os.path.join(SHOTS, f"04c_detail_{sid}_390.png"))
+            page.uncheck("#blankMode")
+            page.wait_for_timeout(120)
+            page.click("button[data-close-sheet]")
+            page.wait_for_timeout(180)
+            page.click('[data-subject="math"]')
+            page.wait_for_timeout(150)
+            ok(f"{sid} 수학 6단원", page.locator(".unit-card").count() == 6)
+            ok(f"{sid} 수학 e북 직통", page.locator("#subjectInfo .ebook-btn").get_attribute("href") == f"https://text.tsherpa.co.kr/ele/book.html?bookcode=text-ele-{mth}")
+            page.click('[data-subject="social"]')
+            page.wait_for_timeout(120)
+            ok(f"{sid} 사회 3단원", page.locator(".unit-card").count() == 3)
+            ok(f"{sid} 사회 e북 직통", page.locator("#subjectInfo .ebook-btn").get_attribute("href") == f"https://text.tsherpa.co.kr/ele/book.html?bookcode=text-ele-{soc}")
+            page.click('[data-subject="science"]')
+            page.wait_for_timeout(120)
+            ok(f"{sid} 과학 4단원", page.locator(".unit-card").count() == 4)
+            ok(f"{sid} 과학 e북 직통", page.locator("#subjectInfo .ebook-btn").get_attribute("href") == f"https://text.tsherpa.co.kr/ele/book.html?bookcode=text-ele-{sci}")
+            page.click('[data-subject="english"]')
+            page.wait_for_timeout(120)
+            ok(f"{sid} 영어 6단원", page.locator(".unit-card").count() == 6)
+            ok(f"{sid} 영어 e북 직통", page.locator("#subjectInfo .ebook-btn").get_attribute("href") == f"https://text.tsherpa.co.kr/ele/book.html?bookcode=text-ele-{eng}")
+            page.click('[data-subject="all"]')
+            page.wait_for_timeout(120)
+        # 4-1→4-2로 돌아와 과목 필터 상태 초기화 확인
+        page.click('[data-semester="4-2"]')
+        page.wait_for_timeout(350)
+        ok("신규 학기 확인 뒤 4-2 복귀", page.locator(".unit-card").count() == 41)
+        page.click('[data-subject="math"]')
+        page.wait_for_timeout(150)
 
         # 사용법 시트
         page.click("#btnGuide")
@@ -380,6 +530,18 @@ def main():
         ok("데스크톱 4-2 41단원", dpage.locator(".unit-card").count() == 41, dpage.locator(".unit-card").count())
         cols = dpage.evaluate("getComputedStyle(document.querySelector('.unit-grid')).gridTemplateColumns")
         ok("데스크톱 다단 그리드", len(cols.split()) >= 2, cols)
+        dtab = dpage.evaluate("""() => {
+          const bs = [...document.querySelectorAll('#semesterTabs .sem-btn')];
+          const r = bs.map(b => b.getBoundingClientRect());
+          return { n: bs.length, rows: new Set(r.map(x => Math.round(x.top))).size, maxRight: Math.max(...r.map(x => x.right)) };
+        }""")
+        ok("데스크톱 학기 탭 6개 한 줄", dtab["n"] == 6 and dtab["rows"] == 1 and dtab["maxRight"] <= 1280, str(dtab))
+        dpage.click('[data-semester="6-2"]')
+        dpage.wait_for_timeout(350)
+        ok("데스크톱 6-2 27단원", dpage.locator(".unit-card").count() == 27)
+        dpage.screenshot(path=os.path.join(SHOTS, "11b_units_62_desktop.png"), full_page=True)
+        dpage.click('[data-semester="4-2"]')
+        dpage.wait_for_timeout(350)
         dpage.click('.unit-card[data-unit="korean-1"] .unit-name')
         dpage.wait_for_selector("#sheet:not([hidden])")
         dpage.wait_for_timeout(450)

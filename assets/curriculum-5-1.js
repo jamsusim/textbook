@@ -295,7 +295,7 @@
       author: '박만구',
       accent: '#4F7FB8',
       volume: '수학·수학익힘',
-      ebook: { label: '천재교과서 e북', url: 'https://text.tsherpa.co.kr/' },
+      ebook: { label: '수학 5-1 e북', url: 'https://text.tsherpa.co.kr/ele/book.html?bookcode=text-ele-math-pa-05' },
       desc: '자연수의 혼합 계산, 약수와 배수, 약분과 통분, 분수의 덧셈·뺄셈, 다각형의 넓이. 6개 단원이에요.',
       units: [
         {
@@ -488,7 +488,7 @@
       author: '김정인',
       accent: '#C0843C',
       volume: '사회·사회과부도',
-      ebook: { label: '천재교과서 e북', url: 'https://text.tsherpa.co.kr/' },
+      ebook: { label: '사회 5-1 e북', url: 'https://text.tsherpa.co.kr/ele/book.html?bookcode=text-ele-society-kj-05' },
       desc: '우리나라의 지형과 독도, 기후와 인구 분포, 법과 인권. 3개 단원이에요.',
       units: [
         {
@@ -612,7 +612,7 @@
       author: '정용재',
       accent: '#5E8C74',
       volume: '과학·실험관찰',
-      ebook: { label: '천재교과서 e북', url: 'https://text.tsherpa.co.kr/' },
+      ebook: { label: '과학 5-1 e북', url: 'https://text.tsherpa.co.kr/ele/book.html?bookcode=text-ele-science-jy-05' },
       desc: '지층과 화석, 빛의 성질, 용해와 용액, 우리 몸의 구조와 기능. 탐구 활동이 많은 학기예요.',
       units: [
         {
@@ -768,7 +768,7 @@
       author: '김태은',
       accent: '#7A6BB5',
       volume: '영어',
-      ebook: { label: '천재교과서 e북', url: 'https://text.tsherpa.co.kr/' },
+      ebook: { label: '영어 5 e북', url: 'https://text.tsherpa.co.kr/ele/book.html?bookcode=text-ele-english-kt-03' },
       desc: 'Lesson 1~6. 출신 국가·음식 권하기·허락 요청·소유·제안·하루 일과를 묻고 답해요.',
       units: [
         {
