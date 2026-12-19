@@ -58,6 +58,15 @@
     if (s.ebook && s.ebook.url) return s.ebook;
     return EBOOK_BY_PUBLISHER[s.publisher] || null;
   }
+  /* 중학교는 학교별로 채택 출판사가 달라 과목별 e북 링크 대신 출판사 교과서 자료 사이트를 안내합니다. */
+  var MID_EBOOK_SITES = [
+    { ico: '📘', name: '미래엔 엠티처', note: '국어·사회·역사·과학 교과서 보기', url: 'https://m-teacher.co.kr/' },
+    { ico: '📙', name: '비상교육 교과서', note: '수학·사회·역사·과학·영어 교과서 보기', url: 'https://text.vivasam.com/' },
+    { ico: '📕', name: '동아출판 e-book', note: '영어·수학 교과서 보기', url: 'https://ebook.dongapublishing.com/' },
+    { ico: '📗', name: '천재교과서 e북', note: '수학·과학·국어 교과서 보기', url: 'https://text.tsherpa.co.kr/' },
+    { ico: '📓', name: '지학사 교과서', note: '수학·영어 교과서 보기', url: 'https://new.jihak.co.kr/' },
+    { ico: '📔', name: '해냄에듀 교과서', note: '국어·역사 교과서 미리보기', url: 'https://preview.hnedu.co.kr/' }
+  ];
 
   /* 학기 목록: 4-2(기존 데이터) + window.CURRICULUM_MORE에 push된 학기들(4-1, 5-1, 5-2, 6-1, 6-2 …)
      학년·학기 순(4-1 → 6-2)으로 정렬해 다음 학년(중학교)이 더해져도 순서가 유지됩니다. */
@@ -79,8 +88,9 @@
         UNITS.push({
           id: u.id, no: u.no, title: u.title, subs: u.subs || [], goals: u.goals || [],
           concepts: u.concepts || [], terms: u.terms || [], linkedBooks: u.linkedBooks || [],
+          standards: u.standards || [], assessment: u.assessment || null,
           subjectId: s.id, subjectName: s.name, subjectIcon: s.icon,
-          publisher: s.publisher, author: s.author || '', volume: s.volume || '',
+          publisher: s.publisher, author: s.author || '', volume: s.volume || '', pubNote: s.pubNote || '',
           accent: s.accent || '#3F7391', helper: !!s.helper, ebook: s.ebook,
           semesterId: sem.id, semesterShort: sem.short || sem.id, semesterLabel: sem.label
         });
@@ -294,17 +304,33 @@
     var wb = $('#weakCount');
     wb.textContent = weakN; wb.hidden = weakN === 0;
     if (els.brandSub) els.brandSub.textContent = '2022 개정 · ' + curSem().label;
-    document.title = '초등 복습 교과서 · ' + curSem().label;
+    document.title = '복습 교과서 · ' + curSem().label;
+  }
+
+  /* 학년·학기 선택: 초등(4-1~6-2)과 중등(중1-1~중3-2) 두 묶음으로 나눠 보여 줍니다. */
+  function semTabBtn(sem) {
+    var on = sem.id === ui.semester;
+    return '<button type="button" class="sem-btn' + (on ? ' is-on' : '') + '" data-semester="' + esc(sem.id) + '" role="tab" aria-selected="' + on + '">' +
+      '<span class="sem-short">' + esc(sem.short || sem.id) + '</span>' +
+      '<span class="sem-label">' + esc(sem.label) + '</span></button>';
   }
 
   function renderSemesterTabs() {
     if (!els.semesterTabs) return;
-    els.semesterTabs.innerHTML = SEMESTERS.map(function (sem) {
-      var on = sem.id === ui.semester;
-      return '<button type="button" class="sem-btn' + (on ? ' is-on' : '') + '" data-semester="' + esc(sem.id) + '" role="tab" aria-selected="' + on + '">' +
-        '<span class="sem-short">' + esc(sem.short || sem.id) + '</span>' +
-        '<span class="sem-label">' + esc(sem.label) + '</span></button>';
-    }).join('');
+    var elem = SEMESTERS.filter(function (s) { return (s.grade || 0) < 7; });
+    var mid = SEMESTERS.filter(function (s) { return (s.grade || 0) >= 7; });
+    var html = '';
+    if (elem.length) {
+      html += '<div class="sem-group" data-group="elem">' +
+        '<div class="sem-group-label" role="presentation"><b>초등</b><small>4~6학년</small></div>' +
+        '<div class="semester-strip">' + elem.map(semTabBtn).join('') + '</div></div>';
+    }
+    if (mid.length) {
+      html += '<div class="sem-group" data-group="mid">' +
+        '<div class="sem-group-label" role="presentation"><b>중등</b><small>중1~중3</small></div>' +
+        '<div class="semester-strip">' + mid.map(semTabBtn).join('') + '</div></div>';
+    }
+    els.semesterTabs.innerHTML = html;
   }
 
   function setSemester(id) {
@@ -368,6 +394,7 @@
       (s.volume ? '<span class="sub-chip">' + esc(s.volume) + '</span>' : '') +
       ebookLink(s.ebook) +
       '<div class="si-desc">' + esc(s.desc) + '</div>' +
+      (s.pubNote ? '<div class="si-note">' + esc(s.pubNote) + '</div>' : '') +
       '<div class="progress-wrap"><div class="progress-track"><div class="progress-fill" style="width:' + pct2 + '%"></div></div><span class="progress-num">' + done + '/' + s.units.length + '</span></div>';
   }
 
@@ -397,6 +424,8 @@
     var nAtt = us.attempts.length;
     if (nAtt) meta.push('평가 ' + nAtt + '회');
     if (u.linkedBooks && u.linkedBooks.length) meta.push('📚 연계도서 ' + u.linkedBooks.length);
+    if (u.standards && u.standards.length) meta.push('🎯 성취기준');
+    if (u.assessment) meta.push('📝 수행평가');
     var noteMark = us.note.trim() ? '📝' : '';
     return '<article class="unit-card s-' + us.status + '" data-unit="' + u.id + '" style="--uc-accent:' + u.accent + '" tabindex="0" role="button" aria-label="' + esc(u.title) + ' 단원 열기">' +
       '<div class="unit-top">' +
@@ -425,6 +454,8 @@
       .concat((u.concepts || []).map(plainConcept))
       .concat((u.terms || []).map(function (t) { return t.t + ' ' + t.d; }))
       .concat((u.linkedBooks || []).map(function (b) { return (b.t || '') + ' ' + (b.a || '') + ' ' + (b.why || ''); }))
+      .concat((u.standards || []).map(function (s) { return '[' + s.code + '] ' + s.text; }))
+      .concat(u.assessment ? [u.assessment.ratio || '', (u.assessment.types || []).join(' '), u.assessment.focus || '', (u.assessment.tips || []).join(' ')] : [])
       .join(' ').toLowerCase();
     return hay.indexOf(q) !== -1;
   }
@@ -606,7 +637,8 @@
     var ebookBox = $('#ebookLinks');
     if (ebookBox) {
       var subs = semSubjects();
-      ebookBox.innerHTML = subs.map(function (s) {
+      var isMid = (curSem().grade || 0) >= 7;
+      var html = subs.map(function (s) {
         var eb = s.ebook;
         if (!eb || !eb.url) return '';
         return '<a class="ebook-card" href="' + esc(eb.url) + '" target="_blank" rel="noopener">' +
@@ -615,18 +647,32 @@
           '<small>' + esc(s.publisher + (s.author ? ' · ' + s.author : '')) + ' · ' + esc(eb.label) + '</small></span>' +
           '<span class="ec-go" aria-hidden="true">↗</span></a>';
       }).join('');
+      if (!html && isMid) {
+        html = MID_EBOOK_SITES.map(function (m) {
+          return '<a class="ebook-card" href="' + esc(m.url) + '" target="_blank" rel="noopener">' +
+            '<span class="ec-ico" aria-hidden="true">' + m.ico + '</span>' +
+            '<span class="ec-body"><strong>' + esc(m.name) + '</strong>' +
+            '<small>' + esc(m.note) + '</small></span>' +
+            '<span class="ec-go" aria-hidden="true">↗</span></a>';
+        }).join('');
+      }
+      ebookBox.innerHTML = html;
     }
 
     /* 교과서 안내 */
     var guide = $('#guideInfo');
     if (guide) {
+      var mid = (curSem().grade || 0) >= 7;
       var list = semSubjects().map(function (s) {
-        return '<li><span>' + esc(s.name) + '</span> ' + esc(s.publisher + (s.author ? ' (' + s.author + ')' : '') + (s.helper ? ' · 보조' : '')) + '</li>';
+        var pub = s.publisher + (s.author ? ' (' + s.author + ')' : '') + (s.helper ? ' · 보조' : '');
+        var note = s.pubNote ? ' <span class="pub-note">' + esc(s.pubNote) + '</span>' : '';
+        return '<li><span>' + esc(s.name) + '</span> ' + esc(pub) + note + '</li>';
       }).join('');
       guide.innerHTML =
-        '<p><b>2026학년도 ' + esc(curSem().label) + '</b> · 2022 개정 교육과정</p>' +
+        '<p><b>2026학년도 ' + esc(curSem().label) + '</b> · ' + (mid ? '2022 개정 교육과정 기준' : '2022 개정 교육과정') + '</p>' +
         '<ul class="pub-list">' + list + '</ul>' +
-        '<p class="hint">단원명과 차시는 채택 교과서와 학교 진도에 따라 조금 다를 수 있어요. 개념은 2022 개정 교육과정 성취기준을 바탕으로 정리했습니다.</p>';
+        '<p class="hint">단원명과 차시는 채택 교과서와 학교 진도에 따라 조금 다를 수 있어요. 개념은 2022 개정 교육과정 성취기준을 바탕으로 정리했습니다.</p>' +
+        (mid ? '<p class="hint">2022 개정 교육과정은 2025년 중1, 2026년 중2, 2027년 중3부터 차례로 적용돼요. 중학교 교과서는 학교마다 채택 출판사가 달라서 “검정 · 학교별 채택”으로 표시했고, 수행평가 정보는 다른 학교들의 공개 평가계획을 참고해 일반화했어요. 우리 학교의 평가계획을 꼭 확인하세요.</p>' : '');
     }
   }
 
@@ -773,6 +819,20 @@
       '</div>' +
     '</section>';
 
+    /* 교육과정 성취기준 (중등 단원에만 있음) */
+    var stdBlock = '';
+    if (u.standards && u.standards.length) {
+      stdBlock = '<section class="block" id="standards">' +
+        '<div class="block-head"><h3>📌 교육과정 성취기준</h3><span class="bh-sub">2022 개정 · ' + u.standards.length + '개</span></div>' +
+        '<div class="block-body">' +
+          '<ul class="std-list">' + u.standards.map(function (st) {
+            return '<li><span class="std-code">[' + esc(st.code) + ']</span> ' + esc(st.text) + '</li>';
+          }).join('') + '</ul>' +
+          '<p class="hint">교육부 고시 2022 개정 교육과정(중학교 1~3학년군) 성취기준 원문이에요. 학교 진도와 채택 교과서에 맞추어 이 단원에서 배우는 기준을 골라요.</p>' +
+        '</div>' +
+      '</section>';
+    }
+
     var conceptBlock = '<section class="block">' +
       '<div class="block-head"><h3>핵심 개념</h3>' +
         '<label class="memo-switch"><input type="checkbox" id="blankMode"' + (blankMode ? ' checked' : '') + '> 빈칸 가리기</label>' +
@@ -798,6 +858,21 @@
         }).join('') +
       '</ul></div>' +
     '</section>';
+
+    /* 수행평가 대비 포인트 (중등 단원에만 있음) */
+    var assessBlock = '';
+    if (u.assessment) {
+      var as = u.assessment;
+      assessBlock = '<section class="block" id="assessment">' +
+        '<div class="block-head"><h3>📝 수행평가 대비 포인트</h3><span class="bh-sub">' + esc(as.ratio || '') + '</span></div>' +
+        '<div class="block-body">' +
+          ((as.types && as.types.length) ? '<div class="as-types">' + as.types.map(function (t) { return '<span class="as-type">' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
+          (as.focus ? '<div class="as-focus"><strong>채점의 핵심</strong><p>' + esc(as.focus) + '</p></div>' : '') +
+          ((as.tips && as.tips.length) ? '<div class="as-tips"><strong>준비 팁</strong><ul>' + as.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>' : '') +
+          '<p class="hint">수행평가 유형과 비중은 학교 평가계획에 따라 달라요. 이 안내는 중학교에서 자주 쓰는 수행평가 경향을 정리한 거예요.</p>' +
+        '</div>' +
+      '</section>';
+    }
 
     var linkedBlock = '';
     if (u.linkedBooks.length) {
@@ -832,7 +907,7 @@
       '</div>' +
     '</section>';
 
-    els.sheetBody.innerHTML = hero + conceptBlock + termsBlock + linkedBlock + noteBlock + attemptsBlock + '<div class="sheet-foot-pad"></div>';
+    els.sheetBody.innerHTML = hero + stdBlock + conceptBlock + termsBlock + assessBlock + linkedBlock + noteBlock + attemptsBlock + '<div class="sheet-foot-pad"></div>';
     els.sheetBody.scrollTop = keepScroll;
     bindSheetEvents();
   }

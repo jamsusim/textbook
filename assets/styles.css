@@ -661,3 +661,71 @@ a { color: var(--primary-dark); }
   .sem-btn .sem-short { font-size: 13.5px; }
   .sem-btn .sem-label { font-size: 12px; }
 }
+
+/* ── 학년·학기 묶음 (초등 4-1~6-2 / 중등 중1-1~중3-2) ───── */
+.semester-groups { display: grid; gap: 4px; }
+.sem-group { min-width: 0; }
+.sem-group-label {
+  display: flex; align-items: baseline; gap: 6px; padding: 0 4px 2px;
+}
+.sem-group-label b {
+  font-size: 11.5px; font-weight: 800; letter-spacing: -.01em;
+  color: var(--primary-dark); background: var(--primary-soft);
+  border-radius: 999px; padding: 1px 8px;
+}
+.sem-group-label small { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+.sem-group[data-group="mid"] .sem-group-label b { color: var(--today); background: var(--today-soft); }
+.sem-group > .semester-strip { padding-top: 2px; }
+.sem-group[data-group="mid"] .sem-btn { border-style: dashed; }
+.sem-group[data-group="mid"] .sem-btn.is-on { border-style: solid; }
+
+.si-note { flex: 1 1 100%; color: var(--muted); font-size: 11.5px; line-height: 1.45; }
+.pub-note { color: var(--muted); font-size: 11.5px; font-weight: 500; }
+
+/* ── 교육과정 성취기준 블록 ───── */
+.std-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.std-list li {
+  position: relative; padding: 9px 11px; background: #FCFBF8;
+  border: 1px solid var(--line); border-left: 3px solid var(--primary);
+  border-radius: 10px; font-size: 13px; line-height: 1.62; color: var(--ink);
+}
+.std-code {
+  display: inline-block; margin-right: 4px; font-size: 11.5px; font-weight: 800;
+  color: var(--primary-dark); letter-spacing: -.01em; white-space: nowrap;
+}
+
+/* ── 수행평가 대비 포인트 블록 ───── */
+.as-types { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.as-type {
+  font-size: 11.5px; font-weight: 750; padding: 3px 9px; border-radius: 999px;
+  background: var(--today-soft); color: var(--today); border: 1px solid #F1C9B6;
+}
+.as-focus, .as-tips {
+  border: 1px solid var(--line); border-radius: 11px; background: #FCFBF8;
+  padding: 10px 11px; margin-bottom: 8px;
+}
+.as-focus strong, .as-tips strong {
+  display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+.as-focus p { margin: 0; font-size: 13px; line-height: 1.62; color: var(--ink); }
+.as-tips ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+.as-tips li {
+  position: relative; padding-left: 13px; font-size: 12.5px; line-height: 1.58; color: var(--ink-soft);
+}
+.as-tips li::before { content: "☑"; position: absolute; left: 0; top: 0; font-size: 11px; color: var(--primary); }
+
+@media (min-width: 760px) {
+  .semester-groups { gap: 6px; }
+  .sem-group { display: flex; align-items: center; gap: 10px; }
+  .sem-group-label { flex: 0 0 56px; flex-direction: column; align-items: flex-start; gap: 0; padding: 0; }
+  .sem-group > .semester-strip { flex: 1; min-width: 0; padding: 0; }
+}
+
+/* 교과서 안내: 중등 출판사 예시(.pub-note)가 좁은 칸에서 글자 단위로 꺾이지 않게 */
+.pub-list li { flex-wrap: wrap; }
+.pub-list .pub-note { flex: 1 1 160px; min-width: 0; color: var(--muted); font-weight: 500; font-size: 11.5px; line-height: 1.45; }
+/* 수행평가 블록 머리: 제목은 한 줄로, 비중 안내는 우측 정렬로 줄바꿈 */
+#assessment .block-head { align-items: flex-start; }
+#assessment .block-head h3 { flex: 0 0 auto; white-space: nowrap; }
+#assessment .bh-sub { text-align: right; line-height: 1.4; max-width: 52%; }

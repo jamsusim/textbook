@@ -64,25 +64,33 @@ def main():
         page.wait_for_selector(".unit-card")
 
         # ── 5-1 (기본 학기) ─────────────────────────────
-        ok("기본 학기 5-1 · 학기 선택 6개", page.locator("#semesterTabs .sem-btn").count() == 6 and "5-1" in page.inner_text("#semesterTabs .sem-btn.is-on"))
+        ok("기본 학기 5-1 · 학기 선택 12개(초등 6 + 중등 6)", page.locator("#semesterTabs .sem-btn").count() == 12 and "5-1" in page.inner_text("#semesterTabs .sem-btn.is-on"))
+        ok("학기 탭 초등·중등 두 묶음", page.locator("#semesterTabs .sem-group").count() == 2 and page.locator('#semesterTabs .sem-group[data-group="elem"] .sem-btn').count() == 6 and page.locator('#semesterTabs .sem-group[data-group="mid"] .sem-btn').count() == 6)
         ok("5-1 단원 카드 27개", page.locator(".unit-card").count() == 27, f"count={page.locator('.unit-card').count()}")
         ok("5-1 과목 탭 6개(전체+5과목)", page.locator("#subjectTabs .subj-btn").count() == 6)
         ok("5-1 상단 진행 표시", "/27" in page.inner_text("#headStatus"))
         ok("학기 이름 표시", "5학년 1학기" in page.inner_text("#brandSub") and "5학년 1학기" in page.title())
         page.screenshot(path=os.path.join(SHOTS, "01_units_390.png"), full_page=True)
 
-        # 6개 학기 탭 배치(390px: 3열 × 2줄, 화면 밖으로 넘치지 않음)
+        # 학기 탭 배치(390px: 초등 3열×2줄, 중등 3열×2줄, 화면 밖으로 넘치지 않음)
         tab_layout = page.evaluate("""() => {
-          const bs = [...document.querySelectorAll('#semesterTabs .sem-btn')];
-          const r = bs.map(b => b.getBoundingClientRect());
-          return { n: bs.length, rows: new Set(r.map(x => Math.round(x.top))).size,
-                   maxRight: Math.max(...r.map(x => x.right)), minLeft: Math.min(...r.map(x => x.left)),
-                   over: bs.every(b => b.scrollWidth <= b.clientWidth + 1) };
+          const grp = sel => {
+            const bs = [...document.querySelectorAll(sel + ' .sem-btn')];
+            const r = bs.map(b => b.getBoundingClientRect());
+            return { n: bs.length, rows: new Set(r.map(x => Math.round(x.top))).size,
+                     maxRight: Math.max(...r.map(x => x.right)), minLeft: Math.min(...r.map(x => x.left)),
+                     over: bs.every(b => b.scrollWidth <= b.clientWidth + 1) };
+          };
+          const all = [...document.querySelectorAll('#semesterTabs .sem-btn')];
+          return { n: all.length, elem: grp('.sem-group[data-group="elem"]'), mid: grp('.sem-group[data-group="mid"]'),
+                   maxRight: Math.max(...all.map(b => b.getBoundingClientRect().right)),
+                   minLeft: Math.min(...all.map(b => b.getBoundingClientRect().left)),
+                   over: all.every(b => b.scrollWidth <= b.clientWidth + 1) };
         }""")
-        ok("학기 탭 6개 390px 2줄 그리드", tab_layout["n"] == 6 and tab_layout["rows"] == 2 and tab_layout["maxRight"] <= 390 and tab_layout["minLeft"] >= 0, str(tab_layout))
-        ok("학기 탭 라벨 넘침 없음", tab_layout["over"], str(tab_layout))
+        ok("학기 탭 390px 초등·중등 각 3열×2줄 그리드", tab_layout["n"] == 12 and tab_layout["elem"]["rows"] == 2 and tab_layout["mid"]["rows"] == 2 and tab_layout["elem"]["n"] == 6 and tab_layout["mid"]["n"] == 6 and tab_layout["maxRight"] <= 390 and tab_layout["minLeft"] >= 0, str(tab_layout))
+        ok("학기 탭 라벨 넘침 없음", tab_layout["over"] and tab_layout["elem"]["over"] and tab_layout["mid"]["over"], str(tab_layout))
         sem_order = page.evaluate("[...document.querySelectorAll('#semesterTabs .sem-btn')].map(b => b.getAttribute('data-semester'))")
-        ok("학기 순서 4-1→6-2", sem_order == ["4-1", "4-2", "5-1", "5-2", "6-1", "6-2"], str(sem_order))
+        ok("학기 순서 초등 4-1→6-2, 중등 중1-1→중3-2", sem_order == ["4-1", "4-2", "5-1", "5-2", "6-1", "6-2", "m1-1", "m1-2", "m2-1", "m2-2", "m3-1", "m3-2"], str(sem_order))
 
         # 데이터 점검(전 학기): 단원 수·빈칸·용어·연계도서·id 고유·개인정보 없음·e북 직통 링크
         stats = page.evaluate("""() => {
@@ -107,14 +115,17 @@ def main():
           });
         }""")
         by_id = {s["id"]: s for s in stats}
-        ok("데이터 학기 6개", sorted(by_id) == ["4-1", "4-2", "5-1", "5-2", "6-1", "6-2"], str(sorted(by_id)))
-        expect_units = {"4-1": 27, "4-2": 41, "5-1": 27, "5-2": 27, "6-1": 27, "6-2": 27}
+        ok("데이터 학기 12개", sorted(by_id) == ["4-1", "4-2", "5-1", "5-2", "6-1", "6-2", "m1-1", "m1-2", "m2-1", "m2-2", "m3-1", "m3-2"], str(sorted(by_id)))
+        expect_units = {"4-1": 27, "4-2": 41, "5-1": 27, "5-2": 27, "6-1": 27, "6-2": 27,
+                        "m1-1": 22, "m1-2": 21, "m2-1": 18, "m2-2": 18, "m3-1": 25, "m3-2": 24}
         ok("학기별 단원 수", all(by_id[k]["units"] == v for k, v in expect_units.items()), str({k: by_id[k]["units"] for k in by_id}))
         all_ids = [i for s in stats for i in s["ids"]]
         ok("단원 id 중복 없음", len(all_ids) == len(set(all_ids)), f"{len(all_ids)} vs {len(set(all_ids))}")
         ok("4-1 id 접두어 41-", all(i.startswith("41-") for i in by_id["4-1"]["ids"]))
         ok("6-1 id 접두어 61-", all(i.startswith("61-") for i in by_id["6-1"]["ids"]))
         ok("6-2 id 접두어 62-", all(i.startswith("62-") for i in by_id["6-2"]["ids"]))
+        mid_prefix = {"m1-1": "m11-", "m1-2": "m12-", "m2-1": "m21-", "m2-2": "m22-", "m3-1": "m31-", "m3-2": "m32-"}
+        ok("중등 id 학기 접두어", all(all(i.startswith(p) for i in by_id[sid]["ids"]) for sid, p in mid_prefix.items()), str({k: by_id[k]["ids"][:1] for k in mid_prefix}))
         ok("신규 학기 과목별 단원 수(8/6/3/4/6)", all(
             [by_id[k]["subs"][x]["units"] for x in ("korean", "math", "social", "science", "english")] == [8, 6, 3, 4, 6]
             for k in ("4-1", "6-1", "6-2")))
@@ -141,8 +152,50 @@ def main():
         ok("과목별 e북 직통 링크(24과목)", not bad_ebook, str(bad_ebook[:3]))
         ok("국어 6학기 e북은 에듀넷", all(by_id[k]["subs"]["korean"]["ebook"] == "https://webdt.edunet.net/" for k in ("4-1", "4-2", "5-1", "5-2", "6-1", "6-2")))
         data_txt = page.evaluate("JSON.stringify([window.CURRICULUM, window.CURRICULUM_MORE])")
-        priv = ["".join(map(chr, x)) for x in ((0xC2DC, 0xC628), (0xD654, 0xC815, 0xCD08), (0xD654, 0xC815, 0xC911))]
+        priv = ["".join(map(chr, x)) for x in ((0xC2DC, 0xC628), (0xD654, 0xC815, 0xCD08), (0xD654, 0xC815, 0xC911), (0xD654, 0xBA85), (0xACBD, 0xB3D9), (0xAE40, 0xB3C4, 0xC5F0))]
         ok("공개 데이터에 개인 식별 정보 없음", all(w not in data_txt for w in priv))
+        ok("공개 저장소에 학교명·이름 없음(index·sw·앱 포함)", all(w not in page.content() for w in priv))
+
+        # ── 중등 데이터 점검: 성취기준·수행평가·빈칸·용어·문항 ──
+        mid_stats = page.evaluate("""() => {
+          const sems = (window.CURRICULUM_MORE || []).filter(s => (s.grade || 0) >= 7);
+          return sems.map(sem => {
+            const subs = {}; const ids = [];
+            let blanks = 0, terms = 0, units = 0, noStd = 0, badStd = 0, badAssess = 0, fewConcepts = 0, fewTerms = 0, noBlank = 0, badFields = 0, codes = 0;
+            sem.subjects.forEach(s => {
+              let u = 0, b = 0, su = 0;
+              s.units.forEach(x => {
+                ids.push(x.id); u++; terms += (x.terms || []).length;
+                (x.concepts || []).forEach(c => { const m = c.match(/\\{\\{/g); b += m ? m.length : 0; });
+                if (!x.title || !x.subs || !x.subs.length || !x.goals || x.goals.length !== 2 || !x.concepts || x.concepts.length < 6 || !x.terms || x.terms.length < 5) badFields++;
+                if (x.concepts.length < 6) fewConcepts++;
+                if (x.terms.length < 5) fewTerms++;
+                if (!(x.concepts || []).some(c => c.indexOf('{{') >= 0)) noBlank++;
+                if (!x.standards || !x.standards.length) noStd++;
+                (x.standards || []).forEach(st => { codes++; su++; if (!/^(9|10)[국수영사과역]/.test(st.code) || !st.text || st.text.length < 8 || /[\[\]]/.test(st.text)) badStd++; });
+                const a = x.assessment;
+                if (!a || !a.types || a.types.length < 2 || !a.focus || a.focus.length < 12 || !a.tips || a.tips.length < 2 || !a.ratio) badAssess++;
+              });
+              blanks += b;
+              subs[s.id] = { units: u, blanks: b, standards: su, publisher: s.publisher, author: s.author || '' };
+            });
+            return { id: sem.id, short: sem.short, label: sem.label, grade: sem.grade, term: sem.term, units: ids.length, ids, blanks, terms, codes, noStd, badStd, badAssess, fewConcepts, fewTerms, noBlank, badFields, subs };
+          });
+        }""")
+        mid_by = {m["id"]: m for m in mid_stats}
+        ok("중등 학기 6개(m1-1~m3-2) · grade 7~9", [m["id"] for m in mid_stats] == ["m1-1", "m1-2", "m2-1", "m2-2", "m3-1", "m3-2"] and [m["grade"] for m in mid_stats] == [7, 7, 8, 8, 9, 9])
+        ok("중등 라벨 中1-1~中3-2 형식", [m["short"] for m in mid_stats] == ["중1-1", "중1-2", "중2-1", "중2-2", "중3-1", "중3-2"], str([m["short"] for m in mid_stats]))
+        ok("중등 전 단원 성취기준 있음", all(m["noStd"] == 0 and m["codes"] >= m["units"] * 1 for m in mid_stats), str({m["id"]: (m["units"], m["codes"]) for m in mid_stats}))
+        ok("중등 성취기준 코드·원문 형식", all(m["badStd"] == 0 for m in mid_stats), str({m["id"]: m["badStd"] for m in mid_stats}))
+        ok("중등 전 단원 수행평가 포인트(유형·채점 핵심·팁·비중)", all(m["badAssess"] == 0 for m in mid_stats), str({m["id"]: m["badAssess"] for m in mid_stats}))
+        ok("중등 전 단원 개념 6개 이상·용어 5개 이상·빈칸 있음", all(m["fewConcepts"] == 0 and m["fewTerms"] == 0 and m["noBlank"] == 0 and m["badFields"] == 0 for m in mid_stats), str({m["id"]: (m["fewConcepts"], m["fewTerms"], m["noBlank"], m["badFields"]) for m in mid_stats}))
+        ok("중등 6학기 과목 구성", [sorted(mid_by[k]["subs"]) for k in mid_by] == [
+            ["english", "korean", "math", "science", "social"], ["english", "korean", "math", "science", "social"],
+            ["english", "history", "korean", "math", "science"], ["english", "history", "korean", "math", "science"],
+            ["english", "history", "korean", "math", "science", "social"], ["english", "history", "korean", "math", "science", "social"]], str([sorted(mid_by[k]["subs"]) for k in mid_by]))
+        ok("중등 과목 표시 검정·학교별 채택", all(v["publisher"] == "검정" and v["author"] == "학교별 채택" for m in mid_stats for v in m["subs"].values()))
+        ok("중등 빈칸 충분", all(m["blanks"] >= 60 for m in mid_stats), str({m["id"]: m["blanks"] for m in mid_stats}))
+        ok("중등 성취기준 총 300개 이상", sum(m["codes"] for m in mid_stats) >= 300, str(sum(m["codes"] for m in mid_stats)))
 
         # 과목 e-book 링크 (국어=국정→에듀넷, 수학=천재교과서→T셀파)
         page.click('[data-subject="korean"]')
@@ -295,6 +348,122 @@ def main():
             ok(f"{sid} 영어 e북 직통", page.locator("#subjectInfo .ebook-btn").get_attribute("href") == f"https://text.tsherpa.co.kr/ele/book.html?bookcode=text-ele-{eng}")
             page.click('[data-subject="all"]')
             page.wait_for_timeout(120)
+        # ── 중등: 중1-1 화면·상세·성취기준·수행평가·빈칸·검색 ──
+        page.click('[data-semester="m1-1"]')
+        page.wait_for_timeout(420)
+        ok("m1-1 단원 카드 22개", page.locator(".unit-card").count() == 22, f"count={page.locator('.unit-card').count()}")
+        ok("m1-1 학기 이름·제목", "중1 1학기" in page.inner_text("#brandSub") and "중1 1학기" in page.title() and "복습 교과서" in page.title())
+        ok("m1-1 과목 탭 6개(전체+국·수·영·사·과)", page.locator("#subjectTabs .subj-btn").count() == 6 and "사회" in page.inner_text("#subjectTabs"))
+        ok("중등 카드에 성취기준·수행평가 표시", "성취기준" in page.inner_text('.unit-card[data-unit="m11-korean-1"]') and "수행평가" in page.inner_text('.unit-card[data-unit="m11-korean-1"]'))
+        page.screenshot(path=os.path.join(SHOTS, "13_units_m1-1_390.png"), full_page=True)
+        page.click('[data-subject="math"]')
+        page.wait_for_timeout(150)
+        ok("m1-1 수학 4단원", page.locator(".unit-card").count() == 4)
+        info_txt = page.inner_text("#subjectInfo")
+        ok("m1-1 수학 배지 검정·학교별 채택 + 출판사 안내", "검정" in info_txt and "학교별 채택" in info_txt and "채택 예" in info_txt, info_txt[:160])
+        ok("중등 과목은 e북 직통 버튼 없음", page.locator("#subjectInfo .ebook-btn").count() == 0)
+        page.click('.unit-card[data-unit="m11-math-1"] .unit-name')
+        page.wait_for_selector("#sheet:not([hidden])")
+        page.wait_for_timeout(350)
+        ok("m1-1 수학 상세 제목", "소인수분해" in page.inner_text("#sheetTitle"))
+        ok("시트 머리: 중1-1 · 수학 · 검정 · 학교별 채택", "중1-1" in page.inner_text("#sheetKicker") and "학교별 채택" in page.inner_text("#sheetKicker"), page.inner_text("#sheetKicker"))
+        std_txt = page.inner_text("#standards") if page.locator("#standards").count() else ""
+        ok("성취기준 블록 2개 · 코드·원문", page.locator("#standards .std-list li").count() == 2 and "[9수01-01]" in std_txt and "소인수분해의 뜻을 알고" in std_txt and "[9수01-02]" in std_txt, std_txt[:160])
+        ok("성취기준 코드 강조", page.locator("#standards .std-code").count() == 2)
+        order = page.evaluate("""() => {
+          const secs = [...document.querySelectorAll('#sheetBody > section')];
+          const i = el => el ? secs.indexOf(el) : -1;
+          return { std: i(document.querySelector('#standards')), concept: i([...secs].find(s => s.textContent.includes('핵심 개념'))),
+                   terms: i([...secs].find(s => s.textContent.includes('중요 용어'))), assess: i(document.querySelector('#assessment')) };
+        }""")
+        ok("상세 순서: 성취기준 → 핵심 개념 → 중요 용어 → 수행평가", order["std"] >= 0 and order["std"] < order["concept"] < order["terms"] < order["assess"], str(order))
+        page.locator("#standards").scroll_into_view_if_needed()
+        page.wait_for_timeout(200)
+        page.screenshot(path=os.path.join(SHOTS, "14_detail_m1-1_standards_390.png"))
+        as_txt = page.inner_text("#assessment") if page.locator("#assessment").count() else ""
+        ok("수행평가 블록: 유형·채점의 핵심·준비 팁·비중", page.locator("#assessment .as-type").count() >= 2 and "채점의 핵심" in as_txt and "준비 팁" in as_txt and page.locator("#assessment .as-tips li").count() >= 2 and "수행평가" in as_txt, as_txt[:160])
+        page.locator("#assessment").scroll_into_view_if_needed()
+        page.wait_for_timeout(200)
+        page.screenshot(path=os.path.join(SHOTS, "14b_detail_m1-1_assess_390.png"))
+        page.check("#blankMode")
+        page.wait_for_timeout(200)
+        ok("m1-1 빈칸 가리기", page.locator(".blank.masked").count() >= 5, f"masked={page.locator('.blank.masked').count()}")
+        page.uncheck("#blankMode")
+        page.wait_for_timeout(120)
+        page.click("button[data-close-sheet]")
+        page.wait_for_timeout(180)
+        # 성취기준 코드·수행평가 내용으로 검색
+        page.click('[data-subject="all"]')
+        page.wait_for_timeout(120)
+        page.fill("#searchInput", "9수01-02")
+        page.wait_for_timeout(350)
+        ok("성취기준 코드로 검색", page.locator(".unit-card").count() == 1 and "소인수분해" in page.inner_text("#unitList"), f"n={page.locator('.unit-card').count()}")
+        page.fill("#searchInput", "매체 비교 분석")
+        page.wait_for_timeout(350)
+        ok("수행평가 유형으로 검색", page.locator(".unit-card").count() >= 1 and "성장하고 변화하고" in page.inner_text("#unitList"), f"n={page.locator('.unit-card').count()}")
+        page.fill("#searchInput", "")
+        page.wait_for_timeout(250)
+        # m1-1 영어 L1
+        page.click('[data-subject="english"]')
+        page.wait_for_timeout(150)
+        ok("m1-1 영어 4단원", page.locator(".unit-card").count() == 4)
+        page.click('.unit-card[data-unit="m11-english-1"] .unit-name')
+        page.wait_for_selector("#sheet:not([hidden])")
+        page.wait_for_timeout(300)
+        ok("m1-1 영어 L1 상세·성취기준·수행평가", "Happy Together" in page.inner_text("#sheetTitle") and page.locator("#standards .std-list li").count() == 3 and page.locator("#assessment").count() == 1)
+        ok("m1-1 영어 상세 연계도서 없음(중등)", page.locator("#linkedBooks").count() == 0)
+        page.click("button[data-close-sheet]")
+        page.wait_for_timeout(150)
+        page.click('[data-subject="social"]')
+        page.wait_for_timeout(120)
+        ok("m1-1 사회 6단원", page.locator(".unit-card").count() == 6)
+
+        # m3-1: 사회②+역사② (과목 6개 + 전체)
+        page.click('[data-semester="m3-1"]')
+        page.wait_for_timeout(420)
+        ok("m3-1 단원 카드 25개", page.locator(".unit-card").count() == 25, f"count={page.locator('.unit-card').count()}")
+        ok("m3-1 과목 탭 7개(전체+6과목: 사회·역사)", page.locator("#subjectTabs .subj-btn").count() == 7 and "역사" in page.inner_text("#subjectTabs"))
+        page.screenshot(path=os.path.join(SHOTS, "13b_units_m3-1_390.png"), full_page=True)
+        page.click('[data-subject="history"]')
+        page.wait_for_timeout(150)
+        ok("m3-1 역사 3단원", page.locator(".unit-card").count() == 3)
+        page.click('.unit-card[data-unit="m31-history-1"] .unit-name')
+        page.wait_for_selector("#sheet:not([hidden])")
+        page.wait_for_timeout(300)
+        h_txt = page.inner_text("#standards") if page.locator("#standards").count() else ""
+        ok("m3-1 역사 성취기준 3개(9역08)", page.locator("#standards .std-list li").count() == 3 and "[9역08-01]" in h_txt and "고조선" in h_txt, h_txt[:140])
+        page.click("button[data-close-sheet]")
+        page.wait_for_timeout(150)
+        # 중등 바로가기·안내
+        page.click('[data-tab="more"]')
+        page.wait_for_timeout(300)
+        ok("중등 교과서 자료 사이트 6곳", page.locator("#ebookLinks .ebook-card").count() == 6 and "미래엔 엠티처" in page.inner_text("#ebookLinks") and "비상교육 교과서" in page.inner_text("#ebookLinks"))
+        gtxt = page.inner_text("#guideInfo")
+        ok("중등 교과서 안내: 2022 개정 기준·적용 연도·검정", "2022 개정 교육과정 기준" in gtxt and "2025년 중1" in gtxt and "검정 (학교별 채택)" in gtxt, gtxt[:200])
+        page.screenshot(path=os.path.join(SHOTS, "15_more_m3-1_390.png"), full_page=True)
+        page.click('[data-tab="units"]')
+        page.wait_for_timeout(150)
+        # 중등 화면에서도 사용법 시트가 열린다
+        page.click("#btnGuide")
+        page.wait_for_timeout(300)
+        gs = page.inner_text("#guideSheet")
+        ok("사용법에 중등·성취기준·수행평가 안내", "중1-1" in gs and "성취기준" in gs and "수행평가" in gs)
+        page.click("button[data-close-guide]")
+        page.wait_for_timeout(200)
+        # m3-2 단원 수
+        page.click('[data-semester="m3-2"]')
+        page.wait_for_timeout(400)
+        ok("m3-2 단원 카드 24개", page.locator(".unit-card").count() == 24, f"count={page.locator('.unit-card').count()}")
+        page.click('[data-semester="m2-2"]')
+        page.wait_for_timeout(400)
+        ok("m2-2 단원 카드 18개 · 역사 과목", page.locator(".unit-card").count() == 18 and "역사" in page.inner_text("#subjectTabs"))
+        page.click('[data-semester="m1-2"]')
+        page.wait_for_timeout(400)
+        ok("m1-2 단원 카드 21개", page.locator(".unit-card").count() == 21)
+        page.click('[data-semester="m2-1"]')
+        page.wait_for_timeout(400)
+        ok("m2-1 단원 카드 18개", page.locator(".unit-card").count() == 18)
+
         # 4-1→4-2로 돌아와 과목 필터 상태 초기화 확인
         page.click('[data-semester="4-2"]')
         page.wait_for_timeout(350)
@@ -531,11 +700,29 @@ def main():
         cols = dpage.evaluate("getComputedStyle(document.querySelector('.unit-grid')).gridTemplateColumns")
         ok("데스크톱 다단 그리드", len(cols.split()) >= 2, cols)
         dtab = dpage.evaluate("""() => {
-          const bs = [...document.querySelectorAll('#semesterTabs .sem-btn')];
-          const r = bs.map(b => b.getBoundingClientRect());
-          return { n: bs.length, rows: new Set(r.map(x => Math.round(x.top))).size, maxRight: Math.max(...r.map(x => x.right)) };
+          const all = [...document.querySelectorAll('#semesterTabs .sem-btn')];
+          const grp = sel => {
+            const bs = [...document.querySelectorAll(sel + ' .sem-btn')];
+            const r = bs.map(b => b.getBoundingClientRect());
+            return { n: bs.length, rows: new Set(r.map(x => Math.round(x.top))).size, maxRight: Math.max(...r.map(x => x.right)) };
+          };
+          return { n: all.length, maxRight: Math.max(...all.map(b => b.getBoundingClientRect().right)),
+                   elem: grp('.sem-group[data-group="elem"]'), mid: grp('.sem-group[data-group="mid"]') };
         }""")
-        ok("데스크톱 학기 탭 6개 한 줄", dtab["n"] == 6 and dtab["rows"] == 1 and dtab["maxRight"] <= 1280, str(dtab))
+        ok("데스크톱 학기 탭 12개 · 초등·중등 각 한 줄", dtab["n"] == 12 and dtab["elem"]["rows"] == 1 and dtab["mid"]["rows"] == 1 and dtab["maxRight"] <= 1280, str(dtab))
+        dpage.click('[data-semester="m3-1"]')
+        dpage.wait_for_timeout(400)
+        ok("데스크톱 m3-1 25단원", dpage.locator(".unit-card").count() == 25, dpage.locator(".unit-card").count())
+        dpage.screenshot(path=os.path.join(SHOTS, "16_units_m3-1_desktop.png"), full_page=True)
+        dpage.click('.unit-card[data-unit="m31-science-1"] .unit-name')
+        dpage.wait_for_selector("#sheet:not([hidden])")
+        dpage.wait_for_timeout(400)
+        ok("데스크톱 m3-1 과학 상세 성취기준·수행평가", dpage.locator("#standards .std-list li").count() == 6 and dpage.locator("#assessment").count() == 1)
+        dpage.locator("#standards").scroll_into_view_if_needed()
+        dpage.wait_for_timeout(200)
+        dpage.screenshot(path=os.path.join(SHOTS, "17_detail_m3-1_desktop.png"))
+        dpage.click("button[data-close-sheet]")
+        dpage.wait_for_timeout(150)
         dpage.click('[data-semester="6-2"]')
         dpage.wait_for_timeout(350)
         ok("데스크톱 6-2 27단원", dpage.locator(".unit-card").count() == 27)
