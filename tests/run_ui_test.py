@@ -202,7 +202,25 @@ def main():
         ok("4-2 영어: 질문·표현·문법형식이 영어로 가려짐", english_blanks["4-2"]["sample"].get("english7", "").startswith("{{What day is it?}} = 무슨 요일이니?") and "{{be동사 + -ing}}" in english_blanks["4-2"]["sample"].get("english11", ""), str(english_blanks["4-2"]["sample"])[:160])
 
         sw_txt = page.evaluate("fetch('sw.js').then(r => r.text())")
-        ok("sw.js 캐시 버전 textbook-v10", "var CACHE = 'textbook-v10'" in sw_txt, sw_txt[:80])
+        ok("sw.js 캐시 버전 textbook-v11", "var CACHE = 'textbook-v11'" in sw_txt, sw_txt[:80])
+        ok("sw.js에 diagrams.js 포함·v11", "'./assets/diagrams.js' + V" in sw_txt and "var V = '?v=11'" in sw_txt, sw_txt[:240])
+        ok("index.html 자산 ?v=11·diagrams.js 포함", "assets/diagrams.js?v=11" in page.content() and "assets/app.js?v=11" in page.content() and "assets/styles.css?v=11" in page.content())
+
+        all_blank_stats = page.evaluate("""() => {
+          const sems = [{id:'4-2', subjects: window.CURRICULUM.subjects}].concat(window.CURRICULUM_MORE || []);
+          return sems.map(sem => {
+            let concepts = 0, noBlank = 0, blanks = 0;
+            sem.subjects.forEach(s => s.units.forEach(u => (u.concepts || []).forEach(c => {
+              concepts++;
+              const m = [...c.matchAll(/\\{\\{(.+?)\\}\\}/g)];
+              if (!m.length) noBlank++;
+              blanks += m.length;
+            })));
+            return { id: sem.id, concepts, noBlank, blanks };
+          });
+        }""")
+        ok("전 학기(12개 파일) 모든 핵심 개념에 빈칸 있음(빈칸 0개인 개념 = 0)", len(all_blank_stats) == 12 and all(v["noBlank"] == 0 for v in all_blank_stats), str({v["id"]: v["noBlank"] for v in all_blank_stats}))
+        ok("전 학기 핵심 개념 2831개·빈칸 3400개 이상", sum(v["concepts"] for v in all_blank_stats) == 2831 and sum(v["blanks"] for v in all_blank_stats) >= 3400, f"{sum(v['concepts'] for v in all_blank_stats)}/{sum(v['blanks'] for v in all_blank_stats)}")
 
         # ── 중등 데이터 점검: 성취기준·수행평가·빈칸·용어·문항 ──
         mid_stats = page.evaluate("""() => {
@@ -860,6 +878,126 @@ def main():
         ok("iPad 오류 없음", not ierr, "; ".join(ierr))
         errors.extend(f"ipad: {e}" for e in ierr)
         ictx.close()
+
+        # ── v11: SVG 핵심 개념 도해 · ❓ 질문 노트(390×844) ──
+        vctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True, locale="ko-KR")
+        vctx.grant_permissions(["clipboard-read", "clipboard-write"])
+        vpage = vctx.new_page()
+        verr = []
+        vpage.on("console", lambda m: verr.append(f"console.{m.type}: {m.text}") if m.type == "error" else None)
+        vpage.on("pageerror", lambda e: verr.append(f"pageerror: {e}"))
+        vpage.goto(base + "#units", wait_until="networkidle")
+        vpage.wait_for_selector(".unit-card")
+        vpage.wait_for_timeout(250)
+
+        overlap_js = """() => {
+          const out = [];
+          document.querySelectorAll('#sheet .concept-diagram').forEach(fig => {
+            const svg = fig.querySelector('svg');
+            const sr = svg.getBoundingClientRect();
+            const ts = [...svg.querySelectorAll('text')].map(t => { const r = t.getBoundingClientRect(); return { t: t.textContent, x: r.left, y: r.top, r: r.right, b: r.bottom }; });
+            let overlaps = 0;
+            for (let i = 0; i < ts.length; i++) for (let j = i + 1; j < ts.length; j++) {
+              const a = ts[i], c = ts[j];
+              if (Math.min(a.r, c.r) - Math.max(a.x, c.x) > 1 && Math.min(a.b, c.b) - Math.max(a.y, c.y) > 1) overlaps++;
+            }
+            const clipped = ts.filter(t => t.x < sr.left - 1 || t.r > sr.right + 1 || t.y < sr.top - 1 || t.b > sr.bottom + 1).length;
+            out.push({ id: fig.getAttribute('data-diagram'), texts: ts.length, overlaps, clipped });
+          });
+          return { n: out.length, diagrams: out, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+        }"""
+
+        dmeta = vpage.evaluate("""() => { const D = window.DIAGRAMS || {}; let units = 0, count = 0; for (const k in D) { if (D[k] && D[k].length) { units++; count += D[k].length; } } return { units, count, keys: Object.keys(D).filter(k => D[k] && D[k].length) }; }""")
+        ok("SVG 도해 16단원·17개 로드", dmeta["units"] == 16 and dmeta["count"] == 17, str(dmeta))
+        need_units = ["math-2", "math-4", "51-math-4", "51-math-6", "61-math-4", "62-math-5", "51-science-1", "62-science-3", "61-science-3", "62-science-1", "m22-math-2", "m22-science-3", "m21-math-3", "m12-science-1", "m32-math-2", "m32-math-1"]
+        ok("요청 도해 단원 모두 포함(원의 성질·삼각형·화석·회로·광합성·계절·피타고라스·옴의 법칙 등)", all(k in dmeta["keys"] for k in need_units), str([k for k in need_units if k not in dmeta["keys"]]))
+
+        # 중3-2 원의 성질: 도해 2개(원주각 = 중심각 ÷ 2, 반원 → 90°)
+        vpage.click('[data-semester="m3-2"]'); vpage.wait_for_timeout(350)
+        vpage.click('[data-subject="math"]'); vpage.wait_for_timeout(150)
+        vpage.click('.unit-card[data-unit="m32-math-2"] .unit-name')
+        vpage.wait_for_selector("#sheet:not([hidden])"); vpage.wait_for_timeout(400)
+        ok("중3-2 원의 성질: 도해 2개(원주각·반원)", vpage.locator("#sheet .concept-diagram").count() == 2 and vpage.locator("#sheet .concept-diagram svg").count() == 2)
+        dtxt = vpage.inner_text("#sheet .diagram-list")
+        ok("원의 성질 도해 문구: 원주각=중심각÷2·100°·50°·반원 180°→90°", all(t in dtxt for t in ["원주각 = 중심각 ÷ 2", "100°", "50°", "반원 = 180°", "90°"]), dtxt[:180])
+        ov1 = vpage.evaluate(overlap_js)
+        ok("중3-2 도해 390px 글자 겹침·잘림·가로 넘침 없음", ov1["n"] == 2 and ov1["overflow"] <= 0 and all(d["overlaps"] == 0 and d["clipped"] == 0 and d["texts"] >= 8 for d in ov1["diagrams"]), str(ov1))
+        vpage.wait_for_timeout(2700)
+        vpage.locator("#sheet .concept-diagram").nth(0).screenshot(path=os.path.join(SHOTS, "v11_m32_math2_inscribed_390.png"))
+        vpage.locator("#sheet .concept-diagram").nth(1).screenshot(path=os.path.join(SHOTS, "v11_m32_math2_semicircle_390.png"))
+        vpage.click("button[data-close-sheet]"); vpage.wait_for_timeout(200)
+
+        # 초등 수학 도해(4-2 삼각형)·초등 과학 도해(5-1 지층과 화석)
+        vpage.click('[data-semester="4-2"]'); vpage.wait_for_timeout(320)
+        vpage.click('[data-subject="math"]'); vpage.wait_for_timeout(150)
+        vpage.click('.unit-card[data-unit="math-2"] .unit-name')
+        vpage.wait_for_selector("#sheet:not([hidden])"); vpage.wait_for_timeout(350)
+        ok("4-2 삼각형 도해(세 각의 합 180°)", vpage.locator("#sheet .concept-diagram").count() == 1 and "세 각의 합 = 180°" in vpage.inner_text("#sheet .diagram-list"))
+        ov2 = vpage.evaluate(overlap_js)
+        ok("4-2 삼각형 도해 겹침·잘림 없음", ov2["n"] == 1 and ov2["overflow"] <= 0 and ov2["diagrams"][0]["overlaps"] == 0 and ov2["diagrams"][0]["clipped"] == 0, str(ov2))
+        vpage.wait_for_timeout(2700)
+        vpage.locator("#sheet .concept-diagram").first.screenshot(path=os.path.join(SHOTS, "v11_elem_math2_390.png"))
+        vpage.click("button[data-close-sheet]"); vpage.wait_for_timeout(200)
+
+        vpage.click('[data-semester="5-1"]'); vpage.wait_for_timeout(320)
+        vpage.click('[data-subject="science"]'); vpage.wait_for_timeout(150)
+        vpage.click('.unit-card[data-unit="51-science-1"] .unit-name')
+        vpage.wait_for_selector("#sheet:not([hidden])"); vpage.wait_for_timeout(350)
+        ok("5-1 지층과 화석 도해(아래=오래됨·위=최근)", vpage.locator("#sheet .concept-diagram").count() == 1 and "지층과 화석" in vpage.inner_text("#sheet .diagram-list") and "화석" in vpage.inner_text("#sheet .diagram-list"))
+        ov3 = vpage.evaluate(overlap_js)
+        ok("5-1 지층 도해 겹침·잘림 없음", ov3["n"] == 1 and ov3["overflow"] <= 0 and ov3["diagrams"][0]["overlaps"] == 0 and ov3["diagrams"][0]["clipped"] == 0, str(ov3))
+        vpage.wait_for_timeout(2700)
+        vpage.locator("#sheet .concept-diagram").first.screenshot(path=os.path.join(SHOTS, "v11_elem_51science1_390.png"))
+        vpage.click("button[data-close-sheet]"); vpage.wait_for_timeout(200)
+
+        # ❓ 궁금한 점 · 질문 노트 (4-2 수학 3단원 소수의 덧셈과 뺄셈)
+        vpage.click('[data-semester="4-2"]'); vpage.wait_for_timeout(320)
+        vpage.click('[data-subject="math"]'); vpage.wait_for_timeout(150)
+        vpage.click('.unit-card[data-unit="math-3"] .unit-name')
+        vpage.wait_for_selector("#sheet:not([hidden])"); vpage.wait_for_timeout(350)
+        ok("❓ 궁금한 점 · 질문 노트 카드", vpage.locator("#qaCard").is_visible() and "궁금한 점" in vpage.inner_text("#qaCard .qa-head") and vpage.get_attribute("#questionArea", "placeholder") == "이해 안 되는 부분을 적어 두세요" and vpage.get_attribute("#answerArea", "placeholder") == "설명 들은 내용이나 타카틴 답변을 붙여넣어 보관하세요")
+        vpage.fill("#questionArea", "받아내림할 때 자연수 1을 분수로 어떻게 바꾸나요?")
+        vpage.fill("#answerArea", "자연수 1은 분모와 분자가 같은 분수로 바꿔요.")
+        vpage.wait_for_timeout(750)
+        ok("질문·답변 자동 저장 표시", "저장됨" in vpage.inner_text("#qaStatus"), vpage.inner_text("#qaStatus"))
+        qstate = vpage.evaluate("JSON.parse(localStorage.getItem('textbook42.state.v1')).units['math-3']")
+        ok("질문·답변이 textbook42.state.v1에 저장(기존 필드 유지)", qstate.get("question", "").startswith("받아내림") and "분모와 분자가 같은" in qstate.get("answer", "") and isinstance(qstate.get("attempts"), list), str(qstate)[:160])
+        vpage.click("#btnCopyQuestion"); vpage.wait_for_timeout(350)
+        clip = vpage.evaluate("navigator.clipboard.readText()")
+        ok("질문 복사 형식: [4-2 수학 · 3단원 소수의 덧셈과 뺄셈] 질문:", clip == "[4-2 수학 · 3단원 소수의 덧셈과 뺄셈] 질문: 받아내림할 때 자연수 1을 분수로 어떻게 바꾸나요?", clip)
+        ok("질문 복사 토스트", "질문이 복사됐어요! 채팅에 붙여넣어 보세요" in vpage.inner_text("#toast"), vpage.inner_text("#toast"))
+        vpage.locator("#qaCard").scroll_into_view_if_needed(); vpage.wait_for_timeout(2700)
+        vpage.locator("#noteBlock").screenshot(path=os.path.join(SHOTS, "v11_qa_note_390.png"))
+        vpage.screenshot(path=os.path.join(SHOTS, "v11_qa_sheet_390.png"))
+        vpage.click("button[data-close-sheet]"); vpage.wait_for_timeout(200)
+        vpage.click('.unit-card[data-unit="math-3"] .unit-name')
+        vpage.wait_for_selector("#sheet:not([hidden])"); vpage.wait_for_timeout(300)
+        ok("질문·답변 다시 열어도 유지", vpage.input_value("#questionArea").startswith("받아내림") and "분모와 분자가 같은" in vpage.input_value("#answerArea"))
+        vpage.click("button[data-close-sheet]"); vpage.wait_for_timeout(200)
+        ok("v11 흐름 390px 가로 넘침 없음", vpage.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 0)
+        ok("v11 흐름 오류 없음", not verr, "; ".join(verr))
+        errors.extend(f"v11: {e}" for e in verr)
+        vctx.close()
+
+        # ── v11 iPad 768×1024: 원의 성질 도해 겹침·잘림 없음 + 스크린샷 ──
+        idctx = browser.new_context(viewport={"width": 768, "height": 1024}, device_scale_factor=2, is_mobile=True, has_touch=True, locale="ko-KR")
+        idpage = idctx.new_page()
+        iderr = []
+        idpage.on("console", lambda m: iderr.append(f"console.{m.type}: {m.text}") if m.type == "error" else None)
+        idpage.on("pageerror", lambda e: iderr.append(f"pageerror: {e}"))
+        idpage.goto(base + "#units", wait_until="networkidle")
+        idpage.wait_for_selector(".unit-card"); idpage.wait_for_timeout(250)
+        idpage.click('[data-semester="m3-2"]'); idpage.wait_for_timeout(350)
+        idpage.click('[data-subject="math"]'); idpage.wait_for_timeout(150)
+        idpage.click('.unit-card[data-unit="m32-math-2"] .unit-name')
+        idpage.wait_for_selector("#sheet:not([hidden])"); idpage.wait_for_timeout(400)
+        ovip = idpage.evaluate(overlap_js)
+        ok("iPad 원의 성질 도해 2개 겹침·잘림·넘침 없음", ovip["n"] == 2 and ovip["overflow"] <= 0 and all(d["overlaps"] == 0 and d["clipped"] == 0 for d in ovip["diagrams"]), str(ovip))
+        idpage.wait_for_timeout(2700)
+        idpage.locator("#sheet .concept-diagram").nth(0).screenshot(path=os.path.join(SHOTS, "v11_m32_math2_ipad768.png"))
+        ok("iPad v11 오류 없음", not iderr, "; ".join(iderr))
+        errors.extend(f"v11-ipad: {e}" for e in iderr)
+        idctx.close()
 
         # 데스크톱
         dctx = browser.new_context(viewport={"width": 1280, "height": 900}, accept_downloads=True)

@@ -468,6 +468,28 @@ a { color: var(--primary-dark); }
 .note-status { margin-top: 5px; color: var(--muted); font-size: 11px; display: flex; gap: 6px; align-items: center; }
 .note-status.saved { color: var(--done); }
 
+/* ── 핵심 개념 도해(SVG) ─────────────── */
+.diagram-list { display: grid; gap: 10px; margin-top: 12px; }
+.concept-diagram { margin: 0; border: 1px solid var(--line); border-radius: 12px; background: #FFFDF8; overflow: hidden; }
+.cd-svg { padding: 8px 8px 0; }
+.diag-svg { display: block; width: 100%; height: auto; max-width: 520px; margin: 0 auto; font-family: inherit; }
+.diag-svg text { font-family: inherit; }
+.concept-diagram figcaption { padding: 8px 12px 11px; display: grid; gap: 2px; }
+.concept-diagram figcaption strong { font-size: 12.5px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; }
+.concept-diagram figcaption span { font-size: 11.5px; color: var(--ink-soft); line-height: 1.5; }
+
+/* ── ❓ 궁금한 점 · 질문 노트 ─────────── */
+.qa-card { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; background: #FBF7F0; padding: 11px 12px 12px; }
+.qa-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 2px; }
+.qa-head strong { font-size: 13px; font-weight: 800; color: var(--ink); }
+.qa-sub { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+.qa-label { display: block; font-size: 11px; font-weight: 750; color: var(--ink-soft); margin: 8px 0 4px; }
+.qa-area { width: 100%; min-height: 64px; resize: vertical; line-height: 1.6; font-size: 14px; border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; background: #FFFDF9; outline: none; }
+.qa-area:focus { border-color: var(--today); box-shadow: 0 0 0 3px var(--today-soft); }
+.qa-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.qa-status { font-size: 11px; color: var(--muted); }
+.qa-status.saved { color: var(--done); }
+
 .attempt-list { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 8px; }
 .attempt {
   border: 1px solid var(--line); border-radius: 12px; background: #FCFBF8; padding: 10px 11px;

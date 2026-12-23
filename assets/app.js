@@ -141,20 +141,24 @@
 
   function U(id) {
     var u = state.units[id];
-    if (!u) { u = { status: 'todo', star: false, note: '', attempts: [] }; state.units[id] = u; }
+    if (!u) { u = { status: 'todo', star: false, note: '', question: '', answer: '', attempts: [] }; state.units[id] = u; }
     if (STATUS[u.status] == null) u.status = 'todo';
     if (typeof u.note !== 'string') u.note = '';
+    if (typeof u.question !== 'string') u.question = '';
+    if (typeof u.answer !== 'string') u.answer = '';
     u.star = !!u.star;
     if (!Array.isArray(u.attempts)) u.attempts = [];
     return u;
   }
   function unitStateSafe(id) {
     var u = state.units[id];
-    if (!u) return { status: 'todo', star: false, note: '', attempts: [] };
+    if (!u) return { status: 'todo', star: false, note: '', question: '', answer: '', attempts: [] };
     return {
       status: STATUS[u.status] ? u.status : 'todo',
       star: !!u.star,
       note: typeof u.note === 'string' ? u.note : '',
+      question: typeof u.question === 'string' ? u.question : '',
+      answer: typeof u.answer === 'string' ? u.answer : '',
       attempts: Array.isArray(u.attempts) ? u.attempts : []
     };
   }
@@ -246,6 +250,34 @@
     els.toast.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { els.toast.classList.remove('show'); }, 2600);
+  }
+
+  /* 클립보드 복사: 최신 API가 없거나 막혀 있으면 예전 방식(execCommand)으로도 시도한다. */
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.left = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+  function copyToClipboard(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
+      }
+    } catch (e) {}
+    return Promise.resolve(legacyCopy(text));
   }
 
   function askConfirm(title, body, okLabel) {
@@ -713,7 +745,8 @@
   function validStatus(s) { return STATUS[s] ? s : 'todo'; }
   function sanitizeUnit(raw) {
     if (!raw || typeof raw !== 'object') return null;
-    var out = { status: validStatus(raw.status), star: !!raw.star, note: typeof raw.note === 'string' ? raw.note : '', attempts: [] };
+    var out = { status: validStatus(raw.status), star: !!raw.star, note: typeof raw.note === 'string' ? raw.note : '',
+      question: typeof raw.question === 'string' ? raw.question : '', answer: typeof raw.answer === 'string' ? raw.answer : '', attempts: [] };
     if (Array.isArray(raw.attempts)) {
       raw.attempts.forEach(function (a) {
         if (!a || typeof a !== 'object') return;
@@ -836,6 +869,17 @@
       '</section>';
     }
 
+    var diagramBlock = '';
+    var dlist = (window.DIAGRAMS && window.DIAGRAMS[u.id]) || [];
+    if (dlist.length) {
+      diagramBlock = '<div class="diagram-list">' + dlist.map(function (d) {
+        return '<figure class="concept-diagram" data-diagram="' + esc(d.id) + '">' +
+          '<div class="cd-svg">' + d.svg + '</div>' +
+          '<figcaption><strong>' + esc(d.title) + '</strong><span>' + esc(d.caption) + '</span></figcaption>' +
+        '</figure>';
+      }).join('') + '</div>';
+    }
+
     var conceptBlock = '<section class="block">' +
       '<div class="block-head"><h3>핵심 개념</h3>' +
         '<label class="memo-switch"><input type="checkbox" id="blankMode"' + (blankMode ? ' checked' : '') + '> 빈칸 가리기</label>' +
@@ -847,6 +891,7 @@
           (blankMode ? '<span class="blank-hint">가려진 핵심 구절을 누르면 펼쳐져요</span>' : '') +
         '</div>' +
         '<ul class="concept-list">' + u.concepts.map(function (c) { return '<li>' + renderConceptText(c, blankMode) + '</li>'; }).join('') + '</ul>' +
+        diagramBlock +
       '</div>' +
     '</section>';
 
@@ -895,11 +940,25 @@
         '</ul></div></section>';
     }
 
-    var noteBlock = '<section class="block">' +
+    var qVal = us.question || '', aVal = us.answer || '';
+    var qaBlock = '<div class="qa-card" id="qaCard">' +
+      '<div class="qa-head"><strong>❓ 궁금한 점 · 질문 노트</strong><span class="qa-sub">질문을 복사해 채팅에 붙여넣어 보세요</span></div>' +
+      '<label class="qa-label" for="questionArea">궁금한 점</label>' +
+      '<textarea class="qa-area" id="questionArea" placeholder="이해 안 되는 부분을 적어 두세요">' + esc(qVal) + '</textarea>' +
+      '<div class="qa-actions">' +
+        '<button type="button" class="primary-btn sm" id="btnCopyQuestion">📋 질문 복사</button>' +
+        '<span class="qa-status" id="qaStatus">' + (qVal.trim() ? '질문이 저장돼 있어요' : '입력하면 자동 저장돼요') + '</span>' +
+      '</div>' +
+      '<label class="qa-label" for="answerArea">답변 메모</label>' +
+      '<textarea class="qa-area" id="answerArea" placeholder="설명 들은 내용이나 타카틴 답변을 붙여넣어 보관하세요">' + esc(aVal) + '</textarea>' +
+    '</div>';
+
+    var noteBlock = '<section class="block" id="noteBlock">' +
       '<div class="block-head"><h3>학습노트</h3><span class="bh-sub">이 기기에 자동 저장</span></div>' +
       '<div class="block-body">' +
         '<textarea class="note-area" id="noteArea" placeholder="헷갈린 것, 틀린 이유, 선생님이 짚어 준 것을 적어 두세요.">' + esc(us.note) + '</textarea>' +
         '<div class="note-status" id="noteStatus">' + (us.note.trim() ? '저장된 메모가 있어요' : '입력하면 자동으로 저장돼요') + '</div>' +
+        qaBlock +
       '</div>' +
     '</section>';
 
@@ -1033,6 +1092,59 @@
         }
       });
     }
+
+    var qArea = $('#questionArea', body);
+    var aArea = $('#answerArea', body);
+    var qaStatus = $('#qaStatus', body);
+    var qaTimer = 0;
+    function saveQaSoon() {
+      if (!currentUnitId) return;
+      var us = U(currentUnitId);
+      if (qArea) us.question = qArea.value;
+      if (aArea) us.answer = aArea.value;
+      if (qaStatus) { qaStatus.textContent = '저장 중…'; qaStatus.classList.remove('saved'); }
+      clearTimeout(qaTimer);
+      qaTimer = setTimeout(function () {
+        if (!currentUnitId) return;
+        saveNow();
+        if (qaStatus) { qaStatus.textContent = '저장됨 ✓'; qaStatus.classList.add('saved'); }
+      }, 500);
+    }
+    if (qArea) {
+      qArea.addEventListener('input', saveQaSoon);
+      qArea.addEventListener('blur', function () { if (currentUnitId) { U(currentUnitId).question = qArea.value; saveNow(); } });
+    }
+    if (aArea) {
+      aArea.addEventListener('input', saveQaSoon);
+      aArea.addEventListener('blur', function () { if (currentUnitId) { U(currentUnitId).answer = aArea.value; saveNow(); } });
+    }
+    var copyBtn = $('#btnCopyQuestion', body);
+    if (copyBtn) copyBtn.addEventListener('click', function () {
+      if (!currentUnitId) return;
+      var u = UNIT_BY_ID[currentUnitId];
+      if (!u) return;
+      var qv = (qArea && qArea.value || '').trim();
+      if (!qv) {
+        toast('궁금한 점을 먼저 적어 주세요.');
+        if (qArea) qArea.focus();
+        return;
+      }
+      var us = U(currentUnitId);
+      us.question = qArea.value;
+      if (aArea) us.answer = aArea.value;
+      saveNow();
+      var unitLabel = /^[0-9]+$/.test(String(u.no)) ? u.no + '단원' : String(u.no);
+      var text = '[' + u.semesterShort + ' ' + u.subjectName + ' · ' + unitLabel + ' ' + u.title + '] 질문: ' + qv;
+      copyToClipboard(text).then(function (ok) {
+        if (ok) {
+          if (qaStatus) { qaStatus.textContent = '질문을 복사했어요'; qaStatus.classList.add('saved'); }
+          toast('질문이 복사됐어요! 채팅에 붙여넣어 보세요');
+        } else {
+          if (qArea) { qArea.focus(); qArea.select(); }
+          toast('복사하지 못했어요. 질문 칸을 길게 눌러 직접 복사해 주세요.');
+        }
+      });
+    });
 
     var blankModeEl = $('#blankMode', body);
     if (blankModeEl) {
