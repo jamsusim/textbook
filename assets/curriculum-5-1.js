@@ -781,16 +781,16 @@
             '자기소개 글을 읽고 자신과 친구를 소개하는 글을 쓸 수 있어요.'
           ],
           concepts: [
-            'Where are you from? = {{어느 나라에서}} 왔니? / I\'m from Spain. = 나는 스페인에서 왔어.',
-            '출신 국가를 답할 때는 I\'m from + {{나라 이름}}을 써요. I\'m from Korea. I\'m from Canada.',
-            'How do you spell your name? = 네 이름의 {{철자}}는 어떻게 쓰니? / It\'s D-i-e-g-o.',
-            '이름을 묻는 말: What\'s your name? = 이름이 뭐니? / My name is Jenny.',
-            'This is + 사람. = 이쪽은 ~이에요. This is my friend, Jenny. (내 친구 제니야.)',
-            'Nice to meet you. = 만나서 반가워. / Nice to meet you, too. = 나도 만나서 반가워.',
-            '국가 이름은 첫 글자를 {{대문자}}로 써요: Korea, China, Australia, Mexico, Vietnam.',
-            'be 동사 am, are, is: I am(I\'m), you are(you\'re), he/she is(he\'s/she\'s).',
-            'I live in + 도시. = 나는 ~도시에 살아. I live in Busan.',
-            '자기소개 글에는 이름, 출신 국가, 사는 곳, 좋아하는 것을 차례대로 {{쓰면}} 돼요.'
+            '{{Where are you from?}} = 어느 나라에서 왔니? / I\'m from Spain. = 나는 스페인에서 왔어.',
+            '출신 국가를 답할 때는 {{I\'m from + 나라 이름}}을 써요. I\'m from Korea. I\'m from Canada.',
+            '{{How do you spell your name?}} = 네 이름의 철자는 어떻게 쓰니? / It\'s D-i-e-g-o.',
+            '이름을 묻는 말: {{What\'s your name?}} = 이름이 뭐니? / {{My name is Jenny.}}',
+            '{{This is + 사람.}} = 이쪽은 ~이에요. {{This is my friend, Jenny.}} (내 친구 제니야.)',
+            '{{Nice to meet you.}} = 만나서 반가워. / {{Nice to meet you, too.}} = 나도 만나서 반가워.',
+            '국가 이름은 첫 글자를 대문자로 써요: {{Korea, China, Australia, Mexico, Vietnam}}.',
+            'be 동사 am, are, is: {{I am(I\'m)}}, {{you are(you\'re)}}, {{he/she is(he\'s/she\'s)}}.',
+            '{{I live in + 도시.}} = 나는 ~도시에 살아. {{I live in Busan.}}',
+            '자기소개 글에는 이름, 출신 국가, 사는 곳, 좋아하는 것을 차례대로 쓰면 돼요. 예: {{I\'m from Korea. I live in Busan.}}'
           ],
           terms: [
             { t: 'Where are you from?', d: '어느 나라에서 왔니?' },
@@ -811,16 +811,16 @@
             '다양한 음식을 소개하는 글을 읽고 쓸 수 있어요.'
           ],
           concepts: [
-            'Do you want some soup? = {{수프 좀 먹을래}}? / Yes, please. / No, thanks.',
-            '음식을 권할 때는 Do you want some ~? 또는 Would you like ~?을 써요.',
-            '받아들일 때는 {{Yes, please.}}, 거절할 때는 No, thanks. I\'m full.이라고 해요.',
-            'Please try some beef steak. = 소고기 스테이크 좀 먹어 봐.',
-            'Help yourself. = 마음껏 먹어. / It\'s delicious. = 정말 맛있어.',
-            'Do you want some more? = 좀 더 먹을래? / I\'m full. = 배불러.',
-            '셀 수 있는 명사: sandwich → sandwiches, candy → candies. 셀 수 없는 명사: soup, milk, juice, sugar.',
-            '셀 수 없는 명사에는 {{a/an}}을 붙이지 않고 some을 써요. some milk, some juice.',
-            '음식 이름 보통명사는 첫 글자를 {{소문자}}로 써요: soup, beef steak, ice cream.',
-            '음식을 소개하는 글에는 이름, 재료, 맛, 만드는 방법을 차례로 써요.'
+            '{{Do you want some soup?}} = 수프 좀 먹을래? / Yes, please. / No, thanks.',
+            '음식을 권할 때는 {{Do you want some ~?}} 또는 {{Would you like ~?}}을 써요.',
+            '받아들일 때는 {{Yes, please.}}, 거절할 때는 {{No, thanks.}} I\'m full.이라고 해요.',
+            '{{Please try some beef steak.}} = 소고기 스테이크 좀 먹어 봐.',
+            '{{Help yourself.}} = 마음껏 먹어. / {{It\'s delicious.}} = 정말 맛있어.',
+            '{{Do you want some more?}} = 좀 더 먹을래? / {{I\'m full.}} = 배불러.',
+            '셀 수 있는 명사: sandwich → {{sandwiches}}, candy → {{candies}}. 셀 수 없는 명사: soup, milk, juice, sugar.',
+            '셀 수 없는 명사에는 {{a/an}}을 붙이지 않고 some을 써요. {{some milk}}, {{some juice}}.',
+            '음식 이름 보통명사는 첫 글자를 소문자로 써요: {{soup, beef steak, ice cream}}.',
+            '음식을 소개하는 글에는 이름, 재료, 맛, 만드는 방법을 차례로 쓰고 {{It\'s delicious.}}처럼 맛을 표현해요.'
           ],
           terms: [
             { t: 'Do you want some ~?', d: '~을 좀 먹을래?' },
@@ -842,16 +842,16 @@
             '상대에게 장소나 물건을 부탁하는 표현을 사용할 수 있어요.'
           ],
           concepts: [
-            'Can I sit here? = 여기 {{앉아도 될까요}}? / Sure. / Yes, you can.',
-            '허락을 요청할 때는 Can I + 동사원형 ~? 또는 May I ~?를 써요.',
-            '허락할 때는 Sure. / Yes, you can. / Of course. / 거절할 때는 Sorry, you can\'t.라고 해요.',
-            'May I use this spoon? = 이 숟가락 {{써도 될까요}}? = Can I use this spoon?',
-            'Can you show me? = 보여 줄 수 있어? / May I borrow your pen? = 네 펜 빌려도 될까요?',
-            '빌려 줄 때는 Here you are. / 빌려 쓴 뒤에는 Thank you.라고 해요.',
-            '부탁을 거절할 때는 Sorry, I can\'t. I have an English class.처럼 {{이유}}를 덧붙여요.',
-            'Can I 뒤에는 동사원형이 와요. Can I {{have}} some water? (O) / Can I having some water? (X)',
-            '장소를 빌리거나 자리를 양보받을 때도 Can I sit here?처럼 써요.',
-            '허락을 구한 뒤에는 고맙다고 말하고, 허락했으면 {{천천히}} 사용해요.'
+            '{{Can I sit here?}} = 여기 앉아도 될까요? / {{Sure.}} / {{Yes, you can.}}',
+            '허락을 요청할 때는 {{Can I + 동사원형 ~?}} 또는 {{May I ~?}}를 써요.',
+            '허락할 때는 {{Sure.}} / {{Yes, you can.}} / {{Of course.}} / 거절할 때는 {{Sorry, you can\'t.}}라고 해요.',
+            '{{May I use this spoon?}} = 이 숟가락 써도 될까요? = {{Can I use this spoon?}}',
+            '{{Can you show me?}} = 보여 줄 수 있어? / {{May I borrow your pen?}} = 네 펜 빌려도 될까요?',
+            '빌려 줄 때는 {{Here you are.}} / 빌려 쓴 뒤에는 {{Thank you.}}라고 해요.',
+            '부탁을 거절할 때는 {{Sorry, I can\'t.}} {{I have an English class.}}처럼 이유를 덧붙여요.',
+            'Can I 뒤에는 동사원형이 와요. {{Can I have some water?}} (O) / {{Can I having some water?}} (X)',
+            '장소를 빌리거나 자리를 양보받을 때도 {{Can I sit here?}}처럼 써요.',
+            '허락을 구한 뒤에는 {{Thank you.}}라고 고맙다고 말하고, 허락했으면 천천히 사용해요.'
           ],
           terms: [
             { t: 'Can I ~?', d: '~해도 될까요?' },
@@ -872,15 +872,15 @@
             '소유를 나타내는 여러 가지 표현을 사용할 수 있어요.'
           ],
           concepts: [
-            'Whose bottle is this? = 이것은 {{누구의}} 물병이니? / It\'s Jiho\'s.',
-            'Whose + 물건 + is this/that?로 주인을 물어요. 복수이면 Whose books are these?예요.',
-            '소유를 나타내는 말: my(나의), your(너의), his(그의), her(그녀의), our(우리의).',
-            'It\'s mine. = 내 것이야. / It\'s yours. = 네 것이야. / It\'s not mine. = 내 것이 아니야.',
-            'mine, yours, his, hers는 이름 없이 단독으로 쓰여요.',
-            'It\'s Jiho\'s camera. = 지호의 카메라야. 사람 이름 뒤에 {{\'s}}를 붙여 ~의를 나타내요.',
-            'Is this your textbook? = 이것은 네 교과서니? / No, it\'s not mine. = 아니, 내 것이 아니야.',
-            '물건 주인을 물을 때 Whose는 {{누구의}}라는 뜻으로 써요.',
-            '물건을 돌려주며 Thank you. / 받을 때는 You\'re welcome.이라고 해요.',
+            '{{Whose bottle is this?}} = 이것은 누구의 물병이니? / {{It\'s Jiho\'s.}}',
+            '{{Whose + 물건 + is this/that?}}로 주인을 물어요. 복수이면 {{Whose books are these?}}예요.',
+            '소유를 나타내는 말: {{my}}(나의), {{your}}(너의), {{his}}(그의), {{her}}(그녀의), {{our}}(우리의).',
+            '{{It\'s mine.}} = 내 것이야. / {{It\'s yours.}} = 네 것이야. / {{It\'s not mine.}} = 내 것이 아니야.',
+            '{{mine}}, {{yours}}, {{his}}, {{hers}}는 이름 없이 단독으로 쓰여요.',
+            '{{It\'s Jiho\'s camera.}} = 지호의 카메라야. 사람 이름 뒤에 \'s를 붙여 ~의를 나타내요.',
+            '{{Is this your textbook?}} = 이것은 네 교과서니? / {{No, it\'s not mine.}} = 아니, 내 것이 아니야.',
+            '물건 주인을 물을 때 {{Whose}}는 누구의라는 뜻으로 써요.',
+            '물건을 돌려주며 {{Thank you.}} / 받을 때는 {{You\'re welcome.}}이라고 해요.',
             '여러 사람의 것이면 이름 뒤에 \'s를 붙여 {{Jimin\'s}}처럼 써요.'
           ],
           terms: [
@@ -902,16 +902,16 @@
             '약속 시간과 장소를 정하는 표현을 사용할 수 있어요.'
           ],
           concepts: [
-            'Let\'s go camping this weekend. = 이번 주말에 {{캠핑 가자}}.',
-            'Let\'s + 동사원형 ~. = ~하자. Let\'s play soccer. / Let\'s go hiking.',
+            '{{Let\'s go camping this weekend.}} = 이번 주말에 캠핑 가자.',
+            '{{Let\'s + 동사원형 ~.}} = ~하자. {{Let\'s play soccer.}} / {{Let\'s go hiking.}}',
             '제안에 동의할 때는 {{Sure. / Good idea. / Sounds great.}}라고 해요.',
-            '거절할 때는 Sorry, I can\'t. I have an English class.처럼 이유를 말해요.',
-            'Let\'s meet at two o\'clock. = {{2시에}} 만나자.',
-            '시간 앞에는 at, 요일 앞에는 on, 오전·오후 앞에는 in을 써요: at 6, on Sunday, in the morning.',
-            'How about ~? = ~하는 건 어때? How about three o\'clock?',
-            '약속을 정할 때: When shall we meet? = {{언제}} 만날까? / Where shall we meet? = 어디에서 만날까?',
-            'Let\'s go + 활동(ing) 형태를 써요. Let\'s go {{swimming}}. = 수영하러 가자.',
-            '약속이 정해지면 Have a nice day! / See you then.처럼 인사해요.'
+            '거절할 때는 {{Sorry, I can\'t.}} {{I have an English class.}}처럼 이유를 말해요.',
+            'Let\'s meet {{at two o\'clock}}. = 2시에 만나자.',
+            '시간 앞에는 {{at}}, 요일 앞에는 {{on}}, 오전·오후 앞에는 {{in}}을 써요: at 6, on Sunday, in the morning.',
+            '{{How about ~?}} = ~하는 건 어때? {{How about three o\'clock?}}',
+            '약속을 정할 때: {{When shall we meet?}} = 언제 만날까? / {{Where shall we meet?}} = 어디에서 만날까?',
+            'Let\'s go + 활동(ing) 형태를 써요. {{Let\'s go swimming.}} = 수영하러 가자.',
+            '약속이 정해지면 {{Have a nice day!}} / {{See you then.}}처럼 인사해요.'
           ],
           terms: [
             { t: 'Let\'s ~', d: '~하자' },
@@ -932,16 +932,16 @@
             '시간을 나타내는 표현을 사용하여 일과를 말할 수 있어요.'
           ],
           concepts: [
-            'What time do you get up? = 몇 시에 {{일어나니}}? / I get up at seven.',
-            'What time do you + 동사원형 ~?으로 하루 일과의 시간을 물어요.',
-            '시간을 말할 때는 보통 {{at}}을 써요. I go to bed at ten.',
-            'half past six = {{6시 반}}, a quarter past seven = 7시 15분, a quarter to eight = 8시 15분 전',
-            '하루에 한 번 하는 일은 현재형으로 써요. I brush my teeth at eight.',
-            'He는 동사에 -s를 붙여요: He gets up at seven. / She has lunch at twelve.',
-            'in the morning(아침에), in the afternoon(오후에), in the evening(저녁에), at night(밤에).',
-            '일과를 말하는 표현: get up, have breakfast, go to school, have lunch, do homework, go to bed.',
-            'What time do you go to school? = 몇 시에 {{학교에 가니}}?',
-            '하루 일과를 시간 순서대로 쓰면 {{일기}}처럼 쓸 수 있어요.'
+            '{{What time do you get up?}} = 몇 시에 일어나니? / {{I get up at seven.}}',
+            '{{What time do you + 동사원형 ~?}}으로 하루 일과의 시간을 물어요.',
+            '시간을 말할 때는 보통 {{at}}을 써요. {{I go to bed at ten.}}',
+            '{{half past six}} = 6시 반, {{a quarter past seven}} = 7시 15분, {{a quarter to eight}} = 8시 15분 전',
+            '하루에 한 번 하는 일은 현재형으로 써요. {{I brush my teeth at eight.}}',
+            'He는 동사에 -s를 붙여요: {{He gets up at seven.}} / {{She has lunch at twelve.}}',
+            '{{in the morning}}(아침에), {{in the afternoon}}(오후에), {{in the evening}}(저녁에), {{at night}}(밤에).',
+            '일과를 말하는 표현: {{get up}}, {{have breakfast}}, go to school, have lunch, do homework, go to bed.',
+            '{{What time do you go to school?}} = 몇 시에 학교에 가니?',
+            '하루 일과를 시간 순서대로 쓰면 일기처럼 쓸 수 있어요. 예: {{I get up at seven.}}'
           ],
           terms: [
             { t: 'What time ~?', d: '몇 시에 ~?' },

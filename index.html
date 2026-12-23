@@ -64,6 +64,36 @@
       <button type="button" class="ghost-btn" id="btnGuide" aria-haspopup="dialog">사용법</button>
     </div>
 
+    <!-- ⏱ 학습 시간 타이머 + 포트폴리오 학습기록 입력칸 -->
+    <section class="study-card" id="studyCard" aria-label="학습 시간 기록">
+      <div class="sc-head">
+        <div class="sc-title"><span class="sc-ico" aria-hidden="true">⏱</span>
+          <div><strong>오늘의 학습 기록</strong><small id="scTotal">오늘 0건 · 0분</small></div>
+        </div>
+        <div class="sc-timer">
+          <b id="scClock" aria-live="off">00:00</b>
+          <button type="button" class="sc-mini" id="timerToggle" aria-label="타이머 일시정지" title="일시정지">⏸</button>
+          <button type="button" class="sc-mini" id="timerReset" aria-label="타이머 초기화" title="초기화">↺</button>
+        </div>
+      </div>
+      <div class="sc-grid">
+        <label class="sc-field sc-min"><span>분</span><input id="scMinutes" type="number" min="1" max="300" inputmode="numeric" value="1"></label>
+        <label class="sc-field sc-score"><span>별점</span><select id="scScore" aria-label="별점">
+          <option value="5">★★★★★ 5점</option>
+          <option value="4">★★★★☆ 4점</option>
+          <option value="3">★★★☆☆ 3점</option>
+          <option value="2">★★☆☆☆ 2점</option>
+          <option value="1">★☆☆☆☆ 1점</option>
+        </select></label>
+        <label class="sc-field sc-wide"><span>과목·단원</span><input id="scTitle" type="text" maxlength="120" placeholder="예: 4학년 2학기 · 영어 · L7"></label>
+        <label class="sc-field sc-wide sc-memo"><span>한 줄 소감 <i>선택</i></span><input id="scMemo" type="text" maxlength="200" placeholder="오늘 공부한 느낌 한 줄"></label>
+      </div>
+      <div class="sc-actions">
+        <button type="button" class="primary-btn sc-save" id="scSave">학습기록하기</button>
+        <span class="sc-done" id="scDone" hidden></span>
+      </div>
+    </section>
+
     <div class="semester-groups" id="semesterTabs" role="tablist" aria-label="학년·학기 선택"></div>
     <div class="subject-strip" id="subjectTabs" role="tablist" aria-label="과목"></div>
 

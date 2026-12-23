@@ -369,14 +369,14 @@
             { code: '9영02-11', text: '상대방을 배려하는 태도로 말하거나 쓴다.' }
           ],
           concepts: [
-            '절차를 물을 때는 “Can you tell me how to make ~?”라고 하고, 답할 때는 “First, ~. Next, ~. Then, ~.”로 순서대로 말해요.',
-            '감사를 표현할 때는 “I appreciate your help.”, “Thank you for ~.”라고 말해요.',
-            '{{계속적 용법의 관계대명사}}는 앞의 명사에 대해 덧붙여 설명할 때 “, which/who ~”로 써요. 예: Dakssaum, which means “rooster fight”',
-            '계속적 용법의 관계대명사는 문장을 이어 주는 역할을 하며, that으로 바꿀 수 없어요.',
-            '{{의문사 + to부정사}}는 “what to do”, “how to make”처럼 ‘무엇을/어떻게 ~할지’의 뜻으로 명사처럼 쓰여요.',
-            '의문사 + to부정사는 “의문사 + 주어 + should + 동사원형”으로 바꿔 쓸 수 있어요. 예: I know what to do = I know what I should do.',
-            '본문 Have Fun with Traditional Games!는 세계 여러 나라의 전통놀이를 소개하는 누리 소통망 게시글이에요.',
-            '방법을 설명하는 글을 쓸 때는 “First → Next → Then → Finally” 순서로 쓰고, 명령문(동사원형)을 사용해요.'
+            '절차를 물을 때는 “{{Can you tell me how to make ~?}}”라고 하고, 답할 때는 “{{First, ~. Next, ~. Then, ~.}}”로 순서대로 말해요.',
+            '감사를 표현할 때는 “{{I appreciate your help.}}”, “{{Thank you for ~.}}”라고 말해요.',
+            '계속적 용법의 관계대명사는 앞의 명사에 대해 덧붙여 설명할 때 “, {{which}}/{{who}} ~”로 써요. 예: {{Dakssaum, which means “rooster fight”}}',
+            '계속적 용법의 관계대명사는 문장을 이어 주는 역할을 하며, {{that}}으로 바꿀 수 없어요.',
+            '{{의문사 + to부정사}}는 “{{what to do}}”, “{{how to make}}”처럼 ‘무엇을/어떻게 ~할지’의 뜻으로 명사처럼 쓰여요.',
+            '의문사 + to부정사는 “{{의문사 + 주어 + should + 동사원형}}”으로 바꿔 쓸 수 있어요. 예: {{I know what to do}} = {{I know what I should do.}}',
+            '본문 {{Have Fun with Traditional Games!}}는 세계 여러 나라의 전통놀이를 소개하는 누리 소통망 게시글이에요.',
+            '방법을 설명하는 글을 쓸 때는 “{{First → Next → Then → Finally}}” 순서로 쓰고, 명령문(동사원형)을 사용해요.'
           ],
           terms: [
             { t: '절차 묻기', d: 'Can you tell me how to ~? (~하는 방법을 알려 줄래?)' },
@@ -410,14 +410,14 @@
             { code: '9영02-07', text: '친숙한 주제에 관해 듣거나 읽고 내용을 요약한다.' }
           ],
           concepts: [
-            '표현의 뜻을 물을 때는 “What does ~ mean?”이라고 하고, “It means ~.”로 답해요.',
-            '한국어를 영어로 무엇이라고 하는지 물을 때는 “How do you say ~ in English?”라고 해요.',
-            '{{관계부사 where}}는 장소를 나타내는 명사 뒤에서 ‘~하는 곳’의 뜻으로 절을 이끌어요. 예: the island where the Sirens live',
-            '관계부사 where는 “전치사 + which”로 바꿔 쓸 수 있어요. 예: the house where he lives = the house in which he lives',
-            '{{과거분사}}는 명사 뒤에서 ‘~된, ~되어진’의 뜻으로 명사를 꾸며요. 예: a son named Telemachus',
-            '본문 English Words from Greek Myths는 그리스 신화에서 유래한 영어 단어들의 유래를 소개하는 글이에요.',
-            '단어의 유래를 설명할 때는 “~에서 왔다”, “~라는 뜻이다” 같은 표현을 활용해요.',
-            '글을 요약할 때는 중심 내용(신화에서 유래한 단어들)과 대표 사례를 골라 짧게 써요.'
+            '표현의 뜻을 물을 때는 “{{What does ~ mean?}}”이라고 하고, “{{It means ~.}}”로 답해요.',
+            '한국어를 영어로 무엇이라고 하는지 물을 때는 “{{How do you say ~ in English?}}”라고 해요.',
+            '관계부사 {{where}}는 장소를 나타내는 명사 뒤에서 ‘~하는 곳’의 뜻으로 절을 이끌어요. 예: {{the island where the Sirens live}}',
+            '관계부사 {{where}}는 “{{전치사 + which}}”로 바꿔 쓸 수 있어요. 예: {{the house where he lives}} = {{the house in which he lives}}',
+            '과거분사는 명사 뒤에서 ‘~된, ~되어진’의 뜻으로 명사를 꾸며요. 예: {{a son named Telemachus}}',
+            '본문 {{English Words from Greek Myths}}는 그리스 신화에서 유래한 영어 단어들의 유래를 소개하는 글이에요.',
+            '단어의 유래를 설명할 때는 “~에서 왔다”, “~라는 뜻이다” 같은 표현을 활용해요. 예: {{It comes from Greek myth.}} / {{It means “a rooster fight”.}}',
+            '글을 요약할 때는 중심 내용(신화에서 유래한 단어들)과 대표 사례를 골라 짧게 써요. 예: {{English words from Greek myths}}'
           ],
           terms: [
             { t: '뜻 묻기', d: 'What does ~ mean? / It means ~.' },
@@ -451,14 +451,14 @@
             { code: '9영02-10', text: '적절한 전략을 활용하여 상황이나 목적에 맞게 말하거나 쓴다.' }
           ],
           concepts: [
-            '허락을 요청할 때는 “Do you mind if I ~?”라고 하고, 허락할 때는 “Not at all.”, 거절할 때는 “I’m sorry, but ~”으로 답해요.',
-            '당부할 때는 “Make sure to ~”나 “Don’t forget to ~”라고 말해요.',
-            '{{과거완료}}는 “had + 과거분사”로, 과거의 어떤 시점보다 더 먼저 일어난 일을 나타내요. 예: she had seen online',
-            '과거완료는 ‘~했었다’의 뜻으로, 현재완료(have/has p.p.)와 구별해요.',
-            '{{수동태}}는 “be동사 + 과거분사 (+ by 행위자)”로, 주어가 행동을 당하는 것을 나타내요. 예: The participants were asked ~.',
-            '본문 Did You See the Gorilla?는 심리학 실험을 통해 ‘선택적 주의’ 현상을 설명하는 글이에요.',
-            '실험이나 사건을 설명할 때는 “누가 → 무엇을 → 결과가 어땠는지” 순서로, 인과 관계 연결어를 써서 써요.',
-            '실험 보고서 글쓰기에서 방법과 결과, 결론을 구분해 쓰면 내용이 명확해져요.'
+            '허락을 요청할 때는 “{{Do you mind if I ~?}}”라고 하고, 허락할 때는 “{{Not at all.}}”, 거절할 때는 “{{I’m sorry, but ~}}”으로 답해요.',
+            '당부할 때는 “{{Make sure to ~}}”나 “{{Don’t forget to ~}}”라고 말해요.',
+            '과거완료는 “{{had + 과거분사}}”로, 과거의 어떤 시점보다 더 먼저 일어난 일을 나타내요. 예: {{she had seen online}}',
+            '과거완료는 ‘~했었다’의 뜻으로, 현재완료({{have/has p.p.}})와 구별해요.',
+            '수동태는 “{{be동사 + 과거분사 (+ by 행위자)}}”로, 주어가 행동을 당하는 것을 나타내요. 예: {{The participants were asked ~.}}',
+            '본문 {{Did You See the Gorilla?}}는 심리학 실험을 통해 ‘선택적 주의’ 현상을 설명하는 글이에요.',
+            '실험이나 사건을 설명할 때는 “누가 → 무엇을 → 결과가 어땠는지” 순서로, 인과 관계 연결어({{because}}, {{so}})를 써서 써요.',
+            '실험 보고서 글쓰기에서 방법({{method}})과 결과({{result}}), 결론을 구분해 쓰면 내용이 명확해져요.'
           ],
           terms: [
             { t: '허락 요청', d: 'Do you mind if I ~? / Not at all. (괜찮아요)' },
@@ -492,14 +492,14 @@
             { code: '9영02-05', text: '친숙한 주제에 관해 일이나 사건의 논리적 관계를 설명한다.' }
           ],
           concepts: [
-            '경험을 물을 때는 “Have you ever ~?”라고 하고, “Yes, I have.”, “No, I’ve never ~.”으로 답해요.',
-            '관심을 표현할 때는 “Really? Tell me more.”, “That sounds interesting.”라고 반응해요.',
-            '{{사역동사 let}}은 “let + 목적어 + 동사원형”으로 ‘~가 …하게 하다’의 뜻이에요. 예: let me be free',
-            '사역동사(make·have·let) 뒤의 목적격 보어는 동사원형을 써요.',
-            '{{관계대명사 what}}은 “선행사 + that”을 대신하여 ‘~하는 것’의 뜻으로 쓰이고, 선행사가 없어요.',
-            '관계대명사 what은 주어·목적어·보어 자리에 올 수 있어요. 예: In spite of what I had done, ~',
-            '본문 Gulliver Goes to Lilliput은 걸리버가 소인국에서 겪는 일을 담은 이야기예요.',
-            '이야기를 읽을 때는 인물·배경·사건을 정리하고, “그 다음에 어떻게 되었을까”를 상상해 이야기를 이어 써요.'
+            '경험을 물을 때는 “{{Have you ever ~?}}”라고 하고, “{{Yes, I have.}}”, “{{No, I’ve never ~.}}”으로 답해요.',
+            '관심을 표현할 때는 “{{Really? Tell me more.}}”, “{{That sounds interesting.}}”라고 반응해요.',
+            '사역동사 {{let}}은 “{{let + 목적어 + 동사원형}}”으로 ‘~가 …하게 하다’의 뜻이에요. 예: {{let me be free}}',
+            '사역동사({{make}}·{{have}}·{{let}}) 뒤의 목적격 보어는 동사원형을 써요.',
+            '관계대명사 {{what}}은 “{{선행사 + that}}”을 대신하여 ‘~하는 것’의 뜻으로 쓰이고, 선행사가 없어요.',
+            '관계대명사 {{what}}은 주어·목적어·보어 자리에 올 수 있어요. 예: {{In spite of what I had done, ~}}',
+            '본문 {{Gulliver Goes to Lilliput}}은 걸리버가 소인국에서 겪는 일을 담은 이야기예요.',
+            '이야기를 읽을 때는 인물({{character}})·배경({{setting}})·사건을 정리하고, “그 다음에 어떻게 되었을까”를 상상해 이야기를 이어 써요.'
           ],
           terms: [
             { t: '경험 묻기', d: 'Have you ever + 과거분사 ~? / Yes, I have. / No, I’ve never ~.' },

@@ -784,16 +784,16 @@
             '과거의 일에 대한 느낌을 표현하고, 여행 일기를 쓸 수 있어요.'
           ],
           concepts: [
-            "What did you do yesterday? = 어제 {{무엇을 했니}}? / I went to the beach.",
-            "과거에 한 일을 말할 때는 동사의 {{과거형}}을 써요: go → went, eat → ate, see → saw, play → played.",
-            "It was fantastic. = 정말 좋았어. / It was fun. = 재미있었어.",
-            "How was your weekend? = 주말 어땠니? / It was great.",
-            "규칙 동사는 동사 뒤에 -ed를 붙여요: play → played, visit → visited.",
-            "불규칙 동사는 모양이 크게 바뀌어요: swim → swam, take → took, buy → bought.",
-            "Did you ~? = ~했니? Did you go to the beach? / Yes, I did. / No, I didn't.",
-            "과거형은 “yesterday, last Sunday, during the vacation” 같은 {{과거를 나타내는 말}}과 잘 어울려요.",
-            "What did you do there? = 거기서 무엇을 했니? / I swam in the sea.",
-            "여행에서 한 일을 시간 순서대로 쓰면 {{여행 일기}}가 돼요."
+            '{{What did you do yesterday?}} = 어제 무엇을 했니? / {{I went to the beach.}}',
+            '과거에 한 일을 말할 때는 동사의 과거형을 써요: go → {{went}}, eat → {{ate}}, see → {{saw}}, play → {{played}}.',
+            '{{It was fantastic.}} = 정말 좋았어. / {{It was fun.}} = 재미있었어.',
+            '{{How was your weekend?}} = 주말 어땠니? / {{It was great.}}',
+            '규칙 동사는 동사 뒤에 {{-ed}}를 붙여요: play → played, visit → visited.',
+            '불규칙 동사는 모양이 크게 바뀌어요: swim → {{swam}}, take → {{took}}, buy → {{bought}}.',
+            '{{Did you ~?}} = ~했니? {{Did you go to the beach?}} / {{Yes, I did.}} / {{No, I didn\'t.}}',
+            '과거형은 {{yesterday}}, {{last Sunday}}, {{during the vacation}} 같은 과거를 나타내는 말과 잘 어울려요.',
+            '{{What did you do there?}} = 거기서 무엇을 했니? / {{I swam in the sea.}}',
+            '여행에서 한 일을 시간 순서대로 쓰면 여행 일기가 돼요. 예: {{I went to the beach. I swam in the sea.}}'
           ],
           terms: [
             { t: 'What did you do?', d: '무엇을 했니?' },
@@ -814,16 +814,16 @@
             '좋아하는 과목과 그 이유를 말하고 쓸 수 있어요.'
           ],
           concepts: [
-            "What's your favorite subject? = 가장 {{좋아하는 과목}}이 뭐니? / My favorite subject is science.",
-            "Why do you like science? = 왜 과학을 좋아하니? / Because it's fun.",
-            "이유를 말할 때는 {{Because}} + 문장을 써요. Because it is interesting.",
-            "I like + ~ing = 나는 ~하는 것을 좋아해. I like playing soccer.",
-            "좋아하는 과목: Korean, math, science, social studies, English, P.E., art, music.",
-            "과목 이름은 고유한 이름이 아니면 {{첫 글자를 소문자}}로 써요: math, art, music.",
-            "What does he like? = 그는 무엇을 좋아하니? / He likes music.",
-            "좋아하는 이유를 말하는 표현: fun(재미있는), interesting(흥미로운), easy(쉬운), exciting(신나는).",
-            "I don't like math. = 나는 수학을 좋아하지 않아. / I like math, too. = 나도 수학을 좋아해.",
-            "좋아하는 과목과 이유를 쓰면 {{자기소개}} 글의 한 부분이 돼요."
+            '{{What\'s your favorite subject?}} = 가장 좋아하는 과목이 뭐니? / {{My favorite subject is science.}}',
+            '{{Why do you like science?}} = 왜 과학을 좋아하니? / {{Because it\'s fun.}}',
+            '이유를 말할 때는 {{Because + 문장}}을 써요. {{Because it is interesting.}}',
+            '{{I like + ~ing}} = 나는 ~하는 것을 좋아해. {{I like playing soccer.}}',
+            '좋아하는 과목: {{Korean}}, {{math}}, science, social studies, {{English}}, P.E., art, music.',
+            '과목 이름은 고유한 이름이 아니면 첫 글자를 소문자로 써요: {{math, art, music}}.',
+            '{{What does he like?}} = 그는 무엇을 좋아하니? / {{He likes music.}}',
+            '좋아하는 이유를 말하는 표현: {{fun}}(재미있는), {{interesting}}(흥미로운), {{easy}}(쉬운), {{exciting}}(신나는).',
+            '{{I don\'t like math.}} = 나는 수학을 좋아하지 않아. / {{I like math, too.}} = 나도 수학을 좋아해.',
+            '좋아하는 과목과 이유를 쓰면 자기소개 글의 한 부분이 돼요. 예: {{My favorite subject is science. I like it because it\'s fun.}}'
           ],
           terms: [
             { t: 'favorite', d: '가장 좋아하는' },
@@ -844,16 +844,16 @@
             'There is / There are로 물건이 있음을 표현할 수 있어요.'
           ],
           concepts: [
-            "What's in the bedroom? = 침실 안에 {{무엇이 있니}}? / There is a bed.",
-            "하나일 때는 There is + 단수 명사. There is a desk in my room.",
-            "여러 개일 때는 {{There are}} + 복수 명사. There are two chairs.",
-            "Is there a clock in the room? = 방에 시계가 있니? / Yes, there is. / No, there isn't.",
-            "Are there any pictures on the wall? = 벽에 그림이 있니? / Yes, there are.",
-            "위치를 말하는 표현: on(~위에), in(~안에), under(~아래에), next to(~옆에), behind(~뒤에).",
-            "The cat is under the table. = 고양이는 {{탁자 아래에}} 있어.",
-            "방 안의 물건: bed, desk, chair, closet, lamp, clock, picture, window.",
-            "There is 뒤에는 {{a/an}}이나 some을 쓸 수 있어요. There is some water in the bottle.",
-            "내 방을 소개하는 글에는 방 안의 물건과 위치를 차례로 써요."
+            '{{What\'s in the bedroom?}} = 침실 안에 무엇이 있니? / {{There is a bed.}}',
+            '하나일 때는 {{There is + 단수 명사}}. {{There is a desk in my room.}}',
+            '여러 개일 때는 {{There are + 복수 명사}}. {{There are two chairs.}}',
+            '{{Is there a clock in the room?}} = 방에 시계가 있니? / {{Yes, there is.}} / {{No, there isn\'t.}}',
+            '{{Are there any pictures on the wall?}} = 벽에 그림이 있니? / {{Yes, there are.}}',
+            '위치를 말하는 표현: {{on}}(~위에), {{in}}(~안에), {{under}}(~아래에), {{next to}}(~옆에), {{behind}}(~뒤에).',
+            '{{The cat is under the table.}} = 고양이는 탁자 아래에 있어.',
+            '방 안의 물건: {{bed}}, {{desk}}, chair, closet, lamp, clock, picture, window.',
+            'There is 뒤에는 {{a/an}}이나 some을 쓸 수 있어요. {{There is some water in the bottle.}}',
+            '내 방을 소개하는 글에는 방 안의 물건과 위치를 차례로 써요. 예: {{There is a bed next to the window.}}'
           ],
           terms: [
             { t: 'There is', d: '~가 하나 있다' },
@@ -874,16 +874,16 @@
             '길을 안내하는 표현을 사용할 수 있어요.'
           ],
           concepts: [
-            "Where is the bookstore? = 서점이 {{어디에 있니}}? / It's next to the bakery.",
-            "Where is + 장소? = ~은 어디에 있니? / It's on Main Street.",
-            "위치 표현: next to(옆에), near(가까이에), across from(맞은편에), behind(뒤에), in front of(앞에), between(사이에).",
-            "It's across from the park. = 공원 {{맞은편에}} 있어.",
-            "길을 안내할 때: Go straight. (곧장 가세요.) / Turn left. (왼쪽으로 도세요.) / Turn right. (오른쪽으로 도세요.)",
-            "The bank is on your right. = 은행은 {{오른쪽에}} 있어요.",
-            "실례를 구할 때: Excuse me. Where is the museum?",
-            "장소 이름: bank, post office, hospital, library, supermarket, bakery, bookstore, park.",
-            "Is it near the bank? = 은행 가까이에 있니? / Yes, it is.",
-            "길을 물어보고 안내하는 대화를 {{역할극}}으로 해 봐요."
+            '{{Where is the bookstore?}} = 서점이 어디에 있니? / {{It\'s next to the bakery.}}',
+            '{{Where is + 장소?}} = ~은 어디에 있니? / {{It\'s on Main Street.}}',
+            '위치 표현: {{next to}}(옆에), {{near}}(가까이에), {{across from}}(맞은편에), {{behind}}(뒤에), {{in front of}}(앞에), {{between}}(사이에).',
+            '{{It\'s across from the park.}} = 공원 맞은편에 있어.',
+            '길을 안내할 때: {{Go straight.}} (곧장 가세요.) / {{Turn left.}} (왼쪽으로 도세요.) / {{Turn right.}} (오른쪽으로 도세요.)',
+            '{{The bank is on your right.}} = 은행은 오른쪽에 있어요.',
+            '실례를 구할 때: {{Excuse me. Where is the museum?}}',
+            '장소 이름: {{bank}}, {{post office}}, hospital, library, supermarket, bakery, bookstore, park.',
+            '{{Is it near the bank?}} = 은행 가까이에 있니? / {{Yes, it is.}}',
+            '길을 물어보고 안내하는 대화를 역할극으로 해 봐요. 예: {{Where is the museum?}} – {{It\'s near the bank.}}'
           ],
           terms: [
             { t: 'Where is ~?', d: '~은 어디에 있니?' },
@@ -905,16 +905,16 @@
             '하고 싶은 일과 그 이유를 말하고 쓸 수 있어요.'
           ],
           concepts: [
-            "I want to be a cook. = 나는 {{요리사}}가 되고 싶어.",
-            "I want to be a + 직업. = 나는 ~이 되고 싶어. I want to be a nurse.",
-            "Why do you want to be a cook? = 왜 요리사가 되고 싶니? / Because I like cooking.",
-            "I want to + 동사원형. = 나는 ~하고 싶어. I want to help people.",
-            "직업 이름: cook, doctor, nurse, teacher, scientist, artist, soccer player, robot engineer, vet.",
-            "You're good at math. = 너는 수학을 {{잘하는구나}}. / I'm good at drawing.",
-            "be good at + ~ing = ~을 잘하다. She is good at singing.",
-            "What do you want to be? = 무엇이 되고 싶니? / I want to be a scientist.",
-            "꿈을 이루려면 무엇을 해야 하는지 말해요: I study hard. I read many books.",
-            "장래 희망과 그 이유를 함께 쓰면 {{꿈 소개 글}}이 돼요."
+            '{{I want to be a cook.}} = 나는 요리사가 되고 싶어.',
+            '{{I want to be a + 직업.}} = 나는 ~이 되고 싶어. {{I want to be a nurse.}}',
+            '{{Why do you want to be a cook?}} = 왜 요리사가 되고 싶니? / {{Because I like cooking.}}',
+            '{{I want to + 동사원형.}} = 나는 ~하고 싶어. {{I want to help people.}}',
+            '직업 이름: {{cook}}, {{doctor}}, nurse, teacher, scientist, artist, soccer player, robot engineer, vet.',
+            '{{You\'re good at math.}} = 너는 수학을 잘하는구나. / {{I\'m good at drawing.}}',
+            '{{be good at + ~ing}} = ~을 잘하다. {{She is good at singing.}}',
+            '{{What do you want to be?}} = 무엇이 되고 싶니? / {{I want to be a scientist.}}',
+            '꿈을 이루려면 무엇을 해야 하는지 말해요: {{I study hard.}} {{I read many books.}}',
+            '장래 희망과 그 이유를 함께 쓰면 꿈 소개 글이 돼요. 예: {{I want to be a cook because I like cooking.}}'
           ],
           terms: [
             { t: 'want to be', d: '~이 되고 싶다' },
@@ -935,16 +935,16 @@
             'will을 사용하여 미래에 할 일을 표현할 수 있어요.'
           ],
           concepts: [
-            "I will join a ski camp. = 나는 스키 캠프에 {{참가할 거야}}.",
-            "will + 동사원형 = ~할 것이다. I will visit my grandmother.",
-            "What will you do during the vacation? = 방학 동안 {{무엇을 할 거니}}?",
-            "Where will you go? = 어디에 갈 거니? / I will go to Jeju.",
-            "I won't = I will not. I won't forget it. = 잊지 않을게.",
-            "Will you join the camp? = 캠프에 참가할 거니? / Yes, I will. / No, I won't.",
-            "미래를 나타내는 말: tomorrow, next week, this weekend, during the vacation.",
-            "계획을 말하는 표현: join a camp, go swimming, read books, play soccer, visit my friend.",
-            "I'm going to + 동사원형도 ~할 예정이라는 뜻이에요. I'm going to read a book.",
-            "방학 계획을 will로 써서 {{방학 계획서}}를 만들어 봐요."
+            '{{I will join a ski camp.}} = 나는 스키 캠프에 참가할 거야.',
+            '{{will + 동사원형}} = ~할 것이다. {{I will visit my grandmother.}}',
+            '{{What will you do during the vacation?}} = 방학 동안 무엇을 할 거니?',
+            '{{Where will you go?}} = 어디에 갈 거니? / {{I will go to Jeju.}}',
+            '{{I won\'t}} = I will not. {{I won\'t forget it.}} = 잊지 않을게.',
+            '{{Will you join the camp?}} = 캠프에 참가할 거니? / {{Yes, I will.}} / {{No, I won\'t.}}',
+            '미래를 나타내는 말: {{tomorrow}}, {{next week}}, {{this weekend}}, {{during the vacation}}.',
+            '계획을 말하는 표현: {{join a camp}}, {{go swimming}}, read books, play soccer, visit my friend.',
+            '{{I\'m going to + 동사원형}}도 ~할 예정이라는 뜻이에요. {{I\'m going to read a book.}}',
+            '방학 계획을 will로 써서 방학 계획서를 만들어 봐요. 예: {{I will read many books during the vacation.}}'
           ],
           terms: [
             { t: 'will', d: '~할 것이다 (미래)' },

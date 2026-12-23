@@ -178,6 +178,32 @@ def main():
         ok("4-2 국어 빈칸 80개 이상·평균 15자 이상", korean_blanks["4-2"]["blanks"] >= 80 and korean_blanks["4-2"]["avg"] >= 15, str(korean_blanks["4-2"]))
         ok("국어 빈칸 총 700개 이상", sum(v["blanks"] for v in korean_blanks.values()) >= 700, str(sum(v["blanks"] for v in korean_blanks.values())))
 
+        # ── 영어 빈칸 점검(전 학기): 개념마다 빈칸 ≥1, 빈칸 안은 영어 표현·문법형식 ──
+        english_blanks = page.evaluate("""() => {
+          const sems = [{id:'4-2', subjects: window.CURRICULUM.subjects}].concat(window.CURRICULUM_MORE || []);
+          const out = {};
+          sems.forEach(sem => {
+            let concepts = 0, noBlank = 0, blanks = 0, engBlanks = 0, krBlanks = 0; const sample = {};
+            (sem.subjects || []).filter(s => s.id === 'english').forEach(s => s.units.forEach(u => (u.concepts || []).forEach(c => {
+              concepts++;
+              const m = [...c.matchAll(/\\{\\{(.+?)\\}\\}/g)];
+              if (!m.length) noBlank++;
+              m.forEach(x => { blanks++; if (/[A-Za-z]/.test(x[1])) engBlanks++; else krBlanks++; });
+              if (u.id === 'english-7' && c.indexOf('{{What day is it?}}') === 0) sample.english7 = c;
+              if (u.id === 'english-11' && c.indexOf('{{be동사 + -ing}}') >= 0) sample.english11 = c;
+            })));
+            out[sem.id] = { concepts, noBlank, blanks, engBlanks, krBlanks, sample };
+          });
+          return out;
+        }""")
+        ok("영어 전 학기 개념마다 빈칸 있음", all(v["noBlank"] == 0 for v in english_blanks.values()), str({k: v["noBlank"] for k, v in english_blanks.items()}))
+        ok("영어 빈칸 안은 모두 영어(번역·한국어 힌트 가리기 없음)", all(v["krBlanks"] == 0 and v["engBlanks"] == v["blanks"] for v in english_blanks.values()), str({k: v["krBlanks"] for k, v in english_blanks.items()}))
+        ok("영어 개념 547개·빈칸 1000개 이상", sum(v["concepts"] for v in english_blanks.values()) == 547 and sum(v["blanks"] for v in english_blanks.values()) >= 1000, str({k: (v["concepts"], v["blanks"]) for k, v in english_blanks.items()}))
+        ok("4-2 영어: 질문·표현·문법형식이 영어로 가려짐", english_blanks["4-2"]["sample"].get("english7", "").startswith("{{What day is it?}} = 무슨 요일이니?") and "{{be동사 + -ing}}" in english_blanks["4-2"]["sample"].get("english11", ""), str(english_blanks["4-2"]["sample"])[:160])
+
+        sw_txt = page.evaluate("fetch('sw.js').then(r => r.text())")
+        ok("sw.js 캐시 버전 textbook-v10", "var CACHE = 'textbook-v10'" in sw_txt, sw_txt[:80])
+
         # ── 중등 데이터 점검: 성취기준·수행평가·빈칸·용어·문항 ──
         mid_stats = page.evaluate("""() => {
           const sems = (window.CURRICULUM_MORE || []).filter(s => (s.grade || 0) >= 7);
@@ -716,6 +742,124 @@ def main():
         ok("예전 4-2 노트·오답 메모 유지", "예전 4-2 메모" in opage.input_value("#noteArea") and "예전 오답" in opage.inner_text("#attemptList"))
         ok("예전 저장소 오류 없음", not oerr, "; ".join(oerr))
         octx.close()
+
+        # ── ⏱ 학습 시간 타이머 + 메인 학습기록 카드 (390×844) ──
+        tctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True, locale="ko-KR")
+        tpage = tctx.new_page()
+        terr = []
+        tpage.on("console", lambda m: terr.append(f"console.{m.type}: {m.text}") if m.type == "error" else None)
+        tpage.on("pageerror", lambda e: terr.append(f"pageerror: {e}"))
+        tpage.goto(base + "#units", wait_until="networkidle")
+        tpage.wait_for_selector(".unit-card")
+        tpage.wait_for_timeout(300)
+        ok("메인 화면 학습기록 카드", tpage.locator("#studyCard").is_visible() and tpage.locator("#studyCard #scSave").is_visible())
+        ok("헤더 ⏱ 타이머 표시", tpage.locator("#headStatus #timerClock").count() == 1 and tpage.locator("#scClock").inner_text() == "00:00")
+        t0 = tpage.inner_text("#timerClock")
+        tpage.wait_for_timeout(2600)
+        t1 = tpage.inner_text("#timerClock")
+        ok("타이머가 초를 센다", t1 != t0 and t1 != "00:00", f"{t0} -> {t1}")
+        st_timer = tpage.evaluate("localStorage.getItem('textbook.studyTimer.v1')")
+        ok("타이머 누적 초가 localStorage에 저장", st_timer is not None and json.loads(st_timer).get("sec", 0) >= 2, str(st_timer))
+        tpage.reload(wait_until="networkidle")
+        tpage.wait_for_selector(".unit-card")
+        tpage.wait_for_timeout(200)
+        t2 = tpage.inner_text("#timerClock")
+        ok("새로고침해도 누적 시간 유지", t2 >= t1 and t2 != "00:00", f"{t1} -> {t2}")
+        tpage.click("#timerToggle")
+        p0 = tpage.inner_text("#timerClock")
+        tpage.wait_for_timeout(2200)
+        ok("일시정지 중에는 시간이 멈춤", tpage.inner_text("#timerClock") == p0 and tpage.inner_text("#timerToggle") == "▶", f"{p0} -> {tpage.inner_text('#timerClock')}")
+        tpage.click("#timerToggle")
+        tpage.click('[data-semester="4-2"]')
+        tpage.wait_for_timeout(400)
+        tpage.click('[data-subject="english"]')
+        tpage.wait_for_timeout(200)
+        ok("과목 탭을 고르면 과목·단원 칸 자동 채움", "영어" in tpage.input_value("#scTitle"), tpage.input_value("#scTitle"))
+        tpage.click('.unit-card[data-unit="english-7"] .unit-name')
+        tpage.wait_for_selector("#sheet:not([hidden])")
+        tpage.wait_for_timeout(250)
+        ok("단원을 열면 과목·단원 칸 자동 채움", "It's Wednesday" in tpage.input_value("#scTitle") and "영어" in tpage.input_value("#scTitle"), tpage.input_value("#scTitle"))
+        tpage.click("button[data-close-sheet]")
+        tpage.wait_for_timeout(200)
+        tpage.fill("#scMinutes", "2")
+        tpage.fill("#scMemo", "영어 빈칸 복습")
+        tpage.select_option("#scScore", "4")
+        tpage.click("#scSave")
+        tpage.wait_for_timeout(350)
+        inbox = tpage.evaluate("JSON.parse(localStorage.getItem('readingPortfolio.externalInbox.v1') || '[]')")
+        last = inbox[-1] if inbox else {}
+        ok("포트폴리오 인박스에 기록 추가(교과·textbook)", len(inbox) == 1 and last.get("category") == "교과" and last.get("sourceApp") == "textbook", str(last)[:220])
+        ok("인박스 기록 형식", str(last.get("id", "")).startswith("tb-") and len(str(last.get("date", ""))) == 10 and "It's Wednesday" in str(last.get("title", "")) and last.get("minutes") == 2 and last.get("score") == 4 and last.get("memo") == "영어 빈칸 복습" and "T" in str(last.get("createdAt", "")), str(last)[:260])
+        ownlog = tpage.evaluate("JSON.parse(localStorage.getItem('textbook.studyLog.v1') || '[]')")
+        ok("앱 자체 학습기록 저장", len(ownlog) == 1 and ownlog[0].get("sourceApp") == "textbook" and ownlog[0].get("minutes") == 2)
+        ok("저장 후 타이머 00:00 초기화", tpage.inner_text("#timerClock") == "00:00" and tpage.inner_text("#scClock") == "00:00" and json.loads(tpage.evaluate("localStorage.getItem('textbook.studyTimer.v1')")).get("sec") == 0, tpage.inner_text("#timerClock"))
+        ok("저장 후 포트폴리오 확인 링크", "포트폴리오에서 확인하기" in tpage.inner_text("#scDone") and tpage.locator("#scDone a").get_attribute("href") == "https://jamsusim.github.io/reading-portfolio/?importStudy=1#portfolio")
+        ok("오늘 학습기록 집계 표시", "1건" in tpage.inner_text("#scTotal") and "2분" in tpage.inner_text("#scTotal"), tpage.inner_text("#scTotal"))
+        gov = tpage.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+        ok("타이머·기록 카드 390px 가로 넘침 없음", gov <= 0, f"overflow={gov}")
+        tpage.evaluate("window.scrollTo(0, 0)")
+        tpage.wait_for_timeout(200)
+        tpage.screenshot(path=os.path.join(SHOTS, "18_timer_record_390.png"))
+        ok("타이머·기록 흐름 오류 없음", not terr, "; ".join(terr))
+        errors.extend(f"timer: {e}" for e in terr)
+        tctx.close()
+
+        # 누적된 시간으로 분 자동 채움(150초 → 3분)
+        actx = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, locale="ko-KR")
+        actx.add_init_script("localStorage.setItem('textbook.studyTimer.v1', JSON.stringify({sec: 150, paused: false}));")
+        apage = actx.new_page()
+        apage.goto(base + "#units", wait_until="networkidle")
+        apage.wait_for_selector(".unit-card")
+        apage.wait_for_timeout(200)
+        ok("누적 시간으로 분 자동 채움(150초 → 3분)", apage.input_value("#scMinutes") == "3" and apage.inner_text("#scClock") == "02:30", f"{apage.input_value('#scMinutes')} / {apage.inner_text('#scClock')}")
+        actx.close()
+
+        # ── iPad 768×1024: 타이머·카드 넘침 없음 + 4-2 영어 빈칸 가리기/펼치기 ──
+        ictx = browser.new_context(viewport={"width": 768, "height": 1024}, device_scale_factor=2, is_mobile=True, has_touch=True, locale="ko-KR")
+        ipage = ictx.new_page()
+        ierr = []
+        ipage.on("console", lambda m: ierr.append(f"console.{m.type}: {m.text}") if m.type == "error" else None)
+        ipage.on("pageerror", lambda e: ierr.append(f"pageerror: {e}"))
+        ipage.goto(base + "#units", wait_until="networkidle")
+        ipage.wait_for_selector(".unit-card")
+        ipage.wait_for_timeout(250)
+        ok("iPad 768 가로 넘침 없음", ipage.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 0)
+        i0 = ipage.inner_text("#timerClock")
+        ipage.wait_for_timeout(2300)
+        ok("iPad 768 타이머 동작", ipage.inner_text("#timerClock") != i0, f"{i0} -> {ipage.inner_text('#timerClock')}")
+        ipage.screenshot(path=os.path.join(SHOTS, "19_main_timer_ipad.png"))
+        ipage.click('[data-semester="4-2"]')
+        ipage.wait_for_timeout(400)
+        ipage.click('[data-subject="english"]')
+        ipage.wait_for_timeout(200)
+        ipage.click('.unit-card[data-unit="english-11"] .unit-name')
+        ipage.wait_for_selector("#sheet:not([hidden])")
+        ipage.wait_for_timeout(350)
+        ipage.check("#blankMode")
+        ipage.wait_for_timeout(250)
+        iuni = ipage.evaluate("""() => {
+          const bs = [...document.querySelectorAll('#sheet .blank.masked')];
+          const rs = bs.map(b => b.getBoundingClientRect());
+          return { n: bs.length, wMin: Math.min(...rs.map(r => r.width)), wMax: Math.max(...rs.map(r => r.width)), over: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+        }""")
+        ok("iPad 영어 빈칸 균일 너비·가로 넘침 없음", iuni["n"] >= 15 and abs(iuni["wMax"] - iuni["wMin"]) < 0.5 and iuni["over"] <= 0, str(iuni))
+        ipage.locator(".concept-list").scroll_into_view_if_needed()
+        ipage.wait_for_timeout(200)
+        ipage.screenshot(path=os.path.join(SHOTS, "20_en42_masked_ipad.png"))
+        ipage.click('[data-blank-all="show"]')
+        ipage.wait_for_timeout(250)
+        irev = ipage.evaluate("""() => {
+          const body = document.querySelector('#sheetBody');
+          const bs = [...document.querySelectorAll('#sheet .blank')];
+          const br = body.getBoundingClientRect();
+          return { n: bs.length, maxRight: Math.max(...bs.map(b => b.getBoundingClientRect().right)), bodyRight: br.right, over: body.scrollWidth - body.clientWidth,
+                   longOk: bs.filter(b => b.textContent.length > 14).every(b => b.getBoundingClientRect().right <= br.right + 0.5) };
+        }""")
+        ok("iPad 영어 긴 표현 펼침 시 넘침 없음", irev["n"] >= 15 and irev["maxRight"] <= irev["bodyRight"] + 0.5 and irev["over"] <= 0 and irev["longOk"], str(irev))
+        ipage.screenshot(path=os.path.join(SHOTS, "21_en42_revealed_ipad.png"))
+        ok("iPad 오류 없음", not ierr, "; ".join(ierr))
+        errors.extend(f"ipad: {e}" for e in ierr)
+        ictx.close()
 
         # 데스크톱
         dctx = browser.new_context(viewport={"width": 1280, "height": 900}, accept_downloads=True)

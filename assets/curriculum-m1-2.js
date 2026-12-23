@@ -371,14 +371,14 @@
             { code: '9영02-10', text: '적절한 전략을 활용하여 상황이나 목적에 맞게 말하거나 쓴다.' }
           ],
           concepts: [
-            '허락을 구할 때는 “Can I ~?”, “May I ~?”를 쓰고, 금지할 때는 “You must not ~”, “Don’t ~”를 써요.',
-            '비교급은 두 대상을 비교해 ‘더 ~하다’를, 최상급은 셋 이상 중 ‘가장 ~하다’를 나타내요.',
-            '짧은 형용사는 -er/-est를 붙이고, 긴 형용사는 more/most를 앞에 써요. 예: bigger, more famous',
+            '허락을 구할 때는 “{{Can I ~?}}”, “{{May I ~?}}”를 쓰고, 금지할 때는 “{{You must not ~}}”, “{{Don’t ~}}”를 써요.',
+            '비교급({{-er / more ~}})은 두 대상을 비교해 ‘더 ~하다’를, 최상급({{-est / most ~}})은 셋 이상 중 ‘가장 ~하다’를 나타내요.',
+            '짧은 형용사는 {{-er}}/{{-est}}를 붙이고, 긴 형용사는 {{more}}/{{most}}를 앞에 써요. 예: bigger, more famous',
             '비교급 뒤에는 {{than}}을 쓰고, 최상급 앞에는 {{the}}를 붙여요.',
-            'There is 뒤에는 {{단수}} 명사, There are 뒤에는 복수 명사가 와요. 과거에는 There was/were를 써요.',
-            '본문 Who Threw a Cake at the Mona Lisa?는 명화에 던져진 케이크를 단서로 범인을 추리하는 이야기예요.',
-            '추리 이야기를 읽을 때는 사건의 단서(누가, 언제, 어디서, 무엇을)를 표로 정리하며 읽어요.',
-            '인물의 말이나 행동에서 {{의도}}를 추론하려면 증거와 그 해석을 구별해야 해요.'
+            'There is 뒤에는 단수 명사, There are 뒤에는 복수 명사가 와요. 과거에는 {{There was/were}}를 써요.',
+            '본문 {{Who Threw a Cake at the Mona Lisa?}}는 명화에 던져진 케이크를 단서로 범인을 추리하는 이야기예요.',
+            '추리 이야기를 읽을 때는 사건의 단서({{who}}, {{when}}, {{where}}, {{what}})를 표로 정리하며 읽어요.',
+            '인물의 말이나 행동에서 의도를 추론하려면 증거({{evidence}})와 그 해석을 구별해야 해요.'
           ],
           terms: [
             { t: '허락 구하기', d: 'Can I ~? / May I ~? (~해도 될까요?)' },
@@ -412,14 +412,14 @@
             { code: '9영02-08', text: '간단한 일기, 편지, 이메일 등의 글을 쓴다.' }
           ],
           concepts: [
-            '도움을 요청할 때는 “Can you help me ~?”, “Could you ~?”라고 말하고, 거절할 때는 “I’m sorry, but ~”으로 {{이유}}를 함께 말해요.',
-            'to부정사( to + 동사원형 )는 문장에서 {{명사}}처럼 주어·목적어·보어 자리에 올 수 있어요.',
-            '“To learn a language is fun.”처럼 주어 자리에 오거나, “I want to join.”처럼 목적어 자리에 와요.',
-            '주어 자리의 to부정사는 “It is fun to learn a language.”처럼 가주어 {{it}}를 쓰면 자연스러워요.',
-            '접속사 that은 “I think that ~”처럼 생각이나 느낌을 이끄는 문장을 연결해요.',
-            '본문 Join the Zero-Waste Challenge는 쓰레기를 줄이는 제로 웨이스트 도전을 권하는 글이에요.',
-            '제로 웨이스트는 거절(Refuse), 줄이기(Reduce), 다시 쓰기(Reuse), 재활용(Recycle), 썩히기(Rot)를 실천하는 거예요.',
-            '지구를 위한 행동을 제안할 때는 “Let’s ~”, “Why don’t we ~?”로 친구에게 권해요.'
+            '도움을 요청할 때는 “{{Can you help me ~?}}”, “{{Could you ~?}}”라고 말하고, 거절할 때는 “{{I’m sorry, but ~}}”으로 이유를 함께 말해요.',
+            'to부정사({{to + 동사원형}})는 문장에서 명사처럼 주어·목적어·보어 자리에 올 수 있어요.',
+            '“{{To learn a language is fun.}}”처럼 주어 자리에 오거나, “{{I want to join.}}”처럼 목적어 자리에 와요.',
+            '주어 자리의 to부정사는 “{{It is fun to learn a language.}}”처럼 가주어 {{it}}를 쓰면 자연스러워요.',
+            '접속사 {{that}}은 “{{I think that ~}}”처럼 생각이나 느낌을 이끄는 문장을 연결해요.',
+            '본문 {{Join the Zero-Waste Challenge}}는 쓰레기를 줄이는 제로 웨이스트 도전을 권하는 글이에요.',
+            '제로 웨이스트는 거절({{Refuse}}), 줄이기({{Reduce}}), 다시 쓰기({{Reuse}}), 재활용({{Recycle}}), 썩히기({{Rot}})를 실천하는 거예요.',
+            '지구를 위한 행동을 제안할 때는 “{{Let’s ~}}”, “{{Why don’t we ~?}}”로 친구에게 권해요.'
           ],
           terms: [
             { t: '도움 요청 표현', d: 'Can/Could you help me ~? (~를 도와줄 수 있니?)' },
@@ -453,14 +453,14 @@
             { code: '9영02-06', text: '친숙한 주제에 관해 자신의 의견을 주장한다.' }
           ],
           concepts: [
-            '관심을 물을 때는 “What are you interested in?”이라고 하고, “I’m interested in ~.”으로 답해요.',
-            '장래 희망을 말할 때는 “I want to be a ~.”, “My dream is to ~.”를 써요.',
-            'to부정사의 부사적 용법은 “~하기 위해, ~해서”처럼 동사나 형용사를 {{꾸며}} 주는 쓰임이에요. 예: I went there to see it.',
-            '목적을 나타내는 to부정사는 “in order to + 동사원형”으로 바꿔 쓸 수 있어요.',
-            '시간 접속사 {{when}}, before, after 뒤에는 “주어 + 동사”가 와요. 예: before you start',
-            '본문 Let’s Make a Movie!는 친구들과 영화를 만드는 과정과 역할을 소개하는 글이에요.',
-            '과정을 설명할 때는 first, next, then, finally 같은 {{순서}} 표현을 써요.',
-            '장래 희망을 말할 때는 그 꿈을 갖게 된 계기(why)와 하려는 노력(how)을 함께 말하면 좋아요.'
+            '관심을 물을 때는 “{{What are you interested in?}}”이라고 하고, “{{I’m interested in ~.}}”으로 답해요.',
+            '장래 희망을 말할 때는 “{{I want to be a ~.}}”, “{{My dream is to ~.}}”를 써요.',
+            'to부정사의 부사적 용법은 “~하기 위해, ~해서”처럼 동사나 형용사를 꾸며 주는 쓰임이에요. 예: {{I went there to see it.}}',
+            '목적을 나타내는 to부정사는 “{{in order to + 동사원형}}”으로 바꿔 쓸 수 있어요.',
+            '시간 접속사 {{when}}, {{before}}, {{after}} 뒤에는 “주어 + 동사”가 와요. 예: {{before you start}}',
+            '본문 {{Let’s Make a Movie!}}는 친구들과 영화를 만드는 과정과 역할을 소개하는 글이에요.',
+            '과정을 설명할 때는 {{first}}, {{next}}, {{then}}, {{finally}} 같은 순서 표현을 써요.',
+            '장래 희망을 말할 때는 그 꿈을 갖게 된 계기({{why}})와 하려는 노력({{how}})을 함께 말하면 좋아요.'
           ],
           terms: [
             { t: '관심 표현', d: 'be interested in ~ (~에 관심이 있다)' },
@@ -494,14 +494,14 @@
             { code: '9영02-09', text: '적절한 매체를 활용하여 정보 윤리를 준수하며 말하거나 쓴다.' }
           ],
           concepts: [
-            '의견을 물을 때는 “What do you think of ~?”라고 하고, 동의할 때는 “I agree.”, 비동의할 때는 “I don’t think so.”라고 해요.',
-            '{{수여동사}}는 give, show, send, tell처럼 ‘~에게 ~을 주다’의 뜻으로 목적어를 두 개 갖는 동사예요.',
-            '4형식 문장 “He gave me a book.”은 “He gave a book to me.”로 바꿔 쓸 수 있어요.',
-            '{{비인칭 주어 it}}은 날씨·시간·거리·명령을 나타낼 때 쓰는 it이에요. 예: It is cold today.',
-            '“It is important to protect your privacy.”처럼 to부정사 주어 대신 가주어 it을 쓰기도 해요.',
-            '본문 Goldilocks Learns Her Lesson은 인터넷에서 예절을 배우는 금발이 아가씨 이야기예요.',
-            '온라인에서는 개인 정보를 함부로 올리지 않고, 남의 글을 옮길 때 {{출처}}를 밝혀야 해요.',
-            '댓글을 달기 전에는 상대의 입장을 생각하며 말과 글이 상대에게 어떤 영향을 줄지 {{성찰}}해요.'
+            '의견을 물을 때는 “{{What do you think of ~?}}”라고 하고, 동의할 때는 “{{I agree.}}”, 비동의할 때는 “{{I don’t think so.}}”라고 해요.',
+            '수여동사는 {{give}}, {{show}}, {{send}}, {{tell}}처럼 ‘~에게 ~을 주다’의 뜻으로 목적어를 두 개 갖는 동사예요.',
+            '4형식 문장 “{{He gave me a book.}}”은 “{{He gave a book to me.}}”로 바꿔 쓸 수 있어요.',
+            '비인칭 주어 {{it}}은 날씨·시간·거리·명령을 나타낼 때 쓰는 it이에요. 예: {{It is cold today.}}',
+            '“{{It is important to protect your privacy.}}”처럼 to부정사 주어 대신 가주어 {{it}}을 쓰기도 해요.',
+            '본문 {{Goldilocks Learns Her Lesson}}은 인터넷에서 예절을 배우는 금발이 아가씨 이야기예요.',
+            '온라인에서는 개인 정보를 함부로 올리지 않고, 남의 글을 옮길 때 출처({{source}})를 밝혀야 해요.',
+            '댓글을 달기 전에는 상대의 입장을 생각하며 말과 글이 상대에게 어떤 영향을 줄지 성찰하는 습관이 필요해요. 예: {{Think before you post.}}'
           ],
           terms: [
             { t: '의견 묻기', d: 'What do you think of ~? (~에 대해 어떻게 생각하니?)' },

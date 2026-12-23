@@ -789,15 +789,15 @@ window.CURRICULUM = {
             '요일과 함께 한 주의 일과를 말할 수 있어요.'
           ],
           concepts: [
-            'What day is it? = {{무슨 요일}}이니? / It\'s Wednesday. = 수요일이야.',
-            '요일을 답할 때는 요일 앞에 {{It\'s}}를 붙여요. It\'s Monday. (월요일이야.)',
-            '요일 이름은 첫 글자를 {{대문자}}로 써요: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.',
-            'I have music class on Tuesday. = 나는 화요일에 음악 수업이 있어.처럼 요일 앞에는 {{on}}을 써요.',
-            'What day do we have art class? = 우리 미술 수업은 무슨 요일이지?처럼 무엇을 하는지 함께 물을 수 있어요.',
-            '오늘 요일을 물을 때는 What day is it today?라고 해요. {{today}}를 붙이면 ‘오늘’이 돼요.',
-            'It\'s Wednesday. / It\'s not Wednesday. / Is it Wednesday?처럼 긍정, 부정, 질문 모양을 함께 익혀요.',
-            '주말은 Saturday와 Sunday, 평일은 월요일부터 금요일까지예요.',
-            '요일을 말할 때 it을 쓰는 것은 날짜와 요일을 ‘그것’으로 받기 때문이에요. my day나 the day를 쓰지 않아요.'
+            '{{What day is it?}} = 무슨 요일이니? / It\'s Wednesday. = 수요일이야.',
+            '요일을 답할 때는 월요일이야. = {{It\'s Monday.}}처럼 요일 이름 앞에 It\'s를 붙여요.',
+            '요일 이름은 첫 글자를 대문자로 써요: {{Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday}}.',
+            '나는 화요일에 음악 수업이 있어. = I have music class {{on Tuesday}}. 요일 앞에는 on을 써요.',
+            '우리 미술 수업은 무슨 요일이지? = {{What day do we have art class?}}처럼 무엇을 하는지 함께 물을 수 있어요.',
+            '오늘 요일을 물을 때는 {{What day is it today?}}라고 해요.',
+            '긍정은 {{It\'s Wednesday.}}, 부정은 {{It\'s not Wednesday.}}, 질문은 {{Is it Wednesday?}}처럼 긍정·부정·질문 모양을 함께 익혀요.',
+            '주말은 {{Saturday}}와 {{Sunday}}, 평일은 월요일부터 금요일까지예요.',
+            '요일을 말할 때 {{it}}을 쓰는 것은 날짜와 요일을 ‘그것’으로 받기 때문이에요. my day나 the day를 쓰지 않아요.'
           ],
           terms: [
             { t: 'What day is it?', d: '무슨 요일이니?' },
@@ -817,15 +817,15 @@ window.CURRICULUM = {
             '가게에서 정중하게 부탁하고 고맙다고 말할 수 있어요.'
           ],
           concepts: [
-            'How much is it? = {{얼마}}예요? / It\'s 1,000 won. = 1,000원이에요.',
-            '여러 물건의 가격을 물을 때는 How much are they? = 그것들은 얼마예요?처럼 {{are}}를 써요.',
-            '숫자는 hundred(100), thousand(1,000) 단위로 읽어요. 1,200 = one thousand two hundred',
-            'I want this one, please. = 이걸로 주세요.처럼 please를 붙여 {{정중하게}} 말해요.',
-            '가게 대화는 Here you are.(여기 있어요.) - Thank you.(고마워요.) - You\'re welcome.(천만에요.) 순서로 이어져요.',
-            '값이 비싸면 That\'s too expensive.(너무 비싸요.)라고 하고, 살 때는 I\'ll take it.(이걸로 살게요.)라고 해요.',
-            '화폐 단위는 나라마다 달라요. 우리나라는 {{won}}, 미국은 dollar($)를 써요.',
-            '가까운 물건은 this, 먼 물건은 that으로 가리켜요. How much is this? / How much is that?',
-            '가격을 물을 때 How much is it? 외에 How much is this bag?처럼 물건 이름을 넣어도 돼요.'
+            '{{How much is it?}} = 얼마예요? / It\'s 1,000 won. = 1,000원이에요.',
+            '여러 물건의 가격을 물을 때는 {{How much are they?}} = 그것들은 얼마예요?라고 해요. 하나일 때 How much is it?과 달라요.',
+            '1,200은 {{one thousand two hundred}}라고 읽어요. hundred는 100, thousand는 1,000 단위예요.',
+            '이걸로 주세요. = {{I want this one, please.}}처럼 please를 붙여 정중하게 말해요.',
+            '가게 대화는 {{Here you are.}}(여기 있어요.) - Thank you.(고마워요.) - {{You\'re welcome.}}(천만에요.) 순서로 이어져요.',
+            '값이 비싸면 {{That\'s too expensive.}}(너무 비싸요.)라고 하고, 살 때는 {{I\'ll take it.}}(이걸로 살게요.)라고 해요.',
+            '화폐 단위는 나라마다 달라요. 우리나라는 {{won}}, 미국은 {{dollar($)}}를 써요.',
+            '가까운 물건은 this, 먼 물건은 that으로 가리켜요. 가까운 것을 가리키며 {{How much is this?}}, 먼 것을 가리키며 {{How much is that?}}라고 물어요.',
+            '가격을 물을 때 How much is it? 외에 {{How much is this bag?}}처럼 물건 이름을 넣어도 돼요.'
           ],
           terms: [
             { t: 'How much is it?', d: '얼마예요?' },
@@ -845,15 +845,15 @@ window.CURRICULUM = {
             'my, your, his, her 같은 소유 표현을 알맞게 쓸 수 있어요.'
           ],
           concepts: [
-            'Is this your bag? = 이거 {{네 가방}}이니? / Yes, it is. = 응, 그래. / No, it\'s not. = 아니야.',
-            '대답이 ‘내 것’이면 Yes, it is.이고, ‘아니’면 No, it\'s not. My bag is over there.처럼 덧붙여요.',
-            'your = {{너의}}, my = 나의, his = 그의, her = 그녀의. 주인에 따라 소유 표현을 골라요.',
-            'Whose bag is this? = 이거 누구 가방이야?처럼 주인을 직접 물을 수도 있어요.',
-            '{{this}}는 가까운 것, that은 먼 것을 가리켜요. Is that your umbrella? = 저거 네 우산이야?',
+            '{{Is this your bag?}} = 이거 네 가방이니? / Yes, it is. = 응, 그래. / No, it\'s not. = 아니야.',
+            '대답이 ‘내 것’이면 {{Yes, it is.}}이고, ‘아니’면 {{No, it\'s not.}}이라고 해요. My bag is over there.처럼 덧붙여요.',
+            '{{your}} = 너의, {{my}} = 나의, his = 그의, her = 그녀의. 주인에 따라 소유 표현을 골라요.',
+            '{{Whose bag is this?}} = 이거 누구 가방이야?처럼 주인을 직접 물을 수도 있어요.',
+            '{{this}}는 가까운 것, {{that}}은 먼 것을 가리켜요. Is that your umbrella? = 저거 네 우산이야?',
             'Is this ~? 질문은 This is ~.의 주어와 be동사 순서를 바꾸어 {{Is}}를 앞에 둬요.',
-            '셀 수 있는 물건 하나 앞에는 {{a나 an}}을 붙여요. a pencil, an eraser',
-            '물건을 주고받을 때 Excuse me.(실례합니다.) Thank you. Here you are.를 함께 익혀요.',
-            '이름 뒤에 \'s를 붙이면 ‘~의’가 돼요. It\'s Minsu\'s bag. = 민수 가방이야.'
+            '셀 수 있는 물건 하나 앞에는 {{a}}나 {{an}}을 붙여요. a pencil, an eraser',
+            '물건을 주고받을 때 {{Excuse me.}}(실례합니다.) {{Thank you.}} {{Here you are.}}를 함께 익혀요.',
+            '이름 뒤에 \'s를 붙이면 ‘~의’가 돼요. {{It\'s Minsu\'s bag.}} = 민수 가방이야.'
           ],
           terms: [
             { t: 'Is this your bag?', d: '이거 네 가방이니?' },
@@ -873,15 +873,15 @@ window.CURRICULUM = {
             '시각과 함께 하루 일과를 말할 수 있어요.'
           ],
           concepts: [
-            'What time is it? = {{몇 시}}니? / It\'s seven o\'clock. = 7시야.',
-            '정각은 숫자 뒤에 {{o\'clock}}을 붙여요. 7:00 = seven o\'clock',
-            '30분은 {{half past}} seven(7시 30분), 15분은 a quarter past seven(7시 15분)처럼 말할 수 있어요.',
-            'It\'s time for lunch. = 점심 먹을 시간이야. / It\'s time to go to school. = 학교 갈 시간이야.',
-            '하루 일과: get up(일어나다), have breakfast(아침 먹다), go to school(학교 가다), do homework(숙제하다), go to bed(자다).',
-            'I get up at seven. = 나는 7시에 일어나.처럼 시각 앞에는 {{at}}을 써요.',
-            'in the morning(아침에), in the afternoon(오후에), {{at night}}(밤에)처럼 때를 나타내는 말이 달라요.',
-            'a.m.은 오전, p.m.은 오후를 나타내요. 7 a.m. = 오전 7시, 8 p.m. = 오후 8시',
-            'What time do you get up? = 몇 시에 일어나?처럼 무엇을 하는지 함께 물을 수 있어요.'
+            '{{What time is it?}} = 몇 시니? / It\'s seven o\'clock. = 7시야.',
+            '정각은 숫자 뒤에 {{o\'clock}}을 붙여요. 예: seven o\'clock',
+            '30분은 {{half past}} seven(7시 30분), 15분은 {{a quarter past}} seven(7시 15분)처럼 말할 수 있어요.',
+            '{{It\'s time for lunch.}} = 점심 먹을 시간이야. / {{It\'s time to go to school.}} = 학교 갈 시간이야.',
+            '하루 일과: {{get up}}(일어나다), {{have breakfast}}(아침 먹다), go to school(학교 가다), do homework(숙제하다), {{go to bed}}(자다).',
+            '나는 7시에 일어나. = I get up {{at seven}}. 시각 앞에는 at을 써요.',
+            '{{in the morning}}(아침에), {{in the afternoon}}(오후에), {{at night}}(밤에)처럼 때를 나타내는 말이 달라요.',
+            '{{a.m.}}은 오전, {{p.m.}}은 오후를 나타내요. 7 a.m. = 오전 7시, 8 p.m. = 오후 8시',
+            '{{What time do you get up?}} = 몇 시에 일어나?처럼 무엇을 하는지 함께 물을 수 있어요.'
           ],
           terms: [
             { t: 'What time is it?', d: '몇 시니?' },
@@ -901,16 +901,16 @@ window.CURRICULUM = {
             '동사에 -ing를 붙여 현재 진행을 표현할 수 있어요.'
           ],
           concepts: [
-            'What are you doing? = {{지금 무엇을 하는지}} 묻는 말이에요. / I\'m drawing a picture. = 그림을 그리고 있어.',
-            '현재 진행은 be동사(am/is/are) + {{동사-ing}}로 나타내요. I\'m reading a book.',
-            '대부분의 동사는 그대로 -ing를 붙여요: read → reading, play → playing, draw → drawing',
-            'e로 끝나는 동사는 e를 빼고 -ing를 붙여요: make → {{making}}, write → writing',
-            '짧은 모음과 자음으로 끝나는 동사는 자음을 한 번 더 쓰고 -ing를 붙여요: run → running, swim → swimming',
-            'he, she, it에는 is를 써요. He is singing. = 그는 노래하고 있어.',
-            'Are you drawing? = 그리고 있니? / Yes, I am. / No, I\'m not.',
-            '지금 하고 있는 일을 물을 때는 ‘지금’의 뜻이 담긴 {{현재 진행}} 모양을 써요.',
-            'What is he doing? = 그는 뭐 하고 있니?처럼 주어에 따라 be동사가 달라져요.',
-            '지금 하고 있지 않다는 뜻은 be동사 뒤에 not을 넣어요. I\'m not sleeping. = 자고 있지 않아.'
+            '{{What are you doing?}} = 지금 무엇을 하는지 묻는 말이에요. / I\'m drawing a picture. = 그림을 그리고 있어.',
+            '현재 진행은 be동사(am/is/are) + {{-ing}}로 나타내요. {{I\'m reading a book.}} = 나는 책을 읽고 있어.',
+            '대부분의 동사는 그대로 -ing를 붙여요: read → {{reading}}, play → {{playing}}, draw → {{drawing}}',
+            'e로 끝나는 동사는 e를 빼고 -ing를 붙여요: make → {{making}}, write → {{writing}}',
+            '짧은 모음과 자음으로 끝나는 동사는 자음을 한 번 더 쓰고 -ing를 붙여요: run → {{running}}, swim → {{swimming}}',
+            'he, she, it에는 {{is}}를 써요. {{He is singing.}} = 그는 노래하고 있어.',
+            '{{Are you drawing?}} = 그리고 있니? / {{Yes, I am.}} / {{No, I\'m not.}}',
+            '지금 하고 있는 일을 물을 때는 {{be동사 + -ing}} 모양을 써요. 예: What are you doing?',
+            '{{What is he doing?}} = 그는 뭐 하고 있니?처럼 주어에 따라 be동사가 달라져요.',
+            '지금 하고 있지 않다는 뜻은 be동사 뒤에 {{not}}을 넣어요. {{I\'m not sleeping.}} = 자고 있지 않아.'
           ],
           terms: [
             { t: 'What are you doing?', d: '뭐 하고 있니?' },
@@ -930,15 +930,15 @@ window.CURRICULUM = {
             '장래 희망을 말할 수 있어요.'
           ],
           concepts: [
-            'What do you do? = {{무슨 일}}을 하니? (직업을 묻는 말)',
-            'I\'m a student. = 나는 학생이야. / He is a doctor. = 그는 의사야.처럼 직업 앞에 a나 an을 붙여요.',
+            '{{What do you do?}} = 무슨 일을 하니? (직업을 묻는 말)',
+            '{{I\'m a student.}} = 나는 학생이야. / {{He is a doctor.}} = 그는 의사야.처럼 직업 앞에 a나 an을 붙여요.',
             '모음 소리로 시작하는 직업 앞에는 {{an}}을 써요: an artist, an engineer, an actor',
-            'What does he do? = 그는 무슨 일을 하니?처럼 he, she에는 {{does}}를 써요.',
-            'I want to be a pilot. = 나는 조종사가 되고 싶어.처럼 꿈을 말해요.',
-            '직업 이름: teacher, doctor, cook, singer, artist, scientist, police officer, soccer player',
+            '그는 무슨 일을 하니? = {{What does he do?}}처럼 he, she에는 {{does}}를 써요.',
+            '{{I want to be a pilot.}} = 나는 조종사가 되고 싶어.처럼 꿈을 말해요.',
+            '직업 이름: {{teacher, doctor, cook, singer, artist, scientist, police officer, soccer player}}',
             '{{What is your job?}}도 What do you do?와 같은 뜻으로 쓸 수 있어요.',
-            '꿈을 물을 때는 What do you want to be? = 너는 무엇이 되고 싶니?라고 해요.',
-            'a와 an은 ‘하나의’라는 뜻으로 셀 수 있는 직업 하나 앞에 붙고, 복수일 때는 붙이지 않아요: They are teachers.'
+            '꿈을 물을 때는 {{What do you want to be?}} = 너는 무엇이 되고 싶니?라고 해요.',
+            'a와 an은 ‘하나의’라는 뜻으로 셀 수 있는 직업 하나 앞에 붙고, 복수일 때는 붙이지 않아요: {{They are teachers.}}'
           ],
           terms: [
             { t: 'What do you do?', d: '무슨 일을 하니?' },

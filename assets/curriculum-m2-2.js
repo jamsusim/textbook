@@ -328,14 +328,14 @@
             { code: '9영02-05', text: '친숙한 주제에 관해 일이나 사건의 논리적 관계를 설명한다.' }
           ],
           concepts: [
-            '교통수단을 물을 때는 “How can I get to ~?”라고 하고, “Take the subway.”처럼 답해요.',
-            '소요 시간을 물을 때는 “How long does it take to ~?”라고 하고, “It takes about 20 minutes.”로 답해요.',
-            '{{목적격 관계대명사}} which·who·that은 앞의 명사를 꾸미며, 관계대명사절에서 목적어 역할을 해요.',
-            '목적격 관계대명사 뒤에는 ‘주어 + 동사’가 와요. 예: the painting (which) I saw',
-            '목적격 관계대명사는 문장에서 생략할 수 있어요.',
-            '{{used to + 동사원형}}은 ‘~하곤 했다’는 과거의 습관이나 지금과 다른 과거 상태를 나타내요.',
-            '본문 Street Art in London은 런던의 거리 예술(벽화·그래피티)과 도시의 변화를 소개하는 글이에요.',
-            '글에서 인용한 사람의 말이나 예시는 글의 중심 내용을 뒷받침하는 역할을 해요.'
+            '교통수단을 물을 때는 “{{How can I get to ~?}}”라고 하고, “{{Take the subway.}}”처럼 답해요.',
+            '소요 시간을 물을 때는 “{{How long does it take to ~?}}”라고 하고, “{{It takes about 20 minutes.}}”로 답해요.',
+            '목적격 관계대명사 {{which}}·{{who}}·{{that}}은 앞의 명사를 꾸미며, 관계대명사절에서 목적어 역할을 해요.',
+            '목적격 관계대명사 뒤에는 ‘주어 + 동사’가 와요. 예: {{the painting (which) I saw}}',
+            '목적격 관계대명사는 문장에서 생략할 수 있어요. 예: {{the painting I saw}}',
+            '{{used to + 동사원형}}은 ‘~하곤 했다’는 과거의 습관이나 지금과 다른 과거 상태를 나타내요. 예: {{I used to live in Busan.}}',
+            '본문 {{Street Art in London}}은 런던의 거리 예술(벽화·그래피티)과 도시의 변화를 소개하는 글이에요.',
+            '글에서 인용한 사람의 말({{quotation}})이나 예시는 글의 중심 내용을 뒷받침하는 역할을 해요.'
           ],
           terms: [
             { t: '교통수단 묻기', d: 'How can I get to ~? / You can take the bus.' },
@@ -369,14 +369,14 @@
             { code: '9영02-05', text: '친숙한 주제에 관해 일이나 사건의 논리적 관계를 설명한다.' }
           ],
           concepts: [
-            '종류를 물을 때는 “What kind of ~ do you like?”라고 하고, 추천을 요청할 때는 “Can you recommend ~?”라고 해요.',
-            '추천에 답할 때는 “I recommend ~”, “You should try ~.”라고 말해요.',
-            '{{지각동사}} see, hear, watch, feel 등은 ‘지각동사 + 목적어 + 동사원형/(-ing)’으로 쓰여요.',
-            '지각동사 뒤 동사원형은 동작의 처음부터 끝까지 전체를, -ing는 동작이 진행 중인 것을 나타내요.',
-            '{{so ~ that ...}}은 ‘너무 ~해서 ...하다’의 뜻이에요. 예: He was so kind that everyone loved him.',
-            'so 뒤에는 형용사·부사가 오고, that 뒤에는 결과를 나타내는 절이 와요.',
-            '본문 Dr. Schofield, a Foreigner Who Loved Korea는 한국을 사랑하며 살아간 외국인 스코필드 박사의 삶과 업적을 다루는 글이에요.',
-            '인물의 업적을 설명할 때는 “who”를 활용한 관계대명사절로 인물을 소개하면 좋아요.'
+            '종류를 물을 때는 “{{What kind of ~ do you like?}}”라고 하고, 추천을 요청할 때는 “{{Can you recommend ~?}}”라고 해요.',
+            '추천에 답할 때는 “{{I recommend ~}}”, “{{You should try ~.}}”라고 말해요.',
+            '지각동사 {{see}}, {{hear}}, {{watch}}, {{feel}} 등은 ‘{{지각동사 + 목적어 + 동사원형/(-ing)}}’으로 쓰여요.',
+            '지각동사 뒤 동사원형은 동작의 처음부터 끝까지 전체를, {{-ing}}는 동작이 진행 중인 것을 나타내요. 예: {{I saw him cross the street.}} / {{I saw him crossing the street.}}',
+            '{{so ~ that ...}}은 ‘너무 ~해서 ...하다’의 뜻이에요. 예: {{He was so kind that everyone loved him.}}',
+            '{{so}} 뒤에는 형용사·부사가 오고, {{that}} 뒤에는 결과를 나타내는 절이 와요.',
+            '본문 {{Dr. Schofield, a Foreigner Who Loved Korea}}는 한국을 사랑하며 살아간 외국인 스코필드 박사의 삶과 업적을 다루는 글이에요.',
+            '인물의 업적을 설명할 때는 “{{who}}”를 활용한 관계대명사절로 인물을 소개하면 좋아요. 예: {{a foreigner who loved Korea}}'
           ],
           terms: [
             { t: '종류 묻기', d: 'What kind of ~ do you like? (~의 어떤 종류를 좋아하니?)' },
@@ -410,14 +410,14 @@
             { code: '9영02-08', text: '간단한 일기, 편지, 이메일 등의 글을 쓴다.' }
           ],
           concepts: [
-            '선호를 물을 때는 “Which do you prefer, A or B?”라고 하고, “I prefer A to B.”로 답해요.',
-            '이유를 물을 때는 “Why do you like ~?”이라고 하고, “Because ~”으로 이유를 말해요.',
-            '가주어 it 구문: “It is + 형용사 + to부정사”로 ‘~하는 것은 ...하다’를 나타내요. 예: It is fun to make songpyeon.',
+            '선호를 물을 때는 “{{Which do you prefer, A or B?}}”라고 하고, “{{I prefer A to B.}}”로 답해요.',
+            '이유를 물을 때는 “{{Why do you like ~?}}”이라고 하고, “{{Because ~}}”으로 이유를 말해요.',
+            '가주어 it 구문: “{{It is + 형용사 + to부정사}}”로 ‘~하는 것은 ...하다’를 나타내요. 예: {{It is fun to make songpyeon.}}',
             '진주어인 to부정사는 문장 끝에 두고, 가주어 {{it}}을 문장 앞에 놓아요.',
-            '{{call A B}}는 ‘A를 B라고 부르다’의 뜻이에요. 예: People call it Chuseok.',
-            'call A B에서 A와 B는 ‘목적어 + 목적격 보어’ 관계로, A = B의 의미예요.',
-            '본문 Seasonal Festivals Around the World는 세계의 계절 축제를 소개하는 글이에요.',
-            '축제를 소개할 때는 “어느 계절에, 어디서, 무엇을 하는지”를 차례로 설명하고, “take place( = be held)”로 장소·시기를 표현해요.'
+            '{{call A B}}는 ‘A를 B라고 부르다’의 뜻이에요. 예: {{People call it Chuseok.}}',
+            '{{call A B}}에서 A와 B는 ‘목적어 + 목적격 보어’ 관계로, A = B의 의미예요.',
+            '본문 {{Seasonal Festivals Around the World}}는 세계의 계절 축제를 소개하는 글이에요.',
+            '축제를 소개할 때는 “어느 계절에, 어디서, 무엇을 하는지”를 차례로 설명하고, “{{take place}}( = {{be held}})”로 장소·시기를 표현해요.'
           ],
           terms: [
             { t: '선호 묻기', d: 'Which do you prefer, A or B? / I prefer A to B.' },
@@ -451,14 +451,14 @@
             { code: '9영02-05', text: '친숙한 주제에 관해 일이나 사건의 논리적 관계를 설명한다.' }
           ],
           concepts: [
-            '{{현재완료}}는 “have/has + 과거분사”로, 과거의 일이 현재와 이어짐을 나타내요.',
-            '현재완료는 경험(~해 본 적이 있다), 완료(~해 버렸다), 계속(~해 오고 있다)의 뜻으로 쓰여요.',
-            '현재완료는 yesterday, ago처럼 분명한 과거 시점을 나타내는 말과 함께 쓰지 않아요.',
-            '현재완료는 “Have you ever tried ~?”처럼 경험을 묻는 질문에 자주 쓰여요.',
-            '“-thing + 형용사” 구문: something, anything 같은 말은 형용사가 뒤에서 꾸며요. 예: something unthinkable',
-            '-thing으로 끝나는 말을 꾸미는 형용사는 명사 앞이 아니라 {{뒤}}에 와요.',
-            '본문 A Butterfly That Changed the Future는 나비의 작은 날갯짓이 미래를 바꾼다는 이야기를 다루며, 작은 변화의 중요성을 보여 줘요.',
-            '동명사 주어(Burning them)는 {{단수}}로 받고, take place는 be held로 바꿔 쓸 수 있어요.'
+            '현재완료는 “{{have/has + 과거분사}}”로, 과거의 일이 현재와 이어짐을 나타내요.',
+            '현재완료는 경험(~해 본 적이 있다), 완료(~해 버렸다), 계속(~해 오고 있다)의 뜻으로 쓰여요. 예: {{I have lost my watch.}}',
+            '현재완료는 {{yesterday}}, {{ago}}처럼 분명한 과거 시점을 나타내는 말과 함께 쓰지 않아요.',
+            '현재완료는 “{{Have you ever tried ~?}}”처럼 경험을 묻는 질문에 자주 쓰여요.',
+            '“{{-thing + 형용사}}” 구문: {{something}}, {{anything}} 같은 말은 형용사가 뒤에서 꾸며요. 예: {{something unthinkable}}',
+            '-thing으로 끝나는 말을 꾸미는 형용사는 명사 앞이 아니라 뒤에 와요. 예: {{something unthinkable}}',
+            '본문 {{A Butterfly That Changed the Future}}는 나비의 작은 날갯짓이 미래를 바꾼다는 이야기를 다루며, 작은 변화의 중요성을 보여 줘요.',
+            '동명사 주어({{Burning them}})는 단수로 받고, {{take place}}는 {{be held}}로 바꿔 쓸 수 있어요.'
           ],
           terms: [
             { t: '현재완료', d: 'have/has + 과거분사. 경험·완료·계속을 나타냄' },

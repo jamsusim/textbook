@@ -331,14 +331,14 @@
             { code: '9영02-06', text: '친숙한 주제에 관해 자신의 의견을 주장한다.' }
           ],
           concepts: [
-            '희망을 표현할 때는 “I hope to ~”, “I want to ~”를 쓰고, 안심시킬 때는 “Don’t worry.”, “You’ll be fine.”이라고 해요.',
-            'to부정사의 {{형용사적 용법}}은 명사 뒤에서 ‘~할, ~하는’의 뜻으로 명사를 꾸며요. 예: something to eat, a book to read',
-            'to부정사가 명사를 꾸밀 때는 “to + 동사원형”이 명사 뒤에 와요.',
-            '{{make + 목적어 + 형용사}}는 ‘목적어를 ~하게 만들다’의 뜻이에요. 예: The news made me happy.',
-            'make 뒤에 목적어와 함께 동사원형이 오면 ‘~하게 하다’의 사역의 뜻이 돼요. 예: make me laugh',
-            '본문 Live Freely and Happily Ever After!는 미래의 삶과 기술 변화를 상상하며 희망을 전하는 글을 읽는 내용이에요.',
-            '미래를 나타낼 때는 will, be going to, “I hope to ~”를 쓸 수 있어요.',
-            '글의 내용을 요약할 때는 중심 내용을 잡고, 세부 내용은 보충 설명으로 붙여요.'
+            '희망을 표현할 때는 “{{I hope to ~}}”, “{{I want to ~}}”를 쓰고, 안심시킬 때는 “{{Don’t worry.}}”, “{{You’ll be fine.}}”이라고 해요.',
+            'to부정사의 형용사적 용법은 명사 뒤에서 ‘~할, ~하는’의 뜻으로 명사를 꾸며요. 예: {{something to eat}}, {{a book to read}}',
+            'to부정사가 명사를 꾸밀 때는 “{{to + 동사원형}}”이 명사 뒤에 와요.',
+            '{{make + 목적어 + 형용사}}는 ‘목적어를 ~하게 만들다’의 뜻이에요. 예: {{The news made me happy.}}',
+            'make 뒤에 목적어와 함께 동사원형이 오면 ‘~하게 하다’의 사역의 뜻이 돼요. 예: {{make me laugh}}',
+            '본문 {{Live Freely and Happily Ever After!}}는 미래의 삶과 기술 변화를 상상하며 희망을 전하는 글을 읽는 내용이에요.',
+            '미래를 나타낼 때는 {{will}}, {{be going to}}, “{{I hope to ~}}”를 쓸 수 있어요.',
+            '글의 내용을 요약할 때는 중심 내용({{main idea}})을 잡고, 세부 내용은 보충 설명으로 붙여요.'
           ],
           terms: [
             { t: '희망 표현', d: 'I hope to + 동사원형 / I want to + 동사원형' },
@@ -372,14 +372,14 @@
             { code: '9영02-08', text: '간단한 일기, 편지, 이메일 등의 글을 쓴다.' }
           ],
           concepts: [
-            '상대의 말을 잘 못 들었을 때는 “Pardon me?”, “What did you say?”라고 {{되물어요}}.',
-            '철자를 물을 때는 “How do you spell it?”이라고 하고, 답할 때는 알파벳을 하나씩 말해요.',
-            '{{간접의문문}}은 의문문이 다른 문장 안에 들어가 ‘의문사 + 주어 + 동사’ 순서가 되는 문장이에요. 예: Do you know where he lives?',
-            '간접의문문에서는 의문사 뒤에 주어와 동사가 오고, 의문문을 만들 때 do/does/did를 쓰지 않아요.',
-            '“want + 목적어 + to부정사”는 ‘목적어가 ~하기를 원하다’의 뜻이에요. 예: I want you to read this.',
-            '“tell + 목적어 + to부정사”는 ‘~에게 ~하라고 말하다’, “ask + 목적어 + to부정사”는 ‘~에게 ~해 달라고 부탁하다’예요.',
-            '본문 Text Better, Communicate Better!는 글을 쓰거나 말할 때 상대를 배려하는 소통 방법을 다루는 글이에요.',
-            '소통에서 중요한 것은 짧게라도 명확하게 전하고, 상대의 감정을 생각하는 표현을 쓰는 거예요.'
+            '상대의 말을 잘 못 들었을 때는 “{{Pardon me?}}”, “{{What did you say?}}”라고 되물어요.',
+            '철자를 물을 때는 “{{How do you spell it?}}”이라고 하고, 답할 때는 알파벳을 하나씩 말해요.',
+            '간접의문문은 의문문이 다른 문장 안에 들어가 ‘의문사 + 주어 + 동사’ 순서가 되는 문장이에요. 예: {{Do you know where he lives?}}',
+            '간접의문문에서는 의문사 뒤에 주어와 동사가 오고, 의문문을 만들 때 {{do/does/did}}를 쓰지 않아요.',
+            '“{{want + 목적어 + to부정사}}”는 ‘목적어가 ~하기를 원하다’의 뜻이에요. 예: {{I want you to read this.}}',
+            '“{{tell + 목적어 + to부정사}}”는 ‘~에게 ~하라고 말하다’, “{{ask + 목적어 + to부정사}}”는 ‘~에게 ~해 달라고 부탁하다’예요.',
+            '본문 {{Text Better, Communicate Better!}}는 글을 쓰거나 말할 때 상대를 배려하는 소통 방법을 다루는 글이에요.',
+            '소통에서 중요한 것은 짧게라도 명확하게 전하고, 상대의 감정을 생각하는 표현을 쓰는 거예요. 예: {{I’m sorry to hear that.}}'
           ],
           terms: [
             { t: '되묻기', d: 'Pardon me? / What did you say? (다시 말해 줄래?)' },
@@ -413,14 +413,14 @@
             { code: '9영02-11', text: '상대방을 배려하는 태도로 말하거나 쓴다.' }
           ],
           concepts: [
-            '확신 여부를 물을 때는 “Are you sure ~?”라고 하고, “I’m sure ~.”, “I’m not sure ~.”로 답해요.',
-            '정보를 물을 때는 “Could you tell me ~?”, “I’d like to know ~.” 같은 공손한 표현을 써요.',
-            '{{수동태}}는 ‘주어 + be동사 + {{과거분사}}(+ by 행위자)’로, 주어가 행동을 당하는 것을 나타내요. 예: The machine was invented by him.',
-            '수동태의 시제는 be동사의 시제로 나타내고, 부정문은 be동사 뒤에 not을 붙여요.',
-            '의문문 수동태는 be동사를 주어 앞으로 보내요. 예: Was it made in Korea?',
-            '“have to + 동사원형”은 ‘~해야 한다’는 {{의무}}를, “don’t have to”는 ‘~할 필요가 없다’는 뜻이에요.',
-            '본문 Necessity Is the Mother of Invention은 ‘필요는 발명의 어머니’라는 뜻으로, 생활의 불편을 해결하려는 발명 이야기를 다뤄요.',
-            '인과 관계를 파악하며 읽을 때는 because, so, when 같은 연결어에 주목해요.'
+            '확신 여부를 물을 때는 “{{Are you sure ~?}}”라고 하고, “{{I’m sure ~.}}”, “{{I’m not sure ~.}}”로 답해요.',
+            '정보를 물을 때는 “{{Could you tell me ~?}}”, “{{I’d like to know ~.}}” 같은 공손한 표현을 써요.',
+            '수동태는 ‘{{주어 + be동사 + 과거분사}}(+ by 행위자)’로, 주어가 행동을 당하는 것을 나타내요. 예: {{The machine was invented by him.}}',
+            '수동태의 시제는 be동사의 시제로 나타내고, 부정문은 be동사 뒤에 {{not}}을 붙여요. 예: {{It was not made in Korea.}}',
+            '의문문 수동태는 be동사를 주어 앞으로 보내요. 예: {{Was it made in Korea?}}',
+            '“{{have to + 동사원형}}”은 ‘~해야 한다’는 의무를, “{{don’t have to}}”는 ‘~할 필요가 없다’는 뜻이에요.',
+            '본문 {{Necessity Is the Mother of Invention}}은 ‘필요는 발명의 어머니’라는 뜻으로, 생활의 불편을 해결하려는 발명 이야기를 다뤄요.',
+            '인과 관계를 파악하며 읽을 때는 {{because}}, {{so}}, {{when}} 같은 연결어에 주목해요.'
           ],
           terms: [
             { t: '확신 여부 묻기', d: 'Are you sure ~? / I’m sure ~. / I’m not sure ~.' },
@@ -454,15 +454,15 @@
             { code: '9영02-10', text: '적절한 전략을 활용하여 상황이나 목적에 맞게 말하거나 쓴다.' }
           ],
           concepts: [
-            '물건을 살 때는 “How much is it?”, “Can I try it on?” 같은 표현을 쓰고, “I’ll take it.”으로 사겠다고 말해요.',
-            '{{주격 관계대명사}} who·which·that은 앞의 명사(선행사)를 꾸며 주는 절을 이끌어요. 예: the boy who likes music',
-            '선행사가 사람이면 who, 사물이면 which, 사람·사물 모두에는 that을 써요.',
-            '주격 관계대명사 뒤에는 {{동사}}가 바로 와요. (관계대명사는 주어 역할을 하므로)'
+            '물건을 살 때는 “{{How much is it?}}”, “{{Can I try it on?}}” 같은 표현을 쓰고, “{{I’ll take it.}}”으로 사겠다고 말해요.',
+            '주격 관계대명사 {{who}}·{{which}}·{{that}}은 앞의 명사(선행사)를 꾸며 주는 절을 이끌어요. 예: {{the boy who likes music}}',
+            '선행사가 사람이면 {{who}}, 사물이면 {{which}}, 사람·사물 모두에는 {{that}}을 써요.',
+            '주격 관계대명사 뒤에는 동사가 바로 와요. 예: {{the boy who likes music}}에서 {{likes}}가 바로 와요.'
 ,
-            '접속사 {{if}}는 ‘만약 ~라면’이라는 조건을 나타내요. “If you buy this, you will save money.”',
-            'if절에는 현재 시제를 쓰고, 주절에는 미래 시제(will)를 쓰는 것이 보통이에요.',
-            '본문 Be a Smart Shopper는 현명한 소비자가 되는 방법(가격 비교, 계획 세우기 등)을 알려 주는 글이에요.',
-            '글에서 조언을 찾을 때는 “should”, “don’t”, “make sure to” 같은 표현에 주목해요.'
+            '접속사 {{if}}는 ‘만약 ~라면’이라는 조건을 나타내요. “{{If you buy this, you will save money.}}”',
+            'if절에는 현재 시제를 쓰고, 주절에는 미래 시제({{will}})를 쓰는 것이 보통이에요. 예: {{If you buy this, you will save money.}}',
+            '본문 {{Be a Smart Shopper}}는 현명한 소비자가 되는 방법(가격 비교, 계획 세우기 등)을 알려 주는 글이에요.',
+            '글에서 조언을 찾을 때는 “{{should}}”, “{{don’t}}”, “{{make sure to}}” 같은 표현에 주목해요.'
           ],
           terms: [
             { t: '물건 사기 표현', d: 'How much is it? / Can I try it on? / I’ll take it.' },

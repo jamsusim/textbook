@@ -772,16 +772,16 @@
             '학교 시설의 위치를 묻고 답하는 표현을 사용할 수 있어요.'
           ],
           concepts: [
-            'What grade are you in? = {{몇 학년이니}}? / I’m in the sixth grade. = 나는 6학년이야.',
-            'Which class are you in? = 어느 반이니? / I’m in Class 2. = 나는 2반이야.',
-            '학년을 말할 때는 in the + 서수 + grade를 써요. in the sixth grade (6학년).',
-            'Where is the gym? = 체육관이 {{어디에 있니}}? / It’s on the first floor. = 1층에 있어.',
-            '층을 말할 때는 on the + 서수 + floor를 써요. on the second floor (2층).',
-            '서수: first(첫 번째), second(두 번째), third(세 번째), fourth(네 번째), fifth(다섯 번째).',
-            'This is my classroom. = 이것은 내 교실이야. / That is the library. = 저것은 도서관이야.',
-            'Where is ~? 하고 물으면 It’s + 장소로 답해요. It’s next to the music room.',
-            'Nice to see you again. = 다시 만나서 반가워. / Welcome to my school. = 우리 학교에 온 걸 환영해.',
-            '학교 시설: classroom(교실), gym(체육관), library(도서관), science room(과학실), music room(음악실).'
+            '{{What grade are you in?}} = 몇 학년이니? / {{I’m in the sixth grade.}} = 나는 6학년이야.',
+            '{{Which class are you in?}} = 어느 반이니? / {{I’m in Class 2.}} = 나는 2반이야.',
+            '학년을 말할 때는 {{in the + 서수 + grade}}를 써요. {{in the sixth grade}} (6학년).',
+            '{{Where is the gym?}} = 체육관이 어디에 있니? / {{It’s on the first floor.}} = 1층에 있어.',
+            '층을 말할 때는 {{on the + 서수 + floor}}를 써요. {{on the second floor}} (2층).',
+            '서수: {{first}}(첫 번째), {{second}}(두 번째), {{third}}(세 번째), {{fourth}}(네 번째), {{fifth}}(다섯 번째).',
+            '{{This is my classroom.}} = 이것은 내 교실이야. / {{That is the library.}} = 저것은 도서관이야.',
+            '{{Where is ~?}} 하고 물으면 {{It’s + 장소}}로 답해요. {{It’s next to the music room.}}',
+            '{{Nice to see you again.}} = 다시 만나서 반가워. / {{Welcome to my school.}} = 우리 학교에 온 걸 환영해.',
+            '학교 시설: {{classroom}}(교실), {{gym}}(체육관), {{library}}(도서관), {{science room}}(과학실), {{music room}}(음악실).'
           ],
           terms: [
             { t: 'grade', d: '학년' },
@@ -802,16 +802,16 @@
             '아픈 친구에게 조언하는 말을 할 수 있어요.'
           ],
           concepts: [
-            "I have a cold. = 나는 {{감기에 걸렸어}}. / I have a headache. = 나는 머리가 아파.",
-            "What’s wrong? = {{어디가 아프니}}? / I have a fever. = 열이 나.",
-            "증상 말하기: I have a cold / a fever / a cough / a headache / a stomachache.",
-            "My arm hurts. = 내 팔이 아파. / My leg hurts. = 내 다리가 아파.",
-            "You should see a doctor. = {{병원에 가 봐}}. / You should take some medicine. = 약을 먹어 봐.",
-            "You should ~ = ~하는 게 좋겠어. 뒤에는 동사원형이 와요. You should rest. = 쉬는 게 좋겠어.",
-            "Get some rest. = 좀 쉬어. / Drink some warm water. = 따뜻한 물을 마셔.",
-            "I’m sorry to hear that. = 그거 안됐다. / I hope you feel better soon. = 빨리 나아.",
-            "I think my arm is broken. = 내 팔이 부러진 것 같아. / I think ~ = ~인 것 같아.",
-            "아픈 사람을 볼 때는 증상을 물어보고, 알맞은 조언을 해 주어요."
+            '{{I have a cold.}} = 나는 감기에 걸렸어. / {{I have a headache.}} = 나는 머리가 아파.',
+            '{{What’s wrong?}} = 어디가 아프니? / {{I have a fever.}} = 열이 나.',
+            '증상 말하기: {{I have a cold}} / {{a fever}} / a cough / a headache / a stomachache.',
+            '{{My arm hurts.}} = 내 팔이 아파. / {{My leg hurts.}} = 내 다리가 아파.',
+            '{{You should see a doctor.}} = 병원에 가 봐. / {{You should take some medicine.}} = 약을 먹어 봐.',
+            '{{You should ~}} = ~하는 게 좋겠어. 뒤에는 동사원형이 와요. {{You should rest.}} = 쉬는 게 좋겠어.',
+            '{{Get some rest.}} = 좀 쉬어. / {{Drink some warm water.}} = 따뜻한 물을 마셔.',
+            '{{I’m sorry to hear that.}} = 그거 안됐다. / {{I hope you feel better soon.}} = 빨리 나아.',
+            '{{I think my arm is broken.}} = 내 팔이 부러진 것 같아. / {{I think ~}} = ~인 것 같아.',
+            '아픈 사람을 볼 때는 {{What’s wrong?}}으로 증상을 물어보고, {{You should ~}}로 알맞은 조언을 해 주어요.'
           ],
           terms: [
             { t: 'cold', d: '감기' },
@@ -833,16 +833,16 @@
             '날짜를 나타내는 표현과 기대하는 마음을 말할 수 있어요.'
           ],
           concepts: [
-            "When is your birthday? = {{네 생일은 언제니}}? / It’s on March 5th. = 3월 5일이야.",
-            "날짜를 말할 때는 on + 월 + 날짜(서수)를 써요. on May 1st, on December 16th.",
-            "월 이름: January, February, March, April, May, June, July, August, September, October, November, December.",
-            "날짜는 서수로 읽어요. 1st(first), 2nd(second), 3rd(third), 10th(tenth), 20th(twentieth).",
-            "When is the field trip? = 현장 학습은 {{언제}}야? / It’s on April 15th.",
-            "I can’t wait! = {{정말 기대돼}}! / Happy birthday! = 생일 축하해!",
-            "When is Thanksgiving Day? = 추수감사절은 언제야? / It’s on the fourth Thursday of November.",
-            "생일을 말할 때는 on을 꼭 써요. It’s on June 3rd. (O) It’s June 3rd. (X)",
-            "생일 축하 인사: Happy birthday! / Here’s a present for you. = 선물이야.",
-            "행사 날짜를 말할 때도 on + 날짜로 나타내요."
+            '{{When is your birthday?}} = 네 생일은 언제니? / {{It’s on March 5th.}} = 3월 5일이야.',
+            '날짜를 말할 때는 {{on + 월 + 날짜(서수)}}를 써요. {{on May 1st}}, {{on December 16th}}.',
+            '월 이름: {{January}}, {{February}}, March, April, May, June, July, August, September, October, November, December.',
+            '날짜는 서수로 읽어요. 1st({{first}}), 2nd({{second}}), 3rd({{third}}), 10th(tenth), 20th(twentieth).',
+            '{{When is the field trip?}} = 현장 학습은 언제야? / {{It’s on April 15th.}}',
+            '{{I can’t wait!}} = 정말 기대돼! / {{Happy birthday!}} = 생일 축하해!',
+            '{{When is Thanksgiving Day?}} = 추수감사절은 언제야? / {{It’s on the fourth Thursday of November.}}',
+            '생일을 말할 때는 on을 꼭 써요. {{It’s on June 3rd.}} (O) {{It’s June 3rd.}} (X)',
+            '생일 축하 인사: {{Happy birthday!}} / {{Here’s a present for you.}} = 선물이야.',
+            '행사 날짜를 말할 때도 {{on + 날짜}}로 나타내요. 예: {{It’s on April 15th.}}'
           ],
           terms: [
             { t: 'birthday', d: '생일' },
@@ -863,16 +863,16 @@
             '사람의 옷차림을 나타내는 말을 할 수 있어요.'
           ],
           concepts: [
-            "What does she look like? = 그녀는 {{어떻게 생겼니}}? / She has short curly hair. = 짧은 곱슬머리였어.",
-            "She has long straight hair. = 그녀는 긴 생머리였어. / He has short hair. = 그는 짧은 머리였어.",
-            "He is tall. = 그는 키가 커. / She is thin. = 그녀는 날씬해. / He looks thin. = 그는 말라 보여.",
-            "He is wearing a pink blouse. = 그는 분홍 블라우스를 입고 있어.",
-            "She is wearing glasses. = 그녀는 안경을 쓰고 있어. / He is wearing a cap. = 그는 모자를 쓰고 있어.",
-            "He/She has + 머리·눈·얼굴 모양 → He has big eyes. She has curly hair.",
-            "He/She is wearing + 옷·안경·모자 → She is wearing a blue jacket.",
-            "He is taller than me. = 그는 나보다 키가 커.",
-            "I look like my mom. = 나는 엄마를 닮았어. / He looks like his father. = 그는 아빠를 닮았어.",
-            "외모를 말할 때는 has(가지고 있다), is wearing(입고 있다)를 구분해 써요."
+            '{{What does she look like?}} = 그녀는 어떻게 생겼니? / {{She has short curly hair.}} = 짧은 곱슬머리야.',
+            '{{She has long straight hair.}} = 그녀는 긴 생머리야. / {{He has short hair.}} = 그는 짧은 머리야.',
+            '{{He is tall.}} = 그는 키가 커. / {{She is thin.}} = 그녀는 날씬해. / {{He looks thin.}} = 그는 말라 보여.',
+            '{{He is wearing a pink blouse.}} = 그는 분홍 블라우스를 입고 있어.',
+            '{{She is wearing glasses.}} = 그녀는 안경을 쓰고 있어. / {{He is wearing a cap.}} = 그는 모자를 쓰고 있어.',
+            '{{He/She has + 머리·눈·얼굴 모양}} → {{He has big eyes.}} {{She has curly hair.}}',
+            '{{He/She is wearing + 옷·안경·모자}} → {{She is wearing a blue jacket.}}',
+            '{{He is taller than me.}} = 그는 나보다 키가 커.',
+            '{{I look like my mom.}} = 나는 엄마를 닮았어. / {{He looks like his father.}} = 그는 아빠를 닮았어.',
+            '외모를 말할 때는 {{has}}(가지고 있다), {{is wearing}}(입고 있다)를 구분해 써요.'
           ],
           terms: [
             { t: 'look like', d: '~처럼 생기다, ~를 닮다' },
@@ -894,16 +894,16 @@
             'be going to를 사용하여 미래 계획을 말할 수 있어요.'
           ],
           concepts: [
-            "What are you going to do? = {{무엇을 할 거니}}? / I’m going to meet my friends. = 친구들을 만날 거야.",
-            "I’m going to + 동사원형 = 나는 ~할 거야. I’m going to read a book.",
-            "I’m going to go to the library. = 도서관에 갈 거야.",
-            "Do you have any plans for this weekend? = 이번 주말에 {{무슨 계획이 있니}}?",
-            "What are you going to do on Sunday? – I’m going to play soccer.",
-            "That’s a nice plan! = 좋은 계획이네! / Sounds great! = 좋아!",
-            "미래 계획을 나타낼 때는 be going to + 동사원형을 써요. am/are/is는 주어에 맞춰요.",
-            "I’m going to visit my grandparents. = 할머니댁에 갈 거야.",
-            "I’m going to watch a movie. = 영화를 볼 거야.",
-            "계획을 물을 때는 What are you going to do? 또는 What are you going to do this Saturday?처럼 해요."
+            '{{What are you going to do?}} = 무엇을 할 거니? / {{I’m going to meet my friends.}} = 친구들을 만날 거야.',
+            '{{I’m going to + 동사원형}} = 나는 ~할 거야. {{I’m going to read a book.}}',
+            '{{I’m going to go to the library.}} = 도서관에 갈 거야.',
+            '{{Do you have any plans for this weekend?}} = 이번 주말에 무슨 계획이 있니?',
+            '{{What are you going to do on Sunday?}} – {{I’m going to play soccer.}}',
+            '{{That’s a nice plan!}} = 좋은 계획이네! / {{Sounds great!}} = 좋아!',
+            '미래 계획을 나타낼 때는 {{be going to + 동사원형}}을 써요. am/are/is는 주어에 맞춰요.',
+            '{{I’m going to visit my grandparents.}} = 할머니댁에 갈 거야.',
+            '{{I’m going to watch a movie.}} = 영화를 볼 거야.',
+            '계획을 물을 때는 {{What are you going to do?}} 또는 {{What are you going to do this Saturday?}}처럼 해요.'
           ],
           terms: [
             { t: 'be going to', d: '~할 거야, ~할 예정이야' },
@@ -924,16 +924,16 @@
             '비교급을 사용하여 두 대상을 비교하는 말을 할 수 있어요.'
           ],
           concepts: [
-            "Which is bigger? = {{어느 것이 더 크니}}? / The elephant is bigger than the bear. = 코끼리가 곰보다 커.",
-            "비교급은 형용사나 부사에 -er를 붙이거나 앞에 more를 써요. big → bigger, tall → taller, fast → faster.",
-            "비교할 때는 A is + 비교급 + than + B. The train is faster than the bus.",
-            "He is taller than me. = 그는 나보다 키가 커. / She is shorter than him. = 그녀는 그보다 작아.",
-            "I think it’s more interesting. = 더 흥미롭다고 생각해. / That’s right. = 맞아. / I don’t think so. = 그렇게 생각하지 않아.",
-            "Trains are faster than buses. = 기차는 버스보다 빨라.",
-            "The elephant is bigger than the bear. = 코끼리는 곰보다 커.",
-            "Which is more expensive? = 어느 것이 더 비싸니? / Which is faster? = 어느 것이 더 빠르니?",
-            "more를 붙이는 말: interesting, expensive, beautiful, difficult.",
-            "두 대상을 비교할 때는 어느 쪽이 더 ~한지 분명히 말하고, 생각이 다르면 I don’t think so.라고 답해요."
+            '{{Which is bigger?}} = 어느 것이 더 크니? / {{The elephant is bigger than the bear.}} = 코끼리가 곰보다 커.',
+            '비교급은 형용사나 부사에 {{-er}}를 붙이거나 앞에 {{more}}를 써요. big → bigger, tall → taller, fast → faster.',
+            '비교할 때는 {{A is + 비교급 + than + B}}. {{The train is faster than the bus.}}',
+            '{{He is taller than me.}} = 그는 나보다 키가 커. / {{She is shorter than him.}} = 그녀는 그보다 작아.',
+            '{{I think it’s more interesting.}} = 더 흥미롭다고 생각해. / {{That’s right.}} = 맞아. / {{I don’t think so.}} = 그렇게 생각하지 않아.',
+            '{{Trains are faster than buses.}} = 기차는 버스보다 빨라.',
+            '{{The elephant is bigger than the bear.}} = 코끼리는 곰보다 커.',
+            '{{Which is more expensive?}} = 어느 것이 더 비싸니? / {{Which is faster?}} = 어느 것이 더 빠르니?',
+            'more를 붙이는 말: {{interesting}}, {{expensive}}, {{beautiful}}, {{difficult}}.',
+            '두 대상을 비교할 때는 어느 쪽이 더 ~한지 분명히 말하고, 생각이 다르면 {{I don’t think so.}}라고 답해요.'
           ],
           terms: [
             { t: 'which', d: '어느 것, 어느 쪽' },

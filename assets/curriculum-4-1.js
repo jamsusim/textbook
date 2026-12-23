@@ -770,16 +770,16 @@
             '인사를 나누고 친구를 소개하는 말을 할 수 있어요.'
           ],
           concepts: [
-            "What’s your name? = {{이름이 뭐니}}? / My name is Amy. = 내 이름은 에이미야.",
-            "이름을 답할 때는 My name is ~ 또는 I’m ~을 써요. I’m Amy. = 나는 에이미야.",
-            "Hello. / Hi. = 안녕. / Good morning. = 좋은 아침이야. / Good afternoon. = 좋은 오후야.",
-            "Nice to meet you. = {{만나서 반가워}}. / Nice to meet you, too. = 나도 만나서 반가워.",
-            "This is + 이름. = 이쪽은 ~이야. This is my friend, Amy. (내 친구 에이미야.)",
-            "How are you? = {{어떻게 지내}}? / I’m fine, thank you. = 잘 지내, 고마워.",
-            "작별 인사: Goodbye. / Bye. / See you. = 안녕, 또 만나.",
-            "영어 이름은 첫 글자를 {{대문자}}로 써요: Amy, Eric, Mina.",
-            "What’s = What is의 줄인 말이에요. I’m = I am의 줄인 말이에요.",
-            "친구를 소개할 때는 이름과 함께 This is ~라고 말하고, 소개받은 사람에게 인사해요."
+            '{{What’s your name?}} = 이름이 뭐니? / My name is Amy. = 내 이름은 에이미야.',
+            '이름을 답할 때는 {{My name is ~}} 또는 {{I’m ~}}을 써요. 예: 나는 에이미야. = I’m Amy.',
+            '{{Hello.}} / {{Hi.}} = 안녕. / {{Good morning.}} = 좋은 아침이야. / {{Good afternoon.}} = 좋은 오후야.',
+            '{{Nice to meet you.}} = 만나서 반가워. / {{Nice to meet you, too.}} = 나도 만나서 반가워.',
+            '{{This is + 이름.}} = 이쪽은 ~이야. {{This is my friend, Amy.}} (내 친구 에이미야.)',
+            '{{How are you?}} = 어떻게 지내? / {{I’m fine, thank you.}} = 잘 지내, 고마워.',
+            '작별 인사: {{Goodbye.}} / {{Bye.}} / {{See you.}} = 안녕, 또 만나.',
+            '영어 이름은 첫 글자를 대문자로 써요: {{Amy, Eric, Mina}}.',
+            '{{What’s}} = What is의 줄인 말이에요. {{I’m}} = I am의 줄인 말이에요.',
+            '친구를 소개할 때는 이름과 함께 {{This is ~}}라고 말하고, 소개받은 사람에게 인사해요.'
           ],
           terms: [
             { t: "What’s your name?", d: "이름이 뭐니?" },
@@ -800,16 +800,16 @@
             '자신이나 친구의 기분을 나타내는 말을 할 수 있어요.'
           ],
           concepts: [
-            "How are you? = {{기분이 어때}}? / I’m happy. = 나는 기뻐.",
-            "Are you tired? = {{피곤하니}}? / Yes, I am. / No, I’m not.",
-            "기분을 나타내는 말: happy(기쁜), sad(슬픈), tired(피곤한), angry(화난), hungry(배고픈), thirsty(목마른).",
-            "I’m happy. = 나는 기뻐. / I’m sad. = 나는 슬퍼. / I’m tired. = 나는 피곤해.",
-            "be 동사는 주어에 따라 am, are, is를 써요: I am / you are / he, she is.",
-            "‘~이니?’라고 물을 때는 be 동사를 문장 {{앞}}으로 보내요: You are happy. → Are you happy?",
-            "Yes로 답할 때는 Yes, I am. / No로 답할 때는 No, I’m not.이라고 해요.",
-            "Are you thirsty? = 목마르니? / Yes, I am. = 응, 그래.",
-            "친구의 기분을 볼 때는 표정과 말을 살펴보고, “Are you okay?” 하고 물어봐요.",
-            "기분을 말할 때는 I’m + 기분 낱말 순서로 말해요. I’m happy. (O) I happy am. (X)"
+            '{{How are you?}} = 기분이 어때? / {{I’m happy.}} = 나는 기뻐.',
+            '{{Are you tired?}} = 피곤하니? / {{Yes, I am.}} / {{No, I’m not.}}',
+            '기분을 나타내는 말: {{happy}}(기쁜), {{sad}}(슬픈), {{tired}}(피곤한), {{angry}}(화난), hungry(배고픈), thirsty(목마른).',
+            '{{I’m happy.}} = 나는 기뻐. / {{I’m sad.}} = 나는 슬퍼. / {{I’m tired.}} = 나는 피곤해.',
+            'be 동사는 주어에 따라 {{I am}} / {{you are}} / {{he, she is}}로 써요.',
+            '‘~이니?’라고 물을 때는 be 동사를 문장 앞으로 보내요: You are happy. → {{Are you happy?}}',
+            'Yes로 답할 때는 {{Yes, I am.}} / No로 답할 때는 {{No, I’m not.}}이라고 해요.',
+            '{{Are you thirsty?}} = 목마르니? / {{Yes, I am.}} = 응, 그래.',
+            '친구의 기분을 볼 때는 표정과 말을 살펴보고, “{{Are you okay?}}” 하고 물어봐요.',
+            '기분을 말할 때는 I’m + 기분 낱말 순서로 말해요. {{I’m happy.}} (O) {{I happy am.}} (X)'
           ],
           terms: [
             { t: 'happy', d: '기쁜, 행복한' },
@@ -831,16 +831,16 @@
             '명령하는 말과 주의를 주는 말을 상황에 맞게 사용할 수 있어요.'
           ],
           concepts: [
-            "Don’t sit here. = {{여기 앉지 마}}. / Sit here. = 여기 앉아.",
-            "하지 말라고 할 때는 Don’t + 동사원형을 써요. Don’t run. = 뛰지 마.",
-            "Don’t touch. = 만지지 마. / Don’t eat here. = 여기서 먹지 마. / Don’t push. = 밀지 마.",
-            "Don’t enter there. = {{저기 들어가지 마}}. / Don’t run. = 뛰지 마.",
-            "시키는 말은 동사원형으로 시작해요. Stand up. = 일어나. / Sit down. = 앉아.",
-            "Be careful. = {{조심해}}. / Be quiet. = 조용히 해.",
-            "here는 ‘여기’, there는 ‘거기·저기’라는 뜻이에요.",
-            "부탁하거나 정중하게 말할 때는 please를 붙여요. Sit here, please.",
-            "금지하는 말을 들었을 때는 Okay. / Sorry.라고 답하고 규칙을 지켜요.",
-            "명령문 앞에 Don’t를 붙이면 뜻이 {{반대}}가 돼요: Sit here. → Don’t sit here."
+            '{{Don’t sit here.}} = 여기 앉지 마. / {{Sit here.}} = 여기 앉아.',
+            '하지 말라고 할 때는 {{Don’t + 동사원형}}을 써요. Don’t run. = 뛰지 마.',
+            '{{Don’t touch.}} = 만지지 마. / {{Don’t eat here.}} = 여기서 먹지 마. / {{Don’t push.}} = 밀지 마.',
+            '{{Don’t enter there.}} = 저기 들어가지 마. / {{Don’t run.}} = 뛰지 마.',
+            '시키는 말은 동사원형으로 시작해요. {{Stand up.}} = 일어나. / {{Sit down.}} = 앉아.',
+            '{{Be careful.}} = 조심해. / {{Be quiet.}} = 조용히 해.',
+            '{{here}}는 ‘여기’, {{there}}는 ‘거기·저기’라는 뜻이에요.',
+            '부탁하거나 정중하게 말할 때는 {{please}}를 붙여요. {{Sit here, please.}}',
+            '금지하는 말을 들었을 때는 {{Okay.}} / {{Sorry.}}라고 답하고 규칙을 지켜요.',
+            '명령문 앞에 Don’t를 붙이면 뜻이 반대가 돼요: Sit here. → {{Don’t sit here.}}'
           ],
           terms: [
             { t: "Don’t ~", d: '~하지 마.' },
@@ -862,16 +862,16 @@
             '제안에 긍정하거나 거절하는 말을 할 수 있어요.'
           ],
           concepts: [
-            "Let’s play basketball. = {{농구하자}}. / Sounds good. = 좋아.",
-            "제안할 때는 Let’s + 동사원형을 써요. Let’s play soccer. = 축구하자.",
-            "운동 경기: soccer(축구), basketball(농구), baseball(야구), tennis(테니스), badminton(배드민턴).",
-            "play + 운동 이름 = 운동을 하다. play basketball = 농구를 하다.",
-            "제안에 좋다고 답할 때: Okay. / Sure. / Sounds good. / Sounds great.",
-            "제안을 거절할 때는 Sorry, I can’t. = {{미안하지만 안 돼}}.",
-            "거절의 말을 들으면 That’s too bad. = 안타깝다,라고 답해요.",
-            "Let’s = Let us의 줄인 말이에요.",
-            "Let’s 뒤에는 동사원형이 와요. Let’s play. (O) Let’s playing. (X)",
-            "친구에게 함께 하자고 말할 때는 먼저 상대방을 보며 밝게 말해요."
+            '{{Let’s play basketball.}} = 농구하자. / {{Sounds good.}} = 좋아.',
+            '제안할 때는 {{Let’s + 동사원형}}을 써요. Let’s play soccer. = 축구하자.',
+            '운동 경기: {{soccer}}(축구), {{basketball}}(농구), {{baseball}}(야구), tennis(테니스), badminton(배드민턴).',
+            '{{play + 운동 이름}} = 운동을 하다. {{play basketball}} = 농구를 하다.',
+            '제안에 좋다고 답할 때: {{Okay.}} / {{Sure.}} / {{Sounds good.}} / {{Sounds great.}}',
+            '제안을 거절할 때는 {{Sorry, I can’t.}} = 미안하지만 안 돼.',
+            '거절의 말을 들으면 {{That’s too bad.}} = 안타깝다,라고 답해요.',
+            '{{Let’s}} = Let us의 줄인 말이에요.',
+            'Let’s 뒤에는 동사원형이 와요. {{Let’s play.}} (O) {{Let’s playing.}} (X)',
+            '친구에게 함께 하자고 말할 때는 {{Let’s ~}}로 먼저 상대방을 보며 밝게 말해요.'
           ],
           terms: [
             { t: "Let’s ~", d: '~하자.' },
@@ -893,16 +893,16 @@
             '음식을 권하고 주문하는 말을 상황에 맞게 사용할 수 있어요.'
           ],
           concepts: [
-            "What do you want? = {{무엇을 원하니}}? / I want chicken. = 나는 치킨을 원해.",
-            "Do you want chicken? = 치킨을 원하니? / Yes, I do. / No, I don’t.",
-            "원하는 것을 말할 때는 I want + 명사를 써요. I want pizza. = 피자를 원해.",
-            "Do you want ~? 하고 물으면 Yes, I do. 또는 No, I don’t.로 답해요.",
-            "음식 이름: chicken, pizza, salad, hamburger, sandwich, ice cream, juice, milk.",
-            "Help yourself. = {{마음껏 먹어}}. / Here you are. = 여기 있어.",
-            "Thank you. = 고마워. / You’re welcome. = 천만에.",
-            "I’m hungry. = 배고파. / I’m thirsty. = 목말라.",
-            "셀 수 없는 음식(juice, milk, bread)은 some을 붙여 some juice, some milk라고 해요.",
-            "주문할 때는 What do you want? – I want ~. 순서로 대화해요."
+            '{{What do you want?}} = 무엇을 원하니? / {{I want chicken.}} = 나는 치킨을 원해.',
+            '{{Do you want chicken?}} = 치킨을 원하니? / {{Yes, I do.}} / {{No, I don’t.}}',
+            '원하는 것을 말할 때는 {{I want + 명사}}를 써요. I want pizza. = 피자를 원해.',
+            '{{Do you want ~?}} 하고 물으면 {{Yes, I do.}} 또는 {{No, I don’t.}}로 답해요.',
+            '음식 이름: {{chicken}}, {{pizza}}, salad, hamburger, sandwich, ice cream, juice, milk.',
+            '{{Help yourself.}} = 마음껏 먹어. / {{Here you are.}} = 여기 있어.',
+            '{{Thank you.}} = 고마워. / {{You’re welcome.}} = 천만에.',
+            '{{I’m hungry.}} = 배고파. / {{I’m thirsty.}} = 목말라.',
+            '셀 수 없는 음식(juice, milk, bread)은 {{some}}을 붙여 {{some juice}}, {{some milk}}라고 해요.',
+            '주문할 때는 {{What do you want?}} – {{I want ~.}} 순서로 대화해요.'
           ],
           terms: [
             { t: 'want', d: '원하다' },
@@ -923,16 +923,16 @@
             'in, on, under를 사용하여 물건의 위치를 말할 수 있어요.'
           ],
           concepts: [
-            "Where’s my cap? = {{내 모자가 어디 있지}}? / It’s on the table. = 테이블 위에 있어.",
-            "Where’s = Where is의 줄인 말이에요.",
-            "물건의 위치를 답할 때는 It’s + 전치사 + 장소를 써요.",
-            "on = ~위에. The cap is on the table.",
-            "under = ~아래에. It’s under the table.",
-            "in = ~안에. It’s in the box.",
-            "by나 next to = ~옆에. It’s next to the bag.",
-            "Where is my bag? – It’s on the chair.처럼 묻고 답해요.",
-            "Where’s your cap? 하고 물으면 It’s ~.로 답해요.",
-            "I don’t know. = {{모르겠어}}. / Look! = 봐!"
+            '{{Where’s my cap?}} = 내 모자가 어디 있지? / {{It’s on the table.}} = 테이블 위에 있어.',
+            '{{Where’s}} = Where is의 줄인 말이에요.',
+            '물건의 위치를 답할 때는 {{It’s + 전치사 + 장소}}를 써요.',
+            '{{on}} = ~위에. {{The cap is on the table.}}',
+            '{{under}} = ~아래에. {{It’s under the table.}}',
+            '{{in}} = ~안에. {{It’s in the box.}}',
+            '{{by}}나 {{next to}} = ~옆에. {{It’s next to the bag.}}',
+            '{{Where is my bag?}} – {{It’s on the chair.}}처럼 묻고 답해요.',
+            '{{Where’s your cap?}} 하고 물으면 {{It’s ~.}}로 답해요.',
+            '{{I don’t know.}} = 모르겠어. / {{Look!}} = 봐!'
           ],
           terms: [
             { t: 'where', d: '어디에' },

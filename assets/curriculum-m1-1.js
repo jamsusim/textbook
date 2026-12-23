@@ -372,14 +372,14 @@
             { code: '9영02-03', text: '친숙한 주제에 관해 사실적 정보를 설명한다.' }
           ],
           concepts: [
-            '친구를 만났을 때 “How’s it going?” 하고 물으면 “Pretty good.”처럼 가볍게 답해요.',
-            '좋아하는 것을 물을 때는 “What’s your favorite ~?”라고 하고, favorite 뒤에는 {{명사}}가 와요.',
-            'be동사는 주어에 따라 I am, you are, he·she·it {{is}}로 바꾸어 써요.',
-            '일반동사 현재형은 주어가 3인칭 단수이면 동사 뒤에 {{-s}}나 -es를 붙여요. 예: Minsu plays the drums.',
-            'and는 두 낱말이나 문장을 {{이어 주는}} 접속사예요.',
-            '악기를 연주할 때는 play 뒤에 the를 붙여 play the guitar, play the piano처럼 말해요.',
-            '본문 시 Who Is in Your Heart?는 화자에게 {{소중한}} 대상을 떠올리며 그 마음을 표현한 시예요.',
-            '친구를 소개할 때는 이름, 좋아하는 것, 나와의 관계를 차례로 말하면 {{듣는 사람}}이 이해하기 쉬워요.'
+            '친구를 만났을 때 “{{How’s it going?}}” 하고 물으면 “{{Pretty good.}}”처럼 가볍게 답해요.',
+            '좋아하는 것을 물을 때는 “{{What’s your favorite ~?}}”라고 하고, favorite 뒤에는 명사가 와요. 예: {{What’s your favorite sport?}}',
+            'be동사는 주어에 따라 {{I am}}, {{you are}}, {{he·she·it is}}로 바꾸어 써요.',
+            '일반동사 현재형은 주어가 3인칭 단수이면 동사 뒤에 {{-s}}나 -es를 붙여요. 예: {{Minsu plays the drums.}}',
+            '두 낱말이나 문장을 이어 주는 접속사는 {{and}}예요.',
+            '악기를 연주할 때는 play 뒤에 the를 붙여 {{play the guitar}}, {{play the piano}}처럼 말해요.',
+            '본문 시 {{Who Is in Your Heart?}}는 화자에게 소중한 대상을 떠올리며 그 마음을 표현한 시예요.',
+            '친구를 소개할 때는 이름, 좋아하는 것, 나와의 관계를 차례로 말하면 듣는 사람이 이해하기 쉬워요. 예: {{This is my friend Minju. She likes music.}}'
           ],
           terms: [
             { t: 'How’s it going?', d: '친구에게 가볍게 건네는 인사. “잘 지내?”' },
@@ -413,14 +413,14 @@
             { code: '9영02-06', text: '친숙한 주제에 관해 자신의 의견을 주장한다.' }
           ],
           concepts: [
-            '얼마나 자주 하는지 물을 때는 “How often do you ~?”라고 하고, always, usually, often, sometimes, {{never}} 같은 빈도 표현으로 답해요.',
-            '상대에게 제안할 때는 “Let’s ~”, “Why don’t we ~?”, “How about ~?” 같은 표현을 써요.',
-            '현재진행형은 ‘be동사 + 동사원형 + {{-ing}}’로 지금 하고 있는 일을 나타내요. 예: I am eating a snack.',
-            '조동사 can은 능력(~할 수 있다)이나 허가(~해도 된다)를 나타내고, 뒤에는 {{동사원형}}이 와요.',
-            '조동사 will은 앞으로의 일이나 의지를 나타내며, 뒤에는 {{동사원형}}이 와요.',
-            '현재진행형의 의문문은 be동사를 주어 앞으로 보내요. 예: Are you listening?',
-            '본문 Healthy and Yummy Snacks for You는 몸에 좋은 간식을 소개하는 글에서 {{세부 정보}}를 파악하는 내용이에요.',
-            '글을 읽을 때는 제목과 사진을 먼저 보고 어떤 내용인지 {{예측}}한 뒤 세부 정보를 확인해요.'
+            '얼마나 자주 하는지 물을 때는 “{{How often do you ~?}}”라고 하고, always, usually, often, sometimes, {{never}} 같은 빈도 표현으로 답해요.',
+            '상대에게 제안할 때는 “{{Let’s ~}}”, “{{Why don’t we ~?}}”, “{{How about ~?}}” 같은 표현을 써요.',
+            '현재진행형은 ‘be동사 + 동사원형 + {{-ing}}’로 지금 하고 있는 일을 나타내요. 예: {{I am eating a snack.}}',
+            '조동사 {{can}}은 능력(~할 수 있다)이나 허가(~해도 된다)를 나타내고, 뒤에는 동사원형이 와요. 예: {{I can swim.}}',
+            '조동사 {{will}}은 앞으로의 일이나 의지를 나타내며, 뒤에는 동사원형이 와요. 예: {{I will help you.}}',
+            '현재진행형의 의문문은 be동사를 주어 앞으로 보내요. 예: {{Are you listening?}}',
+            '본문 {{Healthy and Yummy Snacks for You}}는 몸에 좋은 간식을 소개하는 글에서 세부 정보를 파악하는 내용이에요.',
+            '글을 읽을 때는 제목과 사진을 먼저 보고 어떤 내용인지 {{predict}}하며 읽은 뒤 세부 정보를 확인해요.'
           ],
           terms: [
             { t: 'How often ~?', d: '얼마나 자주 ~하는지 빈도를 묻는 표현' },
@@ -454,14 +454,14 @@
             { code: '9영02-05', text: '친숙한 주제에 관해 일이나 사건의 논리적 관계를 설명한다.' }
           ],
           concepts: [
-            '감정이나 상태는 “I feel ~”, “I’m ~” 뒤에 worried, nervous, excited 같은 형용사를 넣어 말해요.',
-            '상대의 마음에 공감하고 위로할 때는 “I’m sorry to hear that.”, “Cheer up!”, “That’s too bad.” 같은 표현을 써요.',
-            '규칙 동사의 과거형은 동사 뒤에 {{-ed}}를 붙이고, 불규칙 동사는 went, saw, lost처럼 모양이 바뀌어요.',
-            'be동사의 과거형은 am·is → {{was}}, are → were로 바뀌어요.',
-            '명령문은 동사원형으로 문장을 시작하고, 부정 명령문은 “Don’t + {{동사원형}}”으로 써요.',
-            '본문 Different Attitudes, Different Results는 같은 일에도 태도에 따라 결과가 달라진다는 내용이에요.',
-            '글 속에서 원인과 결과를 나타내는 because, so, however 같은 {{연결어}}를 찾으면 내용 파악이 쉬워요.',
-            '과거의 일을 말할 때는 시간을 나타내는 말(ago, last, yesterday)과 {{과거형}}을 함께 써요.'
+            '감정이나 상태는 “{{I feel ~}}”, “{{I’m ~}}” 뒤에 worried, nervous, excited 같은 형용사를 넣어 말해요.',
+            '상대의 마음에 공감하고 위로할 때는 “{{I’m sorry to hear that.}}”, “{{Cheer up!}}”, “{{That’s too bad.}}” 같은 표현을 써요.',
+            '규칙 동사의 과거형은 동사 뒤에 {{-ed}}를 붙이고, 불규칙 동사는 {{went}}, {{saw}}, {{lost}}처럼 모양이 바뀌어요.',
+            'be동사의 과거형은 am·is → {{was}}, are → {{were}}로 바뀌어요.',
+            '명령문은 동사원형으로 문장을 시작하고, 부정 명령문은 “{{Don’t + 동사원형}}”으로 써요. 예: {{Don’t be afraid.}}',
+            '본문 {{Different Attitudes, Different Results}}는 같은 일에도 태도에 따라 결과가 달라진다는 내용이에요.',
+            '글 속에서 원인과 결과를 나타내는 {{because}}, {{so}}, {{however}} 같은 연결어를 찾으면 내용 파악이 쉬워요.',
+            '과거의 일을 말할 때는 시간을 나타내는 말({{ago}}, {{last}}, {{yesterday}})과 과거형을 함께 써요.'
           ],
           terms: [
             { t: '감정 표현', d: 'I feel worried / I’m nervous / I’m excited 등으로 마음·상태 말하기' },
@@ -495,14 +495,14 @@
             { code: '9영02-05', text: '친숙한 주제에 관해 일이나 사건의 논리적 관계를 설명한다.' }
           ],
           concepts: [
-            '여행 계획을 물을 때는 “What are you going to do this weekend?”처럼 {{be going to}}로 앞으로의 계획을 물어요.',
-            '동명사는 ‘동사원형 + {{-ing}}’로 명사처럼 쓰이는 말이에요. enjoy traveling, go shopping처럼 써요.',
-            '전치사 뒤에도 동명사가 와요. 예: interested in visiting, good at drawing',
-            'be going to 뒤에는 동사원형을 써요. “I’m going to visit ~.”(~할 예정이다)',
-            '동명사는 주어 자리에도 올 수 있고, 이때 동사는 {{단수}}로 받아요. Traveling makes me happy.',
-            '본문 The Colorful Villages of the World는 세계의 다채로운 마을들을 {{소개}}하는 글을 읽고 세부 정보를 파악하는 내용이에요.',
-            '여행을 나타내는 표현: travel to ~, go on a trip, take a picture, try local food',
-            '계획을 세울 때는 “First, ~. Next, ~.” 처럼 순서를 나타내는 말을 써서 차례대로 말해요.'
+            '여행 계획을 물을 때는 “{{What are you going to do this weekend?}}”처럼 {{be going to}}로 앞으로의 계획을 물어요.',
+            '동명사는 ‘동사원형 + {{-ing}}’로 명사처럼 쓰이는 말이에요. {{enjoy traveling}}, {{go shopping}}처럼 써요.',
+            '전치사 뒤에도 동명사가 와요. 예: {{interested in visiting}}, {{good at drawing}}',
+            'be going to 뒤에는 동사원형을 써요. “{{I’m going to visit ~.}}”(~할 예정이다)',
+            '동명사는 주어 자리에도 올 수 있고, 이때 동사는 단수로 받아요. {{Traveling makes me happy.}}',
+            '본문 {{The Colorful Villages of the World}}는 세계의 다채로운 마을들을 소개하는 글을 읽고 세부 정보를 파악하는 내용이에요.',
+            '여행을 나타내는 표현: {{travel to ~}}, {{go on a trip}}, {{take a picture}}, {{try local food}}',
+            '계획을 세울 때는 “{{First, ~. Next, ~.}}” 처럼 순서를 나타내는 말을 써서 차례대로 말해요.'
           ],
           terms: [
             { t: '동명사', d: '동사원형 + -ing가 명사처럼 쓰이는 형태. enjoy traveling' },

@@ -296,6 +296,7 @@
     var todayN = 0;
     semUnits().forEach(function (u) { if (unitStateSafe(u.id).status === 'today') todayN++; });
     els.headStatus.innerHTML =
+      '<span class="hs-pill timer-pill" title="학습 시간 타이머">⏱ <b id="timerClock">' + fmtClock(timer.sec) + '</b></span>' +
       '<span class="hs-pill">🚩 <b>' + todayN + '</b></span>' +
       '<span class="hs-pill">✅ <b>' + st.done + '</b>/' + st.total + '</span>';
     var tb = $('#todayCount');
@@ -337,10 +338,12 @@
     if (!SEM_BY_ID[id] || id === ui.semester) return;
     ui.semester = id;
     ui.subject = 'all';
+    lastOpenedUnitId = '';
     state.prefs.semester = id;
     saveSoon();
     closeSheet();
     renderAll();
+    refreshTitleSuggestion();
     window.scrollTo({ top: 0, behavior: 'auto' });
     toast(curSem().label + '으로 바꿨어요.');
   }
@@ -949,6 +952,8 @@
     var u = UNIT_BY_ID[id];
     if (!u) return;
     currentUnitId = id;
+    lastOpenedUnitId = id;
+    refreshTitleSuggestion();
     pendingPhotos = [];
     lastFocus = document.activeElement;
     renderSheet();
@@ -1319,7 +1324,7 @@
     if (sem) { setSemester(sem.getAttribute('data-semester')); return; }
 
     var subj = t.closest && t.closest('[data-subject]');
-    if (subj) { ui.subject = subj.getAttribute('data-subject'); renderUnits(); return; }
+    if (subj) { ui.subject = subj.getAttribute('data-subject'); lastOpenedUnitId = ''; renderUnits(); refreshTitleSuggestion(); return; }
 
     var fc = t.closest && t.closest('[data-status]');
     if (fc) { ui.status = fc.getAttribute('data-status'); renderUnits(); return; }
@@ -1400,6 +1405,163 @@
     searchTimer = setTimeout(function () { ui.q = v; renderUnits(); }, 120);
   });
 
+  /* ── ⏱ 학습 시간 타이머 · 포트폴리오 학습기록 ─────────────── */
+  var TIMER_KEY = 'textbook.studyTimer.v1';
+  var STUDYLOG_KEY = 'textbook.studyLog.v1';
+  var INBOX_KEY = 'readingPortfolio.externalInbox.v1';
+  var PORTFOLIO_URL = 'https://jamsusim.github.io/reading-portfolio/?importStudy=1#portfolio';
+  var timer = { sec: 0, paused: false };
+  var scMinutesTouched = false;
+  var scTitleTouched = false;
+  var lastOpenedUnitId = '';
+  (function loadTimer() {
+    try {
+      var t = JSON.parse(localStorage.getItem(TIMER_KEY) || 'null');
+      if (t && typeof t === 'object') {
+        timer.sec = Math.max(0, Math.floor(Number(t.sec) || 0));
+        timer.paused = !!t.paused;
+      }
+    } catch (e) {}
+  })();
+  function fmtClock(sec) {
+    sec = Math.max(0, Math.floor(sec || 0));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    if (m >= 60) { var h = Math.floor(m / 60); return h + ':' + (m % 60 < 10 ? '0' : '') + (m % 60) + ':' + (s < 10 ? '0' : '') + s; }
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function persistTimer() {
+    try { localStorage.setItem(TIMER_KEY, JSON.stringify({ sec: timer.sec, paused: timer.paused })); } catch (e) {}
+  }
+  function autoMinutes() { return Math.max(1, Math.round(timer.sec / 60)); }
+  function renderTimerUI() {
+    var txt = fmtClock(timer.sec);
+    var hc = $('#timerClock'); if (hc) hc.textContent = txt;
+    var sc = $('#scClock'); if (sc) sc.textContent = txt;
+    var tg = $('#timerToggle');
+    if (tg) {
+      tg.textContent = timer.paused ? '▶' : '⏸';
+      tg.setAttribute('aria-label', timer.paused ? '타이머 다시 시작' : '타이머 일시정지');
+      tg.title = timer.paused ? '다시 시작' : '일시정지';
+    }
+    if (!scMinutesTouched) { var mi = $('#scMinutes'); if (mi) mi.value = String(autoMinutes()); }
+  }
+  function startTimer() {
+    renderTimerUI();
+    setInterval(function () {
+      if (document.visibilityState !== 'visible' || timer.paused) return;
+      timer.sec += 1;
+      persistTimer();
+      renderTimerUI();
+    }, 1000);
+  }
+  function suggestTitle() {
+    if (lastOpenedUnitId && UNIT_BY_ID[lastOpenedUnitId]) {
+      var u = UNIT_BY_ID[lastOpenedUnitId];
+      return u.semesterLabel + ' · ' + u.subjectName + ' · ' + (u.no ? u.no + ' ' : '') + u.title;
+    }
+    if (ui.subject !== 'all') {
+      var s = curSubject(ui.subject);
+      if (s) return curSem().label + ' · ' + s.name;
+    }
+    return curSem().label + ' · 교과 복습';
+  }
+  function refreshTitleSuggestion() {
+    if (scTitleTouched) return;
+    var el = $('#scTitle');
+    if (el) el.value = suggestTitle();
+  }
+  function loadStudyLog() {
+    try { var v = JSON.parse(localStorage.getItem(STUDYLOG_KEY) || '[]'); return Array.isArray(v) ? v : []; }
+    catch (e) { return []; }
+  }
+  function updateStudyCardMeta() {
+    var el = $('#scTotal'); if (!el) return;
+    var logs = loadStudyLog(), dk = todayStr(), n = 0, mins = 0;
+    logs.forEach(function (r) { if (r && r.date === dk) { n++; mins += Number(r.minutes) || 0; } });
+    el.textContent = '오늘 ' + n + '건 · ' + mins + '분';
+  }
+  function saveStudyRecord() {
+    var minEl = $('#scMinutes');
+    var mins = parseInt(minEl.value, 10);
+    if (!mins || mins < 1 || mins > 300) { toast('분을 1~300 사이로 넣어 주세요.'); minEl.focus(); return; }
+    var titleEl = $('#scTitle');
+    var title = (titleEl.value || '').trim() || '교과 복습';
+    var memoEl = $('#scMemo');
+    var memo = (memoEl.value || '').trim();
+    var scoreEl = $('#scScore');
+    var score = scoreEl && scoreEl.value ? parseInt(scoreEl.value, 10) : '';
+    if (isNaN(score)) score = '';
+    var now = new Date();
+    var rec = {
+      id: 'tb-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7),
+      date: todayStr(now),
+      category: '교과',
+      title: title.slice(0, 120),
+      minutes: mins,
+      score: score,
+      memo: memo,
+      sourceApp: 'textbook',
+      createdAt: now.toISOString()
+    };
+    // (a) 독서·학습 포트폴리오 공통 인박스 (같은 jamsusim.github.io 도메인)
+    var inboxOk = false;
+    try {
+      var inbox = [];
+      var raw = localStorage.getItem(INBOX_KEY);
+      if (raw) {
+        try {
+          var parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) inbox = parsed;
+          else if (parsed && Array.isArray(parsed.items)) inbox = parsed.items;
+          else if (parsed && typeof parsed === 'object' && (parsed.id || parsed.title)) inbox = [parsed];
+        } catch (e2) { inbox = []; }
+      }
+      inbox.push(rec);
+      localStorage.setItem(INBOX_KEY, JSON.stringify(inbox));
+      inboxOk = true;
+    } catch (e) { inboxOk = false; }
+    // (b) 이 앱 자체 학습기록
+    var logs = loadStudyLog();
+    logs.push(rec);
+    try { localStorage.setItem(STUDYLOG_KEY, JSON.stringify(logs)); } catch (e3) {}
+    // (c) 저장하지 않은 시간 초기화
+    timer.sec = 0;
+    persistTimer();
+    scMinutesTouched = false;
+    renderTimerUI();
+    updateStudyCardMeta();
+    var done = $('#scDone');
+    if (done) {
+      done.hidden = false;
+      done.innerHTML = (inboxOk ? '✓ 학습기록을 저장했어요' : '✓ 이 기기에 저장했어요') +
+        ' · <a id="scPortfolioLink" href="' + PORTFOLIO_URL + '" target="_blank" rel="noopener">포트폴리오에서 확인하기 →</a>';
+    }
+    if (memoEl) memoEl.value = '';
+    toast('학습기록을 저장했어요 · 타이머를 0으로 돌렸어요.');
+  }
+  function bindStudyCard() {
+    var tgl = $('#timerToggle');
+    if (tgl) tgl.addEventListener('click', function () {
+      timer.paused = !timer.paused;
+      persistTimer();
+      renderTimerUI();
+      toast(timer.paused ? '타이머를 멈췄어요.' : '타이머를 다시 시작했어요.');
+    });
+    var rst = $('#timerReset');
+    if (rst) rst.addEventListener('click', function () {
+      if (timer.sec <= 0) return;
+      askConfirm('타이머를 0으로 돌릴까요?', '저장하지 않은 학습 시간이 사라져요.', '초기화').then(function (ok) {
+        if (ok) { timer.sec = 0; persistTimer(); scMinutesTouched = false; renderTimerUI(); toast('타이머를 0으로 돌렸어요.'); }
+      });
+    });
+    var mi = $('#scMinutes');
+    if (mi) mi.addEventListener('input', function () { scMinutesTouched = true; });
+    var ti = $('#scTitle');
+    if (ti) ti.addEventListener('input', function () { scTitleTouched = true; });
+    var sv = $('#scSave');
+    if (sv) sv.addEventListener('click', saveStudyRecord);
+  }
+
   /* ── 시작 ───────────────────────────── */
   function renderAll() {
     renderSemesterTabs();
@@ -1416,10 +1578,14 @@
   setTab(initial || 'units');
   renderAll();
   setTab(ui.tab);
+  bindStudyCard();
+  refreshTitleSuggestion();
+  updateStudyCardMeta();
+  startTimer();
 
-  window.addEventListener('pagehide', function () { saveNow(); });
+  window.addEventListener('pagehide', function () { saveNow(); persistTimer(); });
   document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'hidden') saveNow();
+    if (document.visibilityState === 'hidden') { saveNow(); persistTimer(); }
   });
 
   if ('serviceWorker' in navigator) {

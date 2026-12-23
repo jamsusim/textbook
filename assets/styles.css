@@ -743,3 +743,58 @@ a { color: var(--primary-dark); }
 #assessment .block-head { align-items: flex-start; }
 #assessment .block-head h3 { flex: 0 0 auto; white-space: nowrap; }
 #assessment .bh-sub { text-align: right; line-height: 1.4; max-width: 52%; }
+
+/* ── ⏱ 학습 시간 타이머 + 학습기록 입력칸 ───────────── */
+.timer-pill { background: var(--primary-soft); border-color: rgba(63, 115, 145, .24); color: var(--primary-dark); font-variant-numeric: tabular-nums; }
+.timer-pill b { font-weight: 800; letter-spacing: -.01em; }
+.study-card {
+  background: linear-gradient(180deg, #FFFFFF, #FCFBF8);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 11px 12px 12px; margin-bottom: 12px;
+}
+.sc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.sc-title { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.sc-ico {
+  display: grid; place-items: center; width: 30px; height: 30px; flex: 0 0 30px;
+  border-radius: 9px; background: var(--primary-soft); font-size: 16px;
+}
+.sc-title strong { display: block; font-size: 13.5px; letter-spacing: -.01em; }
+.sc-title small { display: block; color: var(--muted); font-size: 11px; font-weight: 600; }
+.sc-timer { display: flex; align-items: center; gap: 5px; flex: 0 0 auto; }
+.sc-timer b { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--primary-dark); letter-spacing: -.01em; min-width: 46px; text-align: right; }
+.sc-mini {
+  width: 28px; height: 28px; border-radius: 999px; border: 1px solid var(--line-strong);
+  background: var(--card); color: var(--ink-soft); font-size: 12px;
+  display: grid; place-items: center; padding: 0;
+}
+.sc-mini:hover { background: var(--bg-soft); }
+.sc-grid { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 7px 8px; }
+.sc-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-size: 11px; font-weight: 700; color: var(--muted); }
+.sc-field i { font-style: normal; font-weight: 600; opacity: .8; margin-left: 4px; }
+.sc-field input, .sc-field select {
+  width: 100%; min-width: 0; height: 36px; padding: 6px 9px;
+  border: 1px solid var(--line-strong); border-radius: 9px; background: #fff;
+  font-size: 14px; font-weight: 600; color: var(--ink);
+}
+.sc-field input:focus, .sc-field select:focus { outline: 2px solid rgba(63, 115, 145, .28); outline-offset: 1px; border-color: var(--primary); }
+.sc-wide { grid-column: 1 / -1; }
+.sc-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 9px; }
+.sc-save { flex: 1 1 140px; height: 38px; padding: 0 14px; font-size: 13.5px; border-radius: 10px; font-weight: 750; }
+.sc-done { flex: 1 1 100%; font-size: 12px; color: var(--done); font-weight: 650; line-height: 1.45; }
+.sc-done a { font-weight: 750; }
+
+@media (max-width: 480px) {
+  .header-inner { gap: 8px; padding: 9px 12px; }
+  .head-status { gap: 4px; font-size: 11.5px; }
+  .head-status .hs-pill { padding: 3px 6px; gap: 3px; }
+  .brand { gap: 8px; }
+  .brand-mark { width: 34px; height: 34px; flex-basis: 34px; font-size: 18px; }
+}
+@media (min-width: 760px) {
+  .study-card { padding: 13px 15px 14px; }
+  .sc-grid { grid-template-columns: 110px 150px minmax(0, 1fr); }
+  .sc-grid .sc-wide { grid-column: auto; }
+  .sc-grid .sc-memo { grid-column: 1 / -1; }
+  .sc-actions { flex-wrap: nowrap; }
+  .sc-save { flex: 0 0 170px; }
+}

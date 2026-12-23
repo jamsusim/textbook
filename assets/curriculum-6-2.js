@@ -774,16 +774,16 @@
             '느낌이나 생각을 묻고 답하는 말을 할 수 있어요.'
           ],
           concepts: [
-            "I think it’s fun. = {{재미있다고 생각해}}.",
-            "I think ~ = 나는 ~라고 생각해. 뒤에 문장이 와요. I think it’s interesting.",
-            "I think so. = 나도 그렇게 생각해. / I don’t think so. = 나는 그렇게 생각하지 않아.",
-            "How was the exhibition? = 그 전시회는 {{어땠니}}? / It was fantastic. = 정말 멋졌어.",
-            "It was + 느낌: It was fun / great / boring / exciting.",
-            "What did you think of the movie? = 그 영화 어떻게 생각했니? – I think it was great.",
-            "Do you think ~? 하고 물으면 Yes, I do. / No, I don’t.로 답해요.",
-            "interesting(흥미로운), exciting(신나는), boring(지루한), fun(재미있는).",
-            "의견을 말할 때는 생각하는 것과 그 까닭을 함께 말해요.",
-            "친구의 의견이 나와 다를 때는 I don’t think so.라고 정중하게 말해요."
+            '{{I think it’s fun.}} = 재미있다고 생각해.',
+            '{{I think ~}} = 나는 ~라고 생각해. 뒤에 문장이 와요. {{I think it’s interesting.}}',
+            '{{I think so.}} = 나도 그렇게 생각해. / {{I don’t think so.}} = 나는 그렇게 생각하지 않아.',
+            '{{How was the exhibition?}} = 그 전시회는 어땠니? / {{It was fantastic.}} = 정말 멋졌어.',
+            '{{It was + 느낌}}: {{It was fun}} / great / boring / exciting.',
+            '{{What did you think of the movie?}} = 그 영화 어떻게 생각했니? – {{I think it was great.}}',
+            '{{Do you think ~?}} 하고 물으면 {{Yes, I do.}} / {{No, I don’t.}}로 답해요.',
+            '{{interesting}}(흥미로운), {{exciting}}(신나는), {{boring}}(지루한), {{fun}}(재미있는).',
+            '의견을 말할 때는 생각하는 것과 그 까닭을 함께 말해요. 예: {{I think it’s fun because it’s easy.}}',
+            '친구의 의견이 나와 다를 때는 {{I don’t think so.}}라고 정중하게 말해요.'
           ],
           terms: [
             { t: 'think', d: '생각하다' },
@@ -805,16 +805,16 @@
             '빈도를 나타내는 표현을 사용하여 생활 습관을 말할 수 있어요.'
           ],
           concepts: [
-            "How often do you exercise? = {{얼마나 자주}} 운동하니? / I exercise three times a week. = 일주일에 세 번 해.",
-            "How often do you + 동사원형? = 얼마나 자주 ~하니?",
-            "빈도를 나타내는 말: always(항상), usually(보통), often(자주), sometimes(가끔), never(전혀).",
-            "once a week(일주일에 한 번), twice a week(두 번), three times a week(세 번).",
-            "빈도 표현은 일반동사 {{앞}}에 와요. I usually eat breakfast.",
-            "be 동사 뒤에는 빈도 표현이 와요. He is always happy.",
-            "How often do you eat breakfast? – I eat breakfast every day.",
-            "That’s good. = 좋은 습관이네. / That’s not good. = 그건 안 좋아.",
-            "You should exercise every day. = 매일 운동하는 게 좋겠어.",
-            "횟수로 쓸 때는 once, twice, three times를 써요."
+            '{{How often do you exercise?}} = 얼마나 자주 운동하니? / {{I exercise three times a week.}} = 일주일에 세 번 해.',
+            '{{How often do you + 동사원형?}} = 얼마나 자주 ~하니?',
+            '빈도를 나타내는 말: {{always}}(항상), {{usually}}(보통), {{often}}(자주), {{sometimes}}(가끔), {{never}}(전혀).',
+            '{{once a week}}(일주일에 한 번), {{twice a week}}(두 번), {{three times a week}}(세 번).',
+            '빈도 표현은 일반동사 앞에 와요. {{I usually eat breakfast.}}',
+            'be 동사 뒤에는 빈도 표현이 와요. {{He is always happy.}}',
+            '{{How often do you eat breakfast?}} – {{I eat breakfast every day.}}',
+            '{{That’s good.}} = 좋은 습관이네. / {{That’s not good.}} = 그건 안 좋아.',
+            '{{You should exercise every day.}} = 매일 운동하는 게 좋겠어.',
+            '횟수로 쓸 때는 {{once}}, {{twice}}, {{three times}}를 써요.'
           ],
           terms: [
             { t: 'how often', d: '얼마나 자주' },
@@ -836,16 +836,16 @@
             '장소의 위치와 가는 방법을 말할 수 있어요.'
           ],
           concepts: [
-            "How can I get to the market? = 시장에 {{어떻게 가요}}? / It’s near the station. = 역 근처에 있어요.",
-            "길을 알려 줄 때: Go straight. = 곧장 가세요. / Turn left. = 왼쪽으로 도세요. / Turn right. = 오른쪽으로 도세요.",
-            "It’s on your left. = 왼쪽에 있어요. / It’s on your right. = 오른쪽에 있어요.",
-            "It’s next to the bank. = 은행 옆에 있어요. / It’s across from the park. = 공원 맞은편에 있어요.",
-            "Can I get there by bus? = 버스로 갈 수 있나요? / Yes, take the bus at this stop.",
-            "You should get off at this stop. = 이 정류장에서 {{내려야 해요}}.",
-            "Turn left at the corner.처럼 ‘~에서’는 at을 써요.",
-            "by bus(버스로), by subway(지하철로), on foot(걸어서).",
-            "길을 물을 때는 먼저 Excuse me.라고 말하고, 고맙다는 Thank you.로 끝내요.",
-            "How can I get to ~?는 ~에 어떻게 가는지 묻는 표현이에요."
+            '{{How can I get to the market?}} = 시장에 어떻게 가요? / {{It’s near the station.}} = 역 근처에 있어요.',
+            '길을 알려 줄 때: {{Go straight.}} = 곧장 가세요. / {{Turn left.}} = 왼쪽으로 도세요. / {{Turn right.}} = 오른쪽으로 도세요.',
+            '{{It’s on your left.}} = 왼쪽에 있어요. / {{It’s on your right.}} = 오른쪽에 있어요.',
+            '{{It’s next to the bank.}} = 은행 옆에 있어요. / {{It’s across from the park.}} = 공원 맞은편에 있어요.',
+            '{{Can I get there by bus?}} = 버스로 갈 수 있나요? / {{Yes, take the bus at this stop.}}',
+            '{{You should get off at this stop.}} = 이 정류장에서 내려야 해요.',
+            '{{Turn left at the corner.}}처럼 ‘~에서’는 {{at}}을 써요.',
+            '{{by bus}}(버스로), {{by subway}}(지하철로), {{on foot}}(걸어서).',
+            '길을 물을 때는 먼저 {{Excuse me.}}라고 말하고, 고맙다는 {{Thank you.}}로 끝내요.',
+            '{{How can I get to ~?}}는 ~에 어떻게 가는지 묻는 표현이에요.'
           ],
           terms: [
             { t: 'get to', d: '~에 도착하다, ~에 가다' },
@@ -868,16 +868,16 @@
             '과거에 한 일을 나타내는 표현을 사용할 수 있어요.'
           ],
           concepts: [
-            "Who painted the picture? = 누가 그 그림을 {{그렸니}}? / It was painted by Kim Hong-do. = 김홍도가 그렸어.",
-            "Who wrote the story? = 누가 그 이야기를 썼니? / It was written by Aesop. = 이솝이 썼어.",
-            "Who made it? = 누가 만들었니? / It was made by my father.",
-            "과거에 한 일을 물을 때는 Who + 과거형 동사?를 써요. Who painted ~? / Who wrote ~? / Who made ~?",
-            "과거형: paint → painted, write → wrote, make → made, build → built, draw → drew.",
-            "Did you say ~? = ~라고 했어? / Yes, I did. / No, I didn’t.",
-            "It was + 과거분사 + by ~. = ~에 의해 만들어졌어요.",
-            "Who painted the picture? – I think it was painted by Vincent van Gogh.",
-            "작품이나 물건을 만든 사람을 소개할 때는 by + 사람을 써요.",
-            "Who is the painter? = 그 화가는 누구니?처럼 사람을 묻는 표현도 있어요."
+            '{{Who painted the picture?}} = 누가 그 그림을 그렸니? / {{It was painted by Kim Hong-do.}} = 김홍도가 그렸어.',
+            '{{Who wrote the story?}} = 누가 그 이야기를 썼니? / {{It was written by Aesop.}} = 이솝이 썼어.',
+            '{{Who made it?}} = 누가 만들었니? / {{It was made by my father.}}',
+            '과거에 한 일을 물을 때는 {{Who + 과거형 동사?}}를 써요. {{Who painted ~?}} / {{Who wrote ~?}} / {{Who made ~?}}',
+            '과거형: paint → {{painted}}, write → {{wrote}}, make → {{made}}, build → {{built}}, draw → {{drew}}.',
+            '{{Did you say ~?}} = ~라고 했어? / {{Yes, I did.}} / {{No, I didn’t.}}',
+            '{{It was + 과거분사 + by ~.}} = ~에 의해 만들어졌어요.',
+            '{{Who painted the picture?}} – {{I think it was painted by Vincent van Gogh.}}',
+            '작품이나 물건을 만든 사람을 소개할 때는 {{by + 사람}}을 써요. 예: {{It was painted by Kim Hong-do.}}',
+            '{{Who is the painter?}} = 그 화가는 누구니?처럼 사람을 묻는 표현도 있어요.'
           ],
           terms: [
             { t: 'who', d: '누구' },
@@ -899,16 +899,16 @@
             '기쁜 일과 속상한 일에 알맞게 반응하는 말을 할 수 있어요.'
           ],
           concepts: [
-            "Why are you so happy? = 왜 그렇게 {{기쁘니}}? / Because I won the prize. = 상을 탔거든.",
-            "Why are you so ~? = 왜 그렇게 ~하니? (happy, sad, angry, excited)",
-            "이유를 말할 때는 Because + 문장을 써요. Because I got a present.",
-            "Why did you ~? = 왜 ~했니? / Because I ~.",
-            "I won the prize. = 상을 탔어. / I lost my watch. = 시계를 잃어버렸어.",
-            "Don’t worry. = {{걱정하지 마}}. / Congratulations! = 축하해!",
-            "That’s great! = 정말 잘됐다! / I’m sorry to hear that. = 안됐다.",
-            "so happy, so excited, so sad처럼 so는 ‘그렇게, 매우’라는 뜻이에요.",
-            "이유를 말할 때 Because 뒤에는 주어와 동사가 있는 {{문장}}이 와요.",
-            "친구가 기뻐하면 Congratulations!라고, 걱정하면 Don’t worry.라고 말해요."
+            '{{Why are you so happy?}} = 왜 그렇게 기쁘니? / {{Because I won the prize.}} = 상을 탔거든.',
+            '{{Why are you so ~?}} = 왜 그렇게 ~하니? (happy, sad, angry, excited)',
+            '이유를 말할 때는 {{Because + 문장}}을 써요. {{Because I got a present.}}',
+            '{{Why did you ~?}} = 왜 ~했니? / {{Because I ~.}}',
+            '{{I won the prize.}} = 상을 탔어. / {{I lost my watch.}} = 시계를 잃어버렸어.',
+            '{{Don’t worry.}} = 걱정하지 마. / {{Congratulations!}} = 축하해!',
+            '{{That’s great!}} = 정말 잘됐다! / {{I’m sorry to hear that.}} = 안됐다.',
+            '{{so happy}}, {{so excited}}, {{so sad}}처럼 so는 ‘그렇게, 매우’라는 뜻이에요.',
+            '이유를 말할 때 Because 뒤에는 주어와 동사가 있는 문장이 와요. 예: {{Because I got a present.}}',
+            '친구가 기뻐하면 {{Congratulations!}}라고, 걱정하면 {{Don’t worry.}}라고 말해요.'
           ],
           terms: [
             { t: 'why', d: '왜' },
@@ -930,16 +930,16 @@
             '함께 하자고 제안하고 답하는 표현을 사용할 수 있어요.'
           ],
           concepts: [
-            "We should save the Earth. = 우리는 지구를 {{지켜야 해}}.",
-            "We should + 동사원형 = 우리는 ~해야 해. We should save energy.",
-            "How about + 동사-ing? = ~하는 게 어때? / How about riding a bike?",
-            "How about ~?에 답할 때: Sounds good. / That’s a good idea. / Sorry, I can’t.",
-            "We should save water. = 물을 아껴야 해. / We should turn off the lights. = 불을 꺼야 해.",
-            "We should plant trees. = 나무를 심어야 해. / We should not waste paper. = 종이를 낭비하지 말아야 해.",
-            "should not = shouldn’t. We shouldn’t use plastic bags.",
-            "환경을 지키는 방법: 재활용하기, 대중교통 이용하기, 일회용품 줄이기, 전등 끄기.",
-            "How about 뒤에는 동사원형이 아니라 {{-ing}}가 와요. How about using a reusable bag?",
-            "지구를 지키는 작은 실천을 약속하고 실천해요."
+            '{{We should save the Earth.}} = 우리는 지구를 지켜야 해.',
+            '{{We should + 동사원형}} = 우리는 ~해야 해. {{We should save energy.}}',
+            '{{How about + 동사-ing?}} = ~하는 게 어때? / {{How about riding a bike?}}',
+            '{{How about ~?}}에 답할 때: {{Sounds good.}} / {{That’s a good idea.}} / {{Sorry, I can’t.}}',
+            '{{We should save water.}} = 물을 아껴야 해. / {{We should turn off the lights.}} = 불을 꺼야 해.',
+            '{{We should plant trees.}} = 나무를 심어야 해. / {{We should not waste paper.}} = 종이를 낭비하지 말아야 해.',
+            '{{should not = shouldn’t}}. {{We shouldn’t use plastic bags.}}',
+            '환경을 지키는 방법: 재활용하기({{recycle}}), 대중교통 이용하기({{take the bus}}), 일회용품 줄이기({{use less plastic}}), 전등 끄기({{turn off the lights}}).',
+            'How about 뒤에는 동사원형이 아니라 {{-ing}}가 와요. {{How about using a reusable bag?}}',
+            '지구를 지키는 작은 실천을 약속하고 실천해요. 예: {{We should turn off the lights.}}'
           ],
           terms: [
             { t: 'should', d: '~해야 한다' },

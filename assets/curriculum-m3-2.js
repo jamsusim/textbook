@@ -328,14 +328,14 @@
             { code: '9영02-11', text: '상대방을 배려하는 태도로 말하거나 쓴다.' }
           ],
           concepts: [
-            '만족·불만족을 물을 때는 “How do you like your ~?”라고 하고, “It’s fresh.”, “It’s too salty.”처럼 답해요.',
-            '도움을 제안할 때는 “Would you like me to ~?”라고 하고, “Yes, please.”, “No, thanks.”로 답해요.',
-            '{{It is believed that 구문}}은 “~라고 여겨진다, ~라고 생각된다”로, It을 가주어, that절을 진주어로 써요. 예: It is believed that people made the first bread around 12,000 BC.',
-            'It is believed that ~은 “People believe that ~”을 {{수동태}}로 바꿔 쓴 표현이에요.',
-            '비교급을 강조할 때는 {{much}}, even, far, a lot을 비교급 앞에 써요. 예: much healthier',
-            '본문 A Yummy History of Bread는 빵의 역사와 사회적 역할을 소개하는 글이에요.',
-            '빵의 역사를 설명할 때는 시간 순서(약 12,000년 전 → 고대 → 현대)를 나타내는 표현에 주목해요.',
-            '소개하는 글을 쓸 때는 “빵의 기원 → 발달 → 오늘날의 역할” 순서로 쓰고, because로 이유를 덧붙여요.'
+            '만족·불만족을 물을 때는 “{{How do you like your ~?}}”라고 하고, “{{It’s fresh.}}”, “{{It’s too salty.}}”처럼 답해요.',
+            '도움을 제안할 때는 “{{Would you like me to ~?}}”라고 하고, “{{Yes, please.}}”, “{{No, thanks.}}”로 답해요.',
+            '{{It is believed that 구문}}은 “~라고 여겨진다, ~라고 생각된다”로, It을 가주어, that절을 진주어로 써요. 예: {{It is believed that people made the first bread around 12,000 BC.}}',
+            '{{It is believed that ~}}은 “{{People believe that ~}}”을 수동태로 바꿔 쓴 표현이에요.',
+            '비교급을 강조할 때는 {{much}}, {{even}}, {{far}}, {{a lot}}을 비교급 앞에 써요. 예: {{much healthier}}',
+            '본문 {{A Yummy History of Bread}}는 빵의 역사와 사회적 역할을 소개하는 글이에요.',
+            '빵의 역사를 설명할 때는 시간 순서(약 12,000년 전 → 고대 → 현대)를 나타내는 표현({{around 12,000 BC}}, {{in ancient times}}, {{today}})에 주목해요.',
+            '소개하는 글을 쓸 때는 “빵의 기원 → 발달 → 오늘날의 역할” 순서로 쓰고, {{because}}로 이유를 덧붙여요.'
           ],
           terms: [
             { t: '만족·불만족 묻기', d: 'How do you like your ~? (~는 어떠세요?)' },
@@ -369,14 +369,14 @@
             { code: '9영02-09', text: '적절한 매체를 활용하여 정보 윤리를 준수하며 말하거나 쓴다.' }
           ],
           concepts: [
-            '의견을 표현할 때는 “In my opinion, ~”, “I think that ~”을 쓰고, 공감할 때는 “I see your point.”라고 해요.',
-            '{{분사구문}}은 접속사와 주어를 생략하고 “동사원형-ing ~, 주절”로 부사처럼 쓰는 구문이에요. 예: Having the same belief, I thought ~.',
-            '분사구문의 의미는 “접속사 + 주어 + 동사”를 살려 해석해요. 예: Having the same belief = Because I had the same belief',
-            '“It is + 형용사 + for + 목적격 + to부정사”는 ‘~가 …하는 것은 ...하다’로, to부정사의 {{의미상 주어}}를 for me처럼 써요.',
-            '예: It would be difficult for me to win. → for me가 의미상 주어, to win이 진주어예요.',
-            '본문 Man vs. AI: A Go Match That Shocked the World는 이세돌과 {{알파고}}의 바둑 대국을 다룬 인터뷰 글이에요.',
-            '인터뷰 형식의 글은 질문과 답을 통해 화자의 의견과 감정을 파악해요.',
-            'AI 기술의 발전과 관련된 윤리적 문제(일자리, 책임, 개인 정보)를 함께 생각하면 글의 주제를 더 잘 이해할 수 있어요.'
+            '의견을 표현할 때는 “{{In my opinion, ~}}”, “{{I think that ~}}”을 쓰고, 공감할 때는 “{{I see your point.}}”라고 해요.',
+            '분사구문은 접속사와 주어를 생략하고 “{{동사원형-ing ~, 주절}}”로 부사처럼 쓰는 구문이에요. 예: {{Having the same belief, I thought ~.}}',
+            '분사구문의 의미는 “접속사 + 주어 + 동사”를 살려 해석해요. 예: {{Having the same belief}} = {{Because I had the same belief}}',
+            '“{{It is + 형용사 + for + 목적격 + to부정사}}”는 ‘~가 …하는 것은 ...하다’로, to부정사의 의미상 주어를 {{for me}}처럼 써요.',
+            '예: {{It would be difficult for me to win.}} → {{for me}}가 의미상 주어, {{to win}}이 진주어예요.',
+            '본문 {{Man vs. AI: A Go Match That Shocked the World}}는 이세돌과 {{AlphaGo}}의 바둑 대국을 다룬 인터뷰 글이에요.',
+            '인터뷰 형식의 글은 질문({{question}})과 답({{answer}})을 통해 화자의 의견과 감정을 파악해요.',
+            'AI 기술의 발전과 관련된 윤리적 문제(일자리, 책임, 개인 정보)를 함께 생각하면 글의 주제({{topic}})를 더 잘 이해할 수 있어요.'
           ],
           terms: [
             { t: '의견 표현', d: 'In my opinion, ~ / I think (that) ~' },
@@ -410,14 +410,14 @@
             { code: '9영02-06', text: '친숙한 주제에 관해 자신의 의견을 주장한다.' }
           ],
           concepts: [
-            '소망을 표현할 때는 “I’ve always wanted to ~”, “I hope to ~”라고 해요.',
-            '조언을 구할 때는 “Can you give me some advice?”, “What should I do?”라고 하고, 조언은 “You should ~”, “I think you should ~”로 해요.',
-            '{{가정법 과거}}는 “If + 주어 + 과거형 ~, 주어 + would + 동사원형”으로 사실과 다른 현재 상황을 가정해요. 예: If I were you, I would give her a chance.',
+            '소망을 표현할 때는 “{{I’ve always wanted to ~}}”, “{{I hope to ~}}”라고 해요.',
+            '조언을 구할 때는 “{{Can you give me some advice?}}”, “{{What should I do?}}”라고 하고, 조언은 “{{You should ~}}”, “{{I think you should ~}}”로 해요.',
+            '가정법 과거는 “{{If + 주어 + 과거형 ~, 주어 + would + 동사원형}}”으로 사실과 다른 현재 상황을 가정해요. 예: {{If I were you, I would give her a chance.}}',
             '가정법 과거에서 be동사는 주어와 관계없이 {{were}}를 쓰고, “If I were you”는 ‘내가 너라면’이라는 조언 표현이에요.',
-            '원급 비교: “as + 형용사/부사 + as”는 ‘~만큼 ...하다’의 뜻이에요. 예: Do you think I’m as good as you?',
-            '원급 부정 비교는 “not as ~ as” (~만큼 ...하지 않다), 최상급은 “as ~ as any other + 단수명사”로 나타내요.',
-            '본문 Bend It like Beckham은 자신의 꿈을 좇는 한 소녀에 관한 영화 대본 글이에요.',
-            '영화 대본을 읽을 때는 인물의 말과 행동으로 감정·의도를 추론하고, 꿈을 향한 결심을 파악해요.'
+            '원급 비교: “{{as + 형용사/부사 + as}}”는 ‘~만큼 ...하다’의 뜻이에요. 예: {{Do you think I’m as good as you?}}',
+            '원급 부정 비교는 “{{not as ~ as}}” (~만큼 ...하지 않다), 최상급은 “{{as ~ as any other + 단수명사}}”로 나타내요.',
+            '본문 {{Bend It like Beckham}}은 자신의 꿈을 좇는 한 소녀에 관한 영화 대본 글이에요.',
+            '영화 대본을 읽을 때는 인물의 말과 행동으로 감정·의도를 추론하고, 꿈을 향한 결심을 파악해요. 예: {{I want to play football.}}'
           ],
           terms: [
             { t: '소망 표현', d: 'I’ve always wanted to + 동사원형 / I hope to + 동사원형' },
@@ -451,14 +451,14 @@
             { code: '9영02-11', text: '상대방을 배려하는 태도로 말하거나 쓴다.' }
           ],
           concepts: [
-            '본문 Graduation Speeches from Two Great Minds는 두 명사가 졸업생들에게 전하는 {{연설문}}이에요.',
-            '연설문은 도입(청중에게 인사) → 전개(핵심 메시지·예시) → {{결말}}(당부·격려)의 구조를 갖춰요.',
-            '화자의 메시지를 파악하려면 반복되는 표현, “~해야 한다”는 당부 표현, 경험담에 주목해요.',
-            '연설문에서 자주 쓰는 표현: “Congratulations on ~”, “I hope you will ~”, “Never forget to ~”',
-            '졸업 연설문을 쓸 때는 나의 경험과 배운 점, 고마운 사람, 앞으로의 다짐을 솔직하게 담아요.',
-            '청중을 배려하는 표현(감사, 격려, 축하)을 쓰면 연설문이 따뜻해지고 {{설득력}}이 생겨요.',
-            '연설문을 말할 때는 청중을 바라보고, 중요한 문장을 천천히 또렷하게 말하며, 마지막에 감사를 표현해요.',
-            '졸업을 앞두고 나의 성장을 돌아보고, 다음 단계(고등학교)를 향한 계획을 세워요.'
+            '본문 {{Graduation Speeches from Two Great Minds}}는 두 명사가 졸업생들에게 전하는 연설문이에요.',
+            '연설문은 도입(청중에게 인사) → 전개(핵심 메시지·예시) → 결말(당부·격려)의 구조를 갖춰요. 예: {{Congratulations on your graduation!}}',
+            '화자의 메시지를 파악하려면 반복되는 표현, “~해야 한다”는 당부 표현, 경험담에 주목해요. 예: {{Never forget to ~}}',
+            '연설문에서 자주 쓰는 표현: “{{Congratulations on ~}}”, “{{I hope you will ~}}”, “{{Never forget to ~}}”',
+            '졸업 연설문을 쓸 때는 나의 경험({{my experience}})과 배운 점, 고마운 사람, 앞으로의 다짐을 솔직하게 담아요.',
+            '청중을 배려하는 표현(감사, 격려, 축하)을 쓰면 연설문이 따뜻해지고 설득력이 생겨요. 예: {{Thank you for listening.}}',
+            '연설문을 말할 때는 청중을 바라보고, 중요한 문장을 천천히 또렷하게 말하며, 마지막에 감사를 표현해요. 예: {{Thank you for listening.}}',
+            '졸업을 앞두고 나의 성장을 돌아보고, 다음 단계(고등학교)를 향한 계획을 세워요. 예: {{I will do my best in high school.}}'
           ],
           terms: [
             { t: '연설문', d: '청중 앞에서 전하는 글. 도입·전개·결말의 구조' },
