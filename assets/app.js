@@ -785,7 +785,7 @@
     while ((m = re.exec(text))) {
       out += esc(text.slice(last, m.index));
       var ans = m[1];
-      out += '<button type="button" class="blank' + (blankMode ? ' masked' : '') + '" data-answer="' + esc(ans) + '" aria-label="' + (blankMode ? '가려진 낱말 보기' : '낱말 가리기') + '">' + esc(ans) + '</button>';
+      out += '<button type="button" class="blank' + (blankMode ? ' masked' : '') + '" data-answer="' + esc(ans) + '" aria-label="' + (blankMode ? '가려진 빈칸 보기' : '빈칸 가리기') + '">' + esc(ans) + '</button>';
       last = m.index + m[0].length;
     }
     out += esc(text.slice(last));
@@ -841,6 +841,7 @@
         '<div class="blank-tools">' +
           '<button type="button" class="soft-btn sm" data-blank-all="hide">모두 가리기</button>' +
           '<button type="button" class="soft-btn sm" data-blank-all="show">모두 보기</button>' +
+          (blankMode ? '<span class="blank-hint">가려진 핵심 구절을 누르면 펼쳐져요</span>' : '') +
         '</div>' +
         '<ul class="concept-list">' + u.concepts.map(function (c) { return '<li>' + renderConceptText(c, blankMode) + '</li>'; }).join('') + '</ul>' +
       '</div>' +
@@ -1049,7 +1050,7 @@
       var blank = t.closest && t.closest('.blank');
       if (blank) {
         var masked = blank.classList.toggle('masked');
-        blank.setAttribute('aria-label', masked ? '가려진 낱말 보기' : '낱말 가리기');
+        blank.setAttribute('aria-label', masked ? '가려진 빈칸 보기' : '빈칸 가리기');
         return;
       }
       var ba = t.closest && t.closest('[data-blank-all]');
@@ -1057,7 +1058,7 @@
         var hide = ba.getAttribute('data-blank-all') === 'hide';
         $$('.blank', body).forEach(function (b) {
           b.classList.toggle('masked', hide);
-          b.setAttribute('aria-label', hide ? '가려진 낱말 보기' : '낱말 가리기');
+          b.setAttribute('aria-label', hide ? '가려진 빈칸 보기' : '빈칸 가리기');
         });
         return;
       }

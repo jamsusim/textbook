@@ -156,6 +156,28 @@ def main():
         ok("공개 데이터에 개인 식별 정보 없음", all(w not in data_txt for w in priv))
         ok("공개 저장소에 학교명·이름 없음(index·sw·앱 포함)", all(w not in page.content() for w in priv))
 
+        # ── 국어 빈칸 강화 점검(전 학기): 개념마다 빈칸 ≥1, 짧은 낱말이 아닌 핵심 구절 ──
+        korean_blanks = page.evaluate("""() => {
+          const sems = [{id:'4-2', subjects: window.CURRICULUM.subjects}].concat(window.CURRICULUM_MORE || []);
+          const out = {};
+          sems.forEach(sem => {
+            let blanks = 0, concepts = 0, zero = 0, short = 0, tooLong = 0; const lens = [];
+            (sem.subjects || []).filter(s => s.id === 'korean').forEach(s => s.units.forEach(u => (u.concepts || []).forEach(c => {
+              concepts++;
+              const m = [...c.matchAll(/\\{\\{(.+?)\\}\\}/g)];
+              if (!m.length) zero++;
+              m.forEach(x => { const n = x[1].trim().length; blanks++; lens.push(n); if (n < 6) short++; if (n > 60) tooLong++; });
+            })));
+            out[sem.id] = { blanks, concepts, zero, short, tooLong, avg: lens.length ? Math.round(lens.reduce((a, b) => a + b, 0) / lens.length * 10) / 10 : 0 };
+          });
+          return out;
+        }""")
+        ok("국어 전 학기 개념마다 빈칸 있음", all(v["zero"] == 0 for v in korean_blanks.values()), str({k: v["zero"] for k, v in korean_blanks.items()}))
+        ok("국어 빈칸은 짧은 낱말이 아니라 핵심 구절(6~60자)", all(v["short"] == 0 and v["tooLong"] == 0 for v in korean_blanks.values()), str({k: (v["short"], v["tooLong"]) for k, v in korean_blanks.items()}))
+        ok("국어 빈칸 평균 길이 15자 이상(전 학기)", all(v["avg"] >= 15 for v in korean_blanks.values()), str({k: v["avg"] for k, v in korean_blanks.items()}))
+        ok("4-2 국어 빈칸 80개 이상·평균 15자 이상", korean_blanks["4-2"]["blanks"] >= 80 and korean_blanks["4-2"]["avg"] >= 15, str(korean_blanks["4-2"]))
+        ok("국어 빈칸 총 700개 이상", sum(v["blanks"] for v in korean_blanks.values()) >= 700, str(sum(v["blanks"] for v in korean_blanks.values())))
+
         # ── 중등 데이터 점검: 성취기준·수행평가·빈칸·용어·문항 ──
         mid_stats = page.evaluate("""() => {
           const sems = (window.CURRICULUM_MORE || []).filter(s => (s.grade || 0) >= 7);
@@ -219,6 +241,15 @@ def main():
         page.check("#blankMode")
         page.wait_for_timeout(200)
         ok("5-1 빈칸 가리기", page.locator(".blank.masked").count() >= 5, f"masked={page.locator('.blank.masked').count()}")
+        uni = page.evaluate("""() => {
+          const bs = [...document.querySelectorAll('#sheet .blank.masked')];
+          const rs = bs.map(b => b.getBoundingClientRect());
+          return { n: bs.length, wMin: Math.min(...rs.map(r => r.width)), wMax: Math.max(...rs.map(r => r.width)),
+                   hMin: Math.min(...rs.map(r => r.height)), hMax: Math.max(...rs.map(r => r.height)),
+                   shadow: bs.length ? getComputedStyle(bs[0]).textShadow : '' };
+        }""")
+        ok("가려진 빈칸은 정답 길이와 상관없이 모두 같은 너비", uni["n"] >= 5 and abs(uni["wMax"] - uni["wMin"]) < 0.5 and uni["wMin"] >= 55, str(uni))
+        ok("가려진 빈칸 높이·그림자 없음(글자 모양 힌트 차단)", abs(uni["hMax"] - uni["hMin"]) < 0.5 and uni["hMin"] >= 20 and uni["shadow"] in ("none", ""), str(uni))
         term_btn = page.locator(".term-reveal").first
         ok("5-1 용어 정답 보기 버튼", term_btn.count() == 1)
         term_btn.click()

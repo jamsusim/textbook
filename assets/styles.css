@@ -423,17 +423,31 @@ a { color: var(--primary-dark); }
 .concept-list li::before { content: "•"; position: absolute; left: 12px; top: 8px; color: var(--primary); font-weight: 800; }
 .blank {
   display: inline; border: 0; background: var(--primary-soft); color: var(--primary-dark);
-  border-radius: 5px; padding: 0 2px; margin: 0 -1px; font: inherit; font-weight: 700;
+  border-radius: 6px; padding: 1px 4px; margin: 0 1px; font: inherit; font-weight: 700;
   box-decoration-break: clone; -webkit-box-decoration-break: clone;
   transition: background .12s, color .12s;
 }
+.blank:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+/* 가려진 빈칸은 정답의 글자 수를 알 수 없도록 모두 같은 너비·높이의 칸으로 가린다.
+   (정답이 길어도 칸 너비가 같아서 길이만으로 유추할 수 없고, 누르면 그 자리에서 펼쳐진다.) */
 .blank.masked {
-  background: #E9E5DC; color: transparent; text-shadow: 0 0 8px rgba(60, 55, 45, .35);
-  user-select: none; letter-spacing: .04em;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 5.2em; min-width: 5.2em; max-width: 5.2em;
+  height: 1.85em; padding: 0 6px; margin: 0 2px;
+  vertical-align: middle; position: relative;
+  background: #E9E5DC; color: transparent; text-shadow: none;
+  border-bottom: 2px solid #C4BDB0; border-radius: 7px;
+  overflow: hidden; white-space: nowrap; letter-spacing: 0;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.blank.masked::after {
+  content: "?"; position: absolute; inset: 0; display: grid; place-items: center;
+  color: #8B8476; font-size: 12px; font-weight: 800;
 }
 .blank.masked::selection { background: transparent; }
 .blank:active { transform: translateY(1px); }
 .blank-tools { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.blank-hint { align-self: center; color: var(--muted); font-size: 11px; font-weight: 600; }
 
 .term-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .term-item { border: 1px solid var(--line); border-radius: 10px; background: #FCFBF8; padding: 8px 10px; }
