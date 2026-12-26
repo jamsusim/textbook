@@ -200,6 +200,12 @@ h1,h2,h3,h4{letter-spacing:-.03em;line-height:1.25;font-family:"Pretendard Varia
 .res-tag.third{background:linear-gradient(180deg,#FDE68A,#F59E0B);color:#1A1300}
 .thumb-play{position:absolute;right:10px;bottom:10px;width:36px;height:36px;border-radius:50%;background:rgba(7,13,24,.72);border:1px solid rgba(255,255,255,.32);display:grid;place-items:center;font-size:12px;color:#fff;transition:background .2s,transform .2s}
 .thumb:hover .thumb-play{background:var(--gold);color:#1A1300;transform:scale(1.06)}
+.thumb.is-playing{background:#000;cursor:default}
+.thumb.is-playing iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.thumb.is-fallback{cursor:default}
+.thumb.is-fallback .fb-shade{position:absolute;inset:0;background:rgba(4,8,16,.62)}
+.thumb.is-fallback .fb-go{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 18px;border-radius:999px;background:var(--gold);color:#1A1300;font-weight:900;font-size:13.5px;text-decoration:none;white-space:nowrap;box-shadow:0 12px 26px -12px rgba(0,0,0,.85)}
+.vcard.is-playing{box-shadow:0 0 0 1px var(--gold),0 18px 38px -22px rgba(251,191,36,.6)}
 .vmeta{padding:11px 12px 12px;display:flex;flex-direction:column;gap:2px}
 .vtitle{display:block;margin:0;font-weight:900;font-size:14.5px;letter-spacing:-.01em}
 .vtitle span{color:var(--gold);font-weight:800}
@@ -486,7 +492,7 @@ footer .tiny{color:#63768F;font-size:11.5px;margin-top:4px}
 
     <div class="playlist" id="playlist"></div>
 
-    <p class="hint">💡 썸네일이나 제목, <b>▶ 재생</b> 버튼을 누르면 위 극장으로 넘어가 바로 재생돼요. 파일로 바로 열었을 때는 페이지 안에 유튜브 화면을 띄울 수 없어서 극장에 <b>‘유튜브에서 재생 ↗’</b> 버튼이 나오고, 누르면 유튜브 앱에서 열려요. (웹 주소 http/https로 열면 페이지 안에서 바로 재생!) 링크를 받은 분만 볼 수 있는 영상이라 공개 검색에는 뜨지 않아요.</p>
+    <p class="hint">💡 썸네일이나 <b>▶ 재생</b> 버튼을 누르면 그 영상 카드 자리에서 바로 재생돼요. 다른 영상을 누르면 먼저 보던 영상은 멈춰요. 파일로 바로 열었을 때는 페이지 안에 유튜브 화면을 띄울 수 없어서 카드에 <b>‘▶ 유튜브에서 재생 ↗’</b> 버튼이 나오고, 누르면 유튜브 앱에서 열려요. (웹 주소 http/https로 열면 페이지 안에서 바로 재생!) 링크를 받은 분만 볼 수 있는 영상이라 공개 검색에는 뜨지 않아요.</p>
     <noscript><p class="hint">영상 극장은 자바스크립트가 켜져 있어야 동작해요. 유튜브 ‘화정초 피구’ 채널에서 영상을 볼 수 있어요.</p></noscript>
   </div>
 </section>
@@ -790,6 +796,7 @@ footer .tiny{color:#63768F;font-size:11.5px;margin-top:4px}
   var cur = 0;
   var filter = 'all';
   var playing = false;
+  var inlineIdx = -1;   // 목록 카드 자리에서 지금 재생 중인 영상 번호(-1이면 없음)
   // YouTube 임베드는 http(s) 페이지에서만 재생된다(파일로 바로 열면 Error 153).
   var canEmbed = (location.protocol === 'http:' || location.protocol === 'https:');
 
@@ -809,6 +816,31 @@ footer .tiny{color:#63768F;font-size:11.5px;margin-top:4px}
   var filterTabs = document.getElementById('filterTabs');
 
   /* ---------------- Playlist ---------------- */
+  /* 카드의 16:9 자리: 평소엔 포스터 버튼, 재생하면 그 자리에 유튜브 iframe이 들어간다 */
+  function thumbPosterHTML(i){
+    var v = VIDEOS[i];
+    var isThird = v.match === 'm4';
+    return '<button class="thumb" type="button" data-play="' + i + '" aria-label="' + v.half + ' 영상 바로 재생 — 부산 JS vs ' + v.opp + '">' +
+      '<img src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">' +
+      '<span class="half-tag">' + v.half + '</span><span class="now-tag">지금 재생</span>' +
+      '<span class="res-tag ' + (isThird ? 'third' : 'win') + '">' + (isThird ? '4강' : '승') + '</span>' +
+      '<span class="thumb-play" aria-hidden="true">▶</span></button>';
+  }
+
+  function thumbPlayerHTML(i){
+    var v = VIDEOS[i];
+    if (!canEmbed){
+      return '<div class="thumb is-fallback">' +
+        '<img src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" alt="" onerror="this.style.visibility=\'hidden\'">' +
+        '<span class="fb-shade" aria-hidden="true"></span>' +
+        '<a class="fb-go" href="https://youtu.be/' + v.id + '" target="_blank" rel="noopener">▶ 유튜브에서 재생 ↗</a>' +
+        '</div>';
+    }
+    return '<div class="thumb is-playing">' +
+      '<iframe src="https://www.youtube.com/embed/' + v.id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="' + v.yt.replace(/"/g, '&quot;') + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>' +
+      '</div>';
+  }
+
   function buildPlaylist(){
     var html = '';
     MATCHES.forEach(function(m){
@@ -820,17 +852,12 @@ footer .tiny{color:#63768F;font-size:11.5px;margin-top:4px}
       html += '<div class="half-grid">';
       vids.forEach(function(x){
         var v = x.v, i = x.i;
-        var isThird = v.match === 'm4';
         html += '<article class="vcard" data-idx="' + i + '">';
-        html += '<button class="thumb" type="button" data-play="' + i + '" aria-label="' + v.half + ' 영상 극장에서 재생 — 부산 JS vs ' + v.opp + '">';
-        html += '<img src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.style.visibility=\'hidden\'">';
-        html += '<span class="half-tag">' + v.half + '</span><span class="now-tag">지금 재생</span>';
-        html += '<span class="res-tag ' + (isThird ? 'third' : 'win') + '">' + (isThird ? '4강' : '승') + '</span>';
-        html += '<span class="thumb-play" aria-hidden="true">▶</span></button>';
-        html += '<div class="vmeta"><button class="vopen" type="button" data-play="' + i + '" aria-label="' + v.half + ' 영상 극장에서 재생 — 부산 JS vs ' + v.opp + '"><span class="vtitle">부산 JS vs ' + v.opp + ' <span>· ' + v.half + '</span></span>';
+        html += thumbPosterHTML(i);
+        html += '<div class="vmeta"><button class="vopen" type="button" data-play="' + i + '" aria-label="' + v.half + ' 영상 바로 재생 — 부산 JS vs ' + v.opp + '"><span class="vtitle">부산 JS vs ' + v.opp + ' <span>· ' + v.half + '</span></span>';
         html += '<span class="vsub">2026 무주 반딧불배 피구대회</span></button>';
         html += '<div class="vactions"><button class="pbtn" type="button" data-play="' + i + '">▶ 재생</button>';
-        html += '<a class="ylink" href="https://youtu.be/' + v.id + '" target="_blank" rel="noopener">유튜브에서 열기 ↗</a>';
+        html += '<a class="ylink" href="https://youtu.be/' + v.id + '" target="_blank" rel="noopener">유튜브에서 크게 보기 ↗</a>';
         html += '<button class="wbtn" type="button" data-watch="' + i + '" aria-pressed="false"><span class="wcheck" aria-hidden="true">✓</span>시청 완료</button></div>';
         html += '</div></article>';
       });
@@ -883,30 +910,50 @@ footer .tiny{color:#63768F;font-size:11.5px;margin-top:4px}
     updateHalfPills();
   }
 
-  function theaterNeedsScroll(){
-    var th = document.querySelector('.theater');
-    if (!th) return false;
-    var r = th.getBoundingClientRect();
-    var nav = document.querySelector('.nav');
-    var navH = nav ? nav.getBoundingClientRect().height : 56;
-    // 극장(영상 화면)이 지금 화면 안에 보이면 스크롤하지 않는다
-    return !(r.top >= navH - 8 && r.bottom <= window.innerHeight + 8);
+  /* 카드 한 장의 16:9 자리를 포스터↔유튜브 iframe으로 바꾼다 */
+  function setCardThumb(i, playingNow){
+    var card = playlist.querySelector('.vcard[data-idx="' + i + '"]');
+    if (!card) return;
+    var slot = card.querySelector('.thumb');
+    if (!slot) return;
+    var wrap = document.createElement('div');
+    wrap.innerHTML = playingNow ? thumbPlayerHTML(i) : thumbPosterHTML(i);
+    slot.parentNode.replaceChild(wrap.firstChild, slot);
   }
 
-  function scrollTheaterIntoView(){
-    if (!theaterNeedsScroll()) return;
-    var th = document.querySelector('.theater');
-    try { th.scrollIntoView({behavior:'smooth', block:'start'}); } catch(e) { th.scrollIntoView(); }
-  }
-
+  /* 위 극장 플레이어에서 재생(포스터·이전/다음·전반/후반 버튼) — 카드에서 재생 중이던 영상은 내린다 */
   function play(i){
     if (i < 0 || i >= VIDEOS.length) return;
+    if (inlineIdx >= 0){ setCardThumb(inlineIdx, false); inlineIdx = -1; }
     cur = i;
     watched.add(VIDEOS[cur].id);
     storeSet(WATCH_KEY, Array.from(watched));
-    // 목록 아래에서 눌렀을 때: 먼저 극장 쪽으로 스크롤하고(아이폰은 화면 밖 iframe을 바로 재생하지 않는다) 새 영상을 건다
-    scrollTheaterIntoView();
     renderStage(true);
+    updateAll();
+  }
+
+  /* 목록 카드에서 그 자리에서 바로 재생 — 스크롤 이동 없음, 다른 카드는 포스터로 되돌려 소리 중복을 막는다 */
+  function playInline(i, toggle){
+    if (i < 0 || i >= VIDEOS.length) return;
+    if (inlineIdx === i){
+      if (toggle) stopInline();
+      return;
+    }
+    if (inlineIdx >= 0) setCardThumb(inlineIdx, false);
+    inlineIdx = i;
+    cur = i;
+    watched.add(VIDEOS[cur].id);
+    storeSet(WATCH_KEY, Array.from(watched));
+    renderStage(false);   // 위 극장은 이 영상 포스터로 바꾸고(재생 중이던 iframe은 내림)
+    setCardThumb(i, true);
+    updateAll();
+  }
+
+  function stopInline(){
+    if (inlineIdx < 0) return;
+    var i = inlineIdx;
+    inlineIdx = -1;
+    setCardThumb(i, false);
     updateAll();
   }
 
@@ -945,6 +992,12 @@ footer .tiny{color:#63768F;font-size:11.5px;margin-top:4px}
       var i = Number(c.dataset.idx);
       var v = VIDEOS[i];
       c.classList.toggle('is-active', i === cur);
+      c.classList.toggle('is-playing', i === inlineIdx);
+      var pb = c.querySelector('.pbtn');
+      if (pb){
+        pb.textContent = (i === inlineIdx) ? '■ 정지' : '▶ 재생';
+        pb.setAttribute('aria-label', (i === inlineIdx ? '재생 정지 — ' : '바로 재생 — ') + '부산 JS vs ' + v.opp + ' ' + v.half);
+      }
       var wb = c.querySelector('.wbtn');
       wb.setAttribute('aria-pressed', watched.has(v.id) ? 'true' : 'false');
     });
@@ -972,6 +1025,7 @@ footer .tiny{color:#63768F;font-size:11.5px;margin-top:4px}
       t.classList.toggle('is-on', on);
       t.setAttribute('aria-selected', on ? 'true' : 'false');
     });
+    if (inlineIdx >= 0 && f !== 'all' && VIDEOS[inlineIdx].match !== f) stopInline();
     if (f !== 'all' && VIDEOS[cur].match !== f){
       var idx = -1;
       VIDEOS.forEach(function(v, i){ if (idx < 0 && v.match === f) idx = i; });
@@ -984,7 +1038,7 @@ footer .tiny{color:#63768F;font-size:11.5px;margin-top:4px}
   /* ---------------- Events ---------------- */
   playlist.addEventListener('click', function(e){
     var playBtn = e.target.closest('[data-play]');
-    if (playBtn){ play(Number(playBtn.dataset.play)); return; }
+    if (playBtn){ playInline(Number(playBtn.dataset.play), !!e.target.closest('.pbtn')); return; }
     var wb = e.target.closest('[data-watch]');
     if (wb){
       var id = VIDEOS[Number(wb.dataset.watch)].id;
